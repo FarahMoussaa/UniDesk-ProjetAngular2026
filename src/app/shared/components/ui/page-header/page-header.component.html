@@ -1,0 +1,9 @@
+<header class="page-header">
+  <div class="header-text">
+    <h1 class="header-title">{{ title }}</h1>
+    @if (description) {
+      <p class="header-description">{{ description }}</p>
+    }
+  </div>
+  <ng-content select="[appPageHeaderAction]"></ng-content>
+</header>

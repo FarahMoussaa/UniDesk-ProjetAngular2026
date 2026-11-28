@@ -25,3 +25,8 @@
 
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
 }
+
+.highlight-recent {
+  border-left: 3px solid #9CB93F !important;
+  background: rgba(156, 185, 63, 0.10) !important;
+}

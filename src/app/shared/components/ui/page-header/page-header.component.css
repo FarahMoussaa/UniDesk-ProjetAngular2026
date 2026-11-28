@@ -1,0 +1,28 @@
+﻿:host {
+  display: block;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 16px 0;
+  border-bottom: 1px solid #E7EDF0;
+  margin-bottom: 24px;
+}
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #243746;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.header-description {
+  font-size: 0.95rem;
+  color: #718096;
+  margin: 0;
+}

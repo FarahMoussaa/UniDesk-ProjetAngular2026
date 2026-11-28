@@ -1,0 +1,26 @@
+<aside class="sidebar">
+  <div class="logo">
+    <svg lucideLayoutDashboard [size]="28"></svg>
+    <span class="logo-text">Uni<span class="logo-text-accent">Desk</span></span>
+  </div>
+  <nav class="nav">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link"
+      (click)="close.emit()"
+    >
+      <svg lucideLayoutDashboard [size]="20"></svg>
+      <span class="nav-label">Dashboard</span>
+    </a>
+    <div class="nav-link disabled" title="Module available in Phase 2" (click)="close.emit()">
+      <svg lucideSearch [size]="20"></svg>
+      <span class="nav-label">Lost &amp; Found</span>
+    </div>
+    <div class="nav-link disabled" title="Module available in Phase 3" (click)="close.emit()">
+      <svg lucideUserRound [size]="20"></svg>
+      <span class="nav-label">My Profile</span>
+    </div>
+  </nav>
+</aside>
