@@ -1,0 +1,69 @@
+{
+  "students": [
+    {
+      "id": "s1",
+      "firstName": "Amine",
+      "lastName": "Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentId": "ETU-2023-045",
+      "academicLevel": "Licence 3",
+      "specialization": "Ingénierie Logicielle",
+      "avatarUrl": null
+    }
+  ],
+  "lostFoundItems": [],
+  "requests": [
+    {
+      "id": "r1",
+      "title": "Demande de certificat de scolarité",
+      "type": "Administratif",
+      "status": "submitted",
+      "submittedAt": "2026-11-20T08:30:00Z",
+      "studentId": "s1"
+    },
+    {
+      "id": "r2",
+      "title": "Demande d'équivalence de crédits",
+      "type": "Pédagogique",
+      "status": "pending",
+      "submittedAt": "2026-11-18T14:15:00Z",
+      "studentId": "s1"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev1",
+      "title": "Journée portes ouvertes",
+      "date": "2026-12-05T10:00:00Z",
+      "location": "Amphithéâtre A",
+      "imageUrl": null,
+      "category": "Conférence"
+    },
+    {
+      "id": "ev2",
+      "title": "Forum des stages 2026",
+      "date": "2026-12-12T09:00:00Z",
+      "location": "Hall central",
+      "imageUrl": null,
+      "category": "Emploi"
+    }
+  ],
+  "eventRegistrations": [],
+  "announcements": [
+    {
+      "id": "a1",
+      "title": "Rentrée universitaire reportée",
+      "date": "2026-11-25T09:00:00Z",
+      "isRead": false
+    },
+    {
+      "id": "a2",
+      "title": "Nouvelle bibliothèque numérique disponible",
+      "date": "2026-11-10T10:00:00Z",
+      "isRead": true
+    }
+  ],
+  "notificationReads": [
+    { "announcementId": "a2", "studentId": "s1" }
+  ]
+}

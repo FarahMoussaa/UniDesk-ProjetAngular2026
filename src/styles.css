@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #063D60;
+  --color-accent: #9CB93F;
+  --color-secondary: #4F6B80;
+
+  --color-background: #F5F7F8;
+  --color-surface: #FFFFFF;
+  --color-border: #E7EDF0;
+
+  --color-text: #243746;
+  --color-muted: #718096;
+
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  --color-info: #2563EB;
+
+  --radius-card: 14px;
+  --radius-button: 8px;
+  --radius-input: 8px;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
