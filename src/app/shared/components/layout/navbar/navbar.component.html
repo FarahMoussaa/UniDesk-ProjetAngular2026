@@ -4,11 +4,11 @@
     <button class="icon-btn menu-btn" aria-label="Menu" (click)="menuToggle.emit()">
       <svg lucideMenu [size]="20"></svg>
     </button>
-    <button class="icon-btn" aria-label="Notifications">
+    <button class="icon-btn" aria-label="Notifications" routerLink="/notifications">
       <svg lucideBell [size]="20"></svg>
     </button>
     <div class="user-avatar">
-      <button class="avatar-btn" aria-label="User profile">
+      <button class="avatar-btn" aria-label="User profile" routerLink="/profile">
         <svg lucideUserRound [size]="24"></svg>
       </button>
     </div>

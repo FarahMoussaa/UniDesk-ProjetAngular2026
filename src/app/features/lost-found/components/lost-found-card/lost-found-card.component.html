@@ -1,0 +1,67 @@
+<article class="card" [appHighlightRecent]="item.createdAt">
+  <div class="card-image">
+    @if (item.imageUrl && !imageFailed) {
+      <img loading="lazy" (error)="imageFailed = true" [src]="item.imageUrl" [alt]="item.title" />
+    } @else {
+      <div class="image-fallback">
+        <svg lucideImage [size]="40"></svg>
+      </div>
+    }
+  </div>
+  <div class="card-body">
+    <div class="card-header">
+      <span class="type-badge">{{ typeLabel(item.type) }} </span>
+      <app-status-badge [status]="item.status"></app-status-badge>
+    </div>
+    <h3 class="card-title">
+      <button type="button" (click)="onView()" class="title-link">
+        {{ item.title }}<svg lucideArrowUpRight [size]="18"></svg>
+      </button>
+    </h3>
+    <p class="card-description">{{ item.description }}</p>
+    <div class="card-meta">
+      <div class="meta-item">
+        <svg lucideTag [size]="16"></svg>
+        <span>{{ item.category }}</span>
+      </div>
+      <div class="meta-item">
+        <svg lucideMapPin [size]="16"></svg>
+        <span>{{ item.location }}</span>
+      </div>
+      <div class="meta-item">
+        <svg lucideClock [size]="16"></svg>
+        <span>{{ item.date | date: 'mediumDate' }}</span>
+      </div>
+    </div>
+  </div>
+  <footer class="card-actions">
+    @if (manageable) {
+      <button type="button" class="card-action" [disabled]="busy" (click)="edit.emit(item.id)">
+        <svg lucidePencil [size]="16"></svg>Edit
+      </button>
+      @if (item.status === 'active') {
+        <button
+          type="button"
+          class="card-action recover"
+          [disabled]="busy"
+          (click)="recover.emit(item)"
+        >
+          <svg lucideCheck [size]="16"></svg
+          >{{ item.type === 'found' ? 'Mark returned' : 'Mark recovered' }}
+        </button>
+      }
+      <button
+        type="button"
+        class="card-action delete"
+        [disabled]="busy"
+        (click)="remove.emit(item)"
+      >
+        <svg lucideTrash2 [size]="16"></svg>Delete
+      </button>
+    } @else {
+      <button type="button" class="card-action details" (click)="onView()">
+        View details<svg lucideArrowUpRight [size]="16"></svg>
+      </button>
+    }
+  </footer>
+</article>

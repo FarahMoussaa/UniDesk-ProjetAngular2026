@@ -6,9 +6,9 @@
       "lastName": "Belhassen",
       "email": "amine.belhassen@etu.univ.tn",
       "studentId": "ETU-2023-045",
-      "academicLevel": "Licence 3",
-      "specialization": "Ingénierie Logicielle",
-      "avatarUrl": null
+      "academicLevel": "Bachelor’s — Year 2",
+      "specialization": "Software Engineering",
+      "avatarUrl": ""
     },
     {
       "id": "s2",
@@ -16,8 +16,8 @@
       "lastName": "Cherif",
       "email": "sarah.cherif@etu.univ.tn",
       "studentId": "ETU-2023-112",
-      "academicLevel": "Master 1",
-      "specialization": "Réseaux & Télécoms",
+      "academicLevel": "Master’s — Year 1",
+      "specialization": "Networks & Telecommunications",
       "avatarUrl": null
     }
   ],
@@ -26,12 +26,12 @@
       "id": "lf1",
       "studentId": "s1",
       "type": "lost",
-      "title": "Calculatrice scientifique",
-      "description": "Calculatrice Casio fx-92 perdue près de la cafétéria.",
+      "title": "Scientific calculator",
+      "description": "Casio fx-92 calculator lost near the cafeteria.",
       "category": "electronics",
-      "location": "Cafétéria",
+      "location": "Cafeteria",
       "date": "2026-11-25T10:00:00Z",
-      "imageUrl": null,
+      "imageUrl": "/images/lost-found/calculator.svg",
       "contactInfo": "amine.belhassen@etu.univ.tn",
       "status": "active",
       "createdAt": "2026-11-25T10:05:00Z",
@@ -41,12 +41,12 @@
       "id": "lf2",
       "studentId": "s1",
       "type": "found",
-      "title": "Clés USB",
-      "description": "Lot de deux clés USB trouvé dans l'amphithéâtre B.",
+      "title": "USB flash drives",
+      "description": "Two USB flash drives found in Lecture Hall B.",
       "category": "accessories",
-      "location": "Amphithéâtre B",
+      "location": "Lecture Hall B",
       "date": "2026-11-24T14:30:00Z",
-      "imageUrl": null,
+      "imageUrl": "/images/lost-found/usb-drives.svg",
       "contactInfo": null,
       "status": "active",
       "createdAt": "2026-11-24T15:00:00Z",
@@ -56,12 +56,12 @@
       "id": "lf3",
       "studentId": "s2",
       "type": "lost",
-      "title": "Cahier de cours",
-      "description": "Cahier à spirale avec notes de SI perdu en bibliothèque.",
+      "title": "Course notebook",
+      "description": "Spiral notebook containing information systems notes lost in the library.",
       "category": "books",
-      "location": "Bibliothèque",
+      "location": "Library",
       "date": "2026-11-20T09:15:00Z",
-      "imageUrl": null,
+      "imageUrl": "/images/lost-found/notebook.svg",
       "contactInfo": "sarah.cherif@etu.univ.tn",
       "status": "recovered",
       "createdAt": "2026-11-20T09:30:00Z",
@@ -71,12 +71,12 @@
       "id": "lf4",
       "studentId": "s1",
       "type": "found",
-      "title": "Écharpe",
-      "description": "Écharpe rouge trouvée devant le bâtiment administratif.",
+      "title": "Scarf",
+      "description": "Red scarf found outside the administration building.",
       "category": "clothing",
-      "location": "Bâtiment administratif",
+      "location": "Administration building",
       "date": "2026-11-18T16:45:00Z",
-      "imageUrl": null,
+      "imageUrl": "/images/lost-found/scarf.svg",
       "contactInfo": null,
       "status": "closed",
       "createdAt": "2026-11-18T17:00:00Z",
@@ -86,12 +86,12 @@
       "id": "lf5",
       "studentId": "s2",
       "type": "lost",
-      "title": "Montre",
-      "description": "Montre bracelet cuir perdue près du parking étudiant.",
+      "title": "Wristwatch",
+      "description": "Leather-strap watch lost near the student parking lot.",
       "category": "accessories",
-      "location": "Parking étudiant",
+      "location": "Student parking lot",
       "date": "2026-11-26T08:00:00Z",
-      "imageUrl": null,
+      "imageUrl": "/images/lost-found/watch.svg",
       "contactInfo": "sarah.cherif@etu.univ.tn",
       "status": "active",
       "createdAt": "2026-11-26T08:15:00Z",
@@ -101,12 +101,12 @@
       "id": "lf6",
       "studentId": "s1",
       "type": "found",
-      "title": "Lunettes de vue",
-      "description": "Lunettes monture noire trouvées dans le hall central.",
+      "title": "Eyeglasses",
+      "description": "Black-framed eyeglasses found in the main hall.",
       "category": "accessories",
-      "location": "Hall central",
+      "location": "Main hall",
       "date": "2026-11-10T11:20:00Z",
-      "imageUrl": null,
+      "imageUrl": "/images/lost-found/glasses.svg",
       "contactInfo": null,
       "status": "closed",
       "createdAt": "2026-11-10T11:30:00Z",
@@ -116,16 +116,16 @@
   "requests": [
     {
       "id": "r1",
-      "title": "Demande de certificat de scolarité",
-      "type": "Administratif",
+      "title": "Enrollment certificate request",
+      "type": "Administrative",
       "status": "submitted",
       "submittedAt": "2026-11-20T08:30:00Z",
       "studentId": "s1"
     },
     {
       "id": "r2",
-      "title": "Demande d'équivalence de crédits",
-      "type": "Pédagogique",
+      "title": "Credit transfer request",
+      "type": "Academic",
       "status": "pending",
       "submittedAt": "2026-11-18T14:15:00Z",
       "studentId": "s1"
@@ -134,37 +134,40 @@
   "events": [
     {
       "id": "ev1",
-      "title": "Journée portes ouvertes",
+      "title": "University open day",
       "date": "2026-12-05T10:00:00Z",
-      "location": "Amphithéâtre A",
+      "location": "Lecture Hall A",
       "imageUrl": null,
-      "category": "Conférence"
+      "category": "Conference"
     },
     {
       "id": "ev2",
-      "title": "Forum des stages 2026",
+      "title": "Internship fair 2026",
       "date": "2026-12-12T09:00:00Z",
-      "location": "Hall central",
+      "location": "Main hall",
       "imageUrl": null,
-      "category": "Emploi"
+      "category": "Careers"
     }
   ],
   "eventRegistrations": [],
   "announcements": [
     {
       "id": "a1",
-      "title": "Rentrée universitaire reportée",
+      "title": "Start of the academic year postponed",
       "date": "2026-11-25T09:00:00Z",
       "isRead": false
     },
     {
       "id": "a2",
-      "title": "Nouvelle bibliothèque numérique disponible",
+      "title": "New digital library now available",
       "date": "2026-11-10T10:00:00Z",
       "isRead": true
     }
   ],
   "notificationReads": [
-    { "announcementId": "a2", "studentId": "s1" }
+    {
+      "announcementId": "a2",
+      "studentId": "s1"
+    }
   ]
 }

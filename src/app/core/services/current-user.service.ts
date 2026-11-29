@@ -17,9 +17,6 @@ export class CurrentUserService {
 
   /** Updates permitted personal information of the connected student. */
   updateStudent(updates: StudentUpdate): Observable<Student> {
-    return this.http.patch<Student>(
-      `${API_BASE}/${CURRENT_STUDENT_ID}`,
-      updates
-    );
+    return this.http.patch<Student>(`${API_BASE}/${CURRENT_STUDENT_ID}`, updates);
   }
 }

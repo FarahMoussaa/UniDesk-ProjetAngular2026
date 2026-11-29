@@ -1,0 +1,63 @@
+<app-page-header title="Item details" description="Full information about this publication.">
+  <a appPageHeaderAction routerLink="/lost-found" class="action-btn">Back to list</a>
+</app-page-header>
+
+@if (loading()) {
+  <div class="detail-container">
+    <app-loading-spinner [loading]="true"></app-loading-spinner>
+  </div>
+} @else if (error()) {
+  <div class="detail-container error">
+    <p class="error-message">{{ error() }}</p>
+    <button class="btn-retry" (click)="goBack()">Back to list</button>
+  </div>
+} @else if (item()) {
+  <div class="detail-container">
+    <article class="detail-card">
+      <div class="detail-image">
+        @if (item()!.imageUrl && !imageFailed) {
+          <img (error)="imageFailed = true" [src]="item()!.imageUrl" [alt]="item()!.title" />
+        } @else {
+          <div class="image-fallback">
+            <svg lucideImage [size]="48"></svg>
+          </div>
+        }
+      </div>
+      <div class="detail-body">
+        <div class="detail-header">
+          <div class="detail-badges">
+            <span class="type-badge">{{ item()!.type === 'lost' ? 'Lost' : 'Found' }}</span>
+            <app-status-badge [status]="item()!.status"></app-status-badge>
+          </div>
+          <h1 class="detail-title">{{ item()!.title }}</h1>
+        </div>
+        <p class="detail-description">{{ item()!.description }}</p>
+        <div class="detail-meta">
+          <div class="meta-item">
+            <svg lucideTag [size]="18"></svg>
+            <span>{{ item()!.category }}</span>
+          </div>
+          <div class="meta-item">
+            <svg lucideMapPin [size]="18"></svg>
+            <span>{{ item()!.location }}</span>
+          </div>
+          <div class="meta-item">
+            <svg lucideClock [size]="18"></svg>
+            <span>{{ item()!.date | date: 'medium' }}</span>
+          </div>
+          @if (item()!.contactInfo) {
+            <div class="meta-item">
+              <svg lucideUserRound [size]="18"></svg>
+              <span>{{ item()!.contactInfo }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </article>
+  </div>
+} @else {
+  <app-empty-state
+    title="Item not found"
+    message="This publication does not exist."
+  ></app-empty-state>
+}

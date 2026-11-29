@@ -30,3 +30,10 @@
   border-left: 3px solid #9CB93F !important;
   background: rgba(156, 185, 63, 0.10) !important;
 }
+
+@layer components {
+ .ud-input { @apply block w-full mt-2 rounded-input border border-border bg-surface px-3 py-2.5 text-text focus:outline-2 focus:outline-primary; }
+ .ud-button { @apply rounded-button bg-primary px-4 py-2.5 text-white font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed; }
+ .ud-panel { @apply rounded-card border border-border bg-surface p-6; }
+ .ud-heading { @apply text-xl font-semibold text-primary mb-4; }
+}

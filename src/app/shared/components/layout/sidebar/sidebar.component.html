@@ -5,7 +5,7 @@
   </div>
   <nav class="nav">
     <a
-      routerLink="/"
+      routerLink="/dashboard"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
       class="nav-link"
@@ -14,13 +14,13 @@
       <svg lucideLayoutDashboard [size]="20"></svg>
       <span class="nav-label">Dashboard</span>
     </a>
-    <div class="nav-link disabled" title="Module available in Phase 2" (click)="close.emit()">
+    <a routerLink="/lost-found" routerLinkActive="active" class="nav-link" (click)="close.emit()">
       <svg lucideSearch [size]="20"></svg>
       <span class="nav-label">Lost &amp; Found</span>
-    </div>
-    <div class="nav-link disabled" title="Module available in Phase 3" (click)="close.emit()">
+    </a>
+    <a routerLink="/profile" routerLinkActive="active" class="nav-link" (click)="close.emit()">
       <svg lucideUserRound [size]="20"></svg>
       <span class="nav-label">My Profile</span>
-    </div>
+    </a>
   </nav>
 </aside>

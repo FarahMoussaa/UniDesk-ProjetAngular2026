@@ -1,0 +1,51 @@
+<div class="mx-auto max-w-7xl space-y-8">
+  <header
+    class="flex flex-wrap items-center justify-between gap-5 rounded-card border border-border bg-surface p-6 md:p-8"
+  >
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-secondary mb-2">
+        Your community contributions
+      </p>
+      <h1 class="text-3xl font-bold text-primary">My publications</h1>
+      <p class="text-secondary mt-2">A little help can bring someone's belongings back home.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a
+        routerLink="/lost-found"
+        class="rounded-button border border-border px-4 py-2.5 text-primary text-sm font-medium"
+        >Browse all items</a
+      ><a routerLink="/lost-found/new" class="ud-button inline-block">+ New publication</a>
+    </div>
+  </header>
+  @if (error()) {
+    <p role="alert" class="text-error">{{ error() }}</p>
+    <button class="ud-button" (click)="load()">Retry</button>
+  }
+  @if (loading()) {
+    <p role="status">Loading…</p>
+  } @else {
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      @for (item of items(); track item.id) {
+        <app-lost-found-card
+          [item]="item"
+          [manageable]="true"
+          [busy]="busy()"
+          (view)="router.navigate(['/lost-found', $event])"
+          (edit)="router.navigate(['/lost-found', $event, 'edit'])"
+          (recover)="recover($event)"
+          (remove)="pending.set($event)"
+        />
+      } @empty {
+        <p>No publications yet. Publish your first item above.</p>
+      }
+    </div>
+  }
+  <app-confirm-dialog
+    [visible]="!!pending()"
+    title="Delete publication?"
+    message="This permanently removes the selected publication."
+    confirmLabel="Delete"
+    (confirmed)="remove()"
+    (cancelled)="pending.set(null)"
+  />
+</div>

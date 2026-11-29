@@ -1,0 +1,122 @@
+<div class="mx-auto w-full max-w-3xl space-y-6 py-4 md:py-8">
+  <a routerLink="/lost-found/mine" class="text-sm font-medium text-secondary hover:text-primary"
+    >&larr; Back to my publications</a
+  >
+  <header class="text-center px-3">
+    <span
+      class="inline-block rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold tracking-wide text-primary mb-3"
+      >LOST &amp; FOUND · UNIDESK COMMUNITY</span
+    >
+    <h1 class="text-3xl font-bold text-primary">
+      {{ id ? 'Give your publication an update' : 'Help it find its way home' }}
+    </h1>
+    <p class="mt-3 text-secondary">
+      Lost something or found a forgotten item? Share clear details with your campus.
+    </p>
+  </header>
+  @if (error()) {
+    <p role="alert" class="rounded-button border border-error/20 bg-surface p-4 text-error">
+      {{ error() }}
+    </p>
+  }
+  @if (loading()) {
+    <p role="status" class="text-center">Loading publication form…</p>
+  } @else {
+    <form
+      [formGroup]="form"
+      (ngSubmit)="save()"
+      class="rounded-card border border-border bg-surface p-6 md:p-8 shadow-sm space-y-6"
+    >
+      <div class="border-b border-border pb-5">
+        <h2 class="text-lg font-semibold text-primary">
+          {{ id ? 'Edit publication' : 'Publication details' }}
+        </h2>
+        <p class="text-sm text-secondary mt-1">Fields marked * are required.</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block text-sm font-medium text-text"
+          >Publication type *<select formControlName="type" class="ud-input">
+            <option value="lost">I lost an item</option>
+            <option value="found">I found an item</option>
+          </select></label
+        >
+        <label class="block text-sm font-medium text-text"
+          >Category *<select formControlName="category" class="ud-input">
+            @for (category of categories; track category.value) {
+              <option [value]="category.value">{{ category.label }}</option>
+            }
+          </select></label
+        >
+        @for (
+          field of ['title', 'description', 'location', 'date', 'imageUrl', 'contactInfo'];
+          track field
+        ) {
+          <label
+            class="block text-sm font-medium text-text"
+            [class.sm:col-span-2]="field === 'title' || field === 'description'"
+          >
+            {{
+              field === 'imageUrl'
+                ? 'Image URL (optional)'
+                : field === 'contactInfo'
+                  ? 'Contact information (optional)'
+                  : field === 'title'
+                    ? 'Title *'
+                    : field === 'description'
+                      ? 'Description *'
+                      : field === 'location'
+                        ? 'Location *'
+                        : 'Date *'
+            }}
+            @if (field === 'description') {
+              <textarea
+                [formControlName]="field"
+                rows="4"
+                class="ud-input"
+                placeholder="Describe the item and any details that could help identify it."
+              ></textarea>
+            } @else {
+              <input
+                [type]="field === 'date' ? 'date' : 'text'"
+                [formControlName]="field"
+                class="ud-input"
+                [placeholder]="
+                  field === 'title'
+                    ? 'e.g. Black wireless headphones'
+                    : field === 'location'
+                      ? 'e.g. Main library, second floor'
+                      : field === 'imageUrl'
+                        ? 'https:// or /images/...'
+                        : field === 'contactInfo'
+                          ? 'Email or preferred contact method'
+                          : ''
+                "
+              />
+            }
+            @if (form.get(field)?.touched && form.get(field)?.invalid) {
+              <span role="alert" class="block text-xs text-error mt-2">{{
+                field === 'date'
+                  ? 'Enter a valid date, today or earlier.'
+                  : field === 'imageUrl'
+                    ? 'Enter an HTTP(S) URL or a local image path starting with /.'
+                    : field === 'title'
+                      ? 'Enter a title between 3 and 80 characters.'
+                      : field === 'description'
+                        ? 'Enter a description between 10 and 500 characters.'
+                        : field === 'location'
+                          ? 'Enter a location of up to 100 characters.'
+                          : 'Use no more than 150 characters.'
+              }}</span>
+            }
+          </label>
+        }
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+        <a routerLink="/lost-found/mine" class="text-sm text-secondary font-medium">Cancel</a
+        ><button class="ud-button" [disabled]="form.invalid || saving()">
+          {{ saving() ? 'Saving…' : id ? 'Save changes' : 'Publish item' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

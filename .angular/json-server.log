@@ -1,0 +1,32 @@
+
+  \{^_^}/ hi!
+
+  Loading db.json
+  Done
+
+  Resources
+  http://localhost:3000/students
+  http://localhost:3000/lostFoundItems
+  http://localhost:3000/requests
+  http://localhost:3000/events
+  http://localhost:3000/eventRegistrations
+  http://localhost:3000/announcements
+  http://localhost:3000/notificationReads
+
+  Home
+  http://localhost:3000
+
+  Type s + enter at any time to create a snapshot of the database
+  Watching...
+
+Some error occurred Error: listen EADDRINUSE: address already in use ::1:3000
+    at Server.setupListenHandle [as _listen2] (node:net:1941:16)
+    at listenInCluster (node:net:1998:12)
+    at GetAddrInfoReqWrap.callback (node:net:2207:7)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:134:8) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::1',
+  port: 3000
+}

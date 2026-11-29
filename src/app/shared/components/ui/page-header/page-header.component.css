@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 0 16px 0;
-  border-bottom: 1px solid #E7EDF0;
+  border-bottom: 1px solid #e7edf0;
   margin-bottom: 24px;
 }
 .header-text {
@@ -25,4 +25,12 @@
   font-size: 0.95rem;
   color: #718096;
   margin: 0;
+}
+
+@media (max-width: 767px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
 }

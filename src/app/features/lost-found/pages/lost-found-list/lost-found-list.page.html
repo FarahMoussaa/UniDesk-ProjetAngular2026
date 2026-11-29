@@ -1,0 +1,38 @@
+<app-page-header
+  title="Lost &amp; Found"
+  description="Publish and discover lost or found objects within the university."
+>
+  <div appPageHeaderAction class="flex flex-wrap gap-3">
+    <a routerLink="/lost-found/mine" class="action-btn">Show my publications</a>
+    <a routerLink="/lost-found/new" class="action-btn">+ Publish an item</a>
+  </div>
+</app-page-header>
+
+<app-item-filters
+  [filters]="filters()"
+  (filtersChange)="onFiltersChange($event)"
+></app-item-filters>
+
+@if (loading()) {
+  <div class="list-container">
+    <app-loading-spinner [loading]="true"></app-loading-spinner>
+  </div>
+} @else if (error()) {
+  <div class="list-container error">
+    <p class="error-message">{{ error() }}</p>
+    <button class="btn-retry" (click)="load()">Try again</button>
+  </div>
+} @else if (items().length === 0) {
+  <app-empty-state
+    title="No publications found"
+    message="Try adjusting your search or filters."
+  ></app-empty-state>
+} @else {
+  <div class="list-container">
+    <div class="cards-grid">
+      @for (item of items(); track item.id) {
+        <app-lost-found-card [item]="item" (view)="onView(item.id)"></app-lost-found-card>
+      }
+    </div>
+  </div>
+}
