@@ -38,8 +38,12 @@
   .ud-button {
     @apply rounded-button bg-primary px-4 py-2.5 text-white font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed;
   }
+  .card,
   .ud-panel {
-    @apply rounded-card border border-border bg-surface p-6;
+    @apply rounded-card border border-border bg-surface shadow-sm transition-colors;
+  }
+  .ud-panel {
+    @apply p-6;
   }
   .ud-heading {
     @apply text-xl font-semibold text-primary mb-4;
@@ -56,9 +60,6 @@
 }
 /* Composants CSS réutilisables : mêmes boutons / cartes / champs dans tout UniDesk */
 @layer components {
-  .card {
-    @apply bg-white border border-line rounded-xl shadow-sm;
-  }
   .btn,
   .btn-primary,
   .btn-secondary,
@@ -66,6 +67,12 @@
   .btn-danger {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
            disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+  .card-interactive {
+    @apply transition;
+  }
+  .card-interactive:hover {
+    @apply -translate-y-0.5 shadow-md;
   }
   .btn-primary {
     @apply bg-navy text-white hover:bg-navy/90;

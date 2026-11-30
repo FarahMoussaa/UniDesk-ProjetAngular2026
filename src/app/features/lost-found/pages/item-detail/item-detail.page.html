@@ -13,7 +13,7 @@
   </div>
 } @else if (item()) {
   <div class="detail-container">
-    <article class="detail-card">
+    <article class="card detail-card">
       <div class="detail-image">
         @if (item()!.imageUrl && !imageFailed) {
           <img (error)="imageFailed = true" [src]="item()!.imageUrl" [alt]="item()!.title" />

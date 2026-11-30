@@ -23,7 +23,7 @@ import { NotificationService } from '../../core/services/notification.service';
         <lucide-icon [img]="icons.Menu" [size]="22" />
       </button>
       <p class="hidden text-sm text-slate-blue sm:block">
-        Hello, <span class="font-semibold text-ink">{{ user()?.firstName || 'student' }}</span> 👋
+        Hello, <span class="font-semibold text-ink">{{ user()?.firstName || 'student' }}</span> 
       </p>
 
       <div class="flex items-center gap-3">

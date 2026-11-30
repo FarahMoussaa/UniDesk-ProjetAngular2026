@@ -23,9 +23,7 @@ type DashboardData =
     QuickActionsComponent,
   ],
   template: ` <div class="space-y-6">
-    <header
-      class="rounded-card border border-border bg-surface p-6 sm:p-8 flex flex-wrap justify-between gap-4"
-    >
+    <header class="card p-6 sm:p-8 flex flex-wrap justify-between gap-4">
       <div>
         <p class="text-xs uppercase tracking-widest text-secondary font-semibold mb-2">
           Your university, connected

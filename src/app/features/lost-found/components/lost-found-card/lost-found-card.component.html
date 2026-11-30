@@ -1,4 +1,4 @@
-<article class="card" [appHighlightRecent]="item.createdAt">
+<article class="card card-interactive" [appHighlightRecent]="item.createdAt">
   <div class="card-image">
     @if (item.imageUrl && !imageFailed) {
       <img loading="lazy" (error)="imageFailed = true" [src]="item.imageUrl" [alt]="item.title" />

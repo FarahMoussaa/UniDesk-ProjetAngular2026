@@ -22,11 +22,7 @@
   @if (loading()) {
     <p role="status" class="text-center">Loading publication form…</p>
   } @else {
-    <form
-      [formGroup]="form"
-      (ngSubmit)="save()"
-      class="rounded-card border border-border bg-surface p-6 md:p-8 shadow-sm space-y-6"
-    >
+    <form [formGroup]="form" (ngSubmit)="save()" class="card space-y-6 p-6 md:p-8">
       <div class="border-b border-border pb-5">
         <h2 class="text-lg font-semibold text-primary">
           {{ id ? 'Edit publication' : 'Publication details' }}

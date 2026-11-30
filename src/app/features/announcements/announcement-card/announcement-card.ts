@@ -10,7 +10,7 @@ import { TimeAgoPipe } from '../../../shared/pipes/time-ago.pipe';
   imports: [DatePipe, UpperCasePipe, NgClass, LucideAngularModule, TimeAgoPipe],
   template: `
     <article
-      class="card p-5 transition"
+      class="card card-interactive p-5"
       [ngClass]="{ 'border-l-4 border-l-navy': !announcement.isRead }"
     >
       <div class="flex flex-wrap items-center gap-2 text-xs">

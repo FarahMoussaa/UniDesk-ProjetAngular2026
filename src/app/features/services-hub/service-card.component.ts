@@ -1,5 +1,4 @@
 import { Component, inject, input } from '@angular/core';
-import { UpperCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { UniversityService } from '../../core/models/service.model';
@@ -10,18 +9,32 @@ import { OpenStatusPipe } from '../../shared/pipes/open-status.pipe';
 
 @Component({
   selector: 'app-service-card',
-  imports: [RouterLink, UpperCasePipe, HighlightDirective, OpenStatusPipe, IconComponent],
+  imports: [RouterLink, HighlightDirective, OpenStatusPipe, IconComponent],
   template: `
     @let status = service().openingHours | openStatus;
-    <article
-      class="flex h-full flex-col rounded-[14px] border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
-    >
-      <div class="mb-4 flex items-start justify-between gap-3">
-        <div class="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <app-icon [name]="service().icon" [size]="24" />
+    <article class="card card-interactive group flex h-full flex-col overflow-hidden">
+      <div class="relative h-24 bg-gradient-to-br from-navy to-slate-blue p-4">
+        <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-navy">
+          {{ service().category }}
+        </span>
+        <button
+          type="button"
+          class="absolute right-3 top-3 rounded-full bg-white/90 p-1.5 text-slate-blue transition hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          [attr.aria-pressed]="favorites.isFavorite(service().id)"
+          [attr.aria-label]="
+            favorites.isFavorite(service().id) ? 'Remove from favorites' : 'Add to favorites'
+          "
+          (click)="favorites.toggle(service().id)"
+        >
+          <app-icon name="Star" [size]="18" [filled]="favorites.isFavorite(service().id)" />
+        </button>
+        <div class="absolute bottom-3 left-4 text-white">
+          <app-icon [name]="service().icon" [size]="32" />
         </div>
+      </div>
 
-        <div class="flex items-center gap-2">
+      <div class="flex flex-1 flex-col p-4">
+        <div class="mb-2">
           <span
             class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium"
             [class]="status === 'Open now' ? 'bg-success/10 text-success' : 'bg-border text-muted'"
@@ -29,52 +42,35 @@ import { OpenStatusPipe } from '../../shared/pipes/open-status.pipe';
             <span class="size-1.5 rounded-full bg-current"></span>
             {{ status }}
           </span>
-          <button
-            type="button"
-            class="rounded-lg p-1.5 text-secondary transition hover:bg-background hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            [attr.aria-pressed]="favorites.isFavorite(service().id)"
-            [attr.aria-label]="
-              favorites.isFavorite(service().id) ? 'Remove from favorites' : 'Add to favorites'
-            "
-            (click)="favorites.toggle(service().id)"
-          >
-            <app-icon name="Star" [size]="18" [filled]="favorites.isFavorite(service().id)" />
-          </button>
         </div>
-      </div>
 
-      <p class="text-xs font-medium tracking-wide text-secondary">
-        {{ service().category | uppercase }}
-      </p>
-      <h2
-        class="mt-1 text-base font-semibold text-primary"
-        [appHighlight]="service().name"
-        [highlightTerm]="term()"
-      ></h2>
-      <p
-        class="mt-2 text-sm text-muted"
-        [appHighlight]="service().shortDescription"
-        [highlightTerm]="term()"
-      ></p>
+        <h2 class="text-base font-semibold text-ink group-hover:text-navy">
+          <a
+            [routerLink]="['/services', service().id]"
+            [appHighlight]="service().name"
+            [highlightTerm]="term()"
+          ></a>
+        </h2>
+        <p
+          class="mt-2 text-sm text-slate-blue"
+          [appHighlight]="service().shortDescription"
+          [highlightTerm]="term()"
+        ></p>
 
-      <ul class="mt-4 flex-1 space-y-1.5 text-xs text-muted">
-        <li class="flex items-center gap-2">
-          <app-icon name="MapPin" [size]="14" />
-          {{ service().location }}
-        </li>
-        @if (service().openingHours[0]; as hours) {
+        <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-blue">
           <li class="flex items-center gap-2">
-            <app-icon name="Clock" [size]="14" />
-            {{ hours.day }}, {{ hours.hours }}
+            <app-icon name="MapPin" [size]="15" />
+            {{ service().location }}
           </li>
-        }
-      </ul>
+          @if (service().openingHours[0]; as hours) {
+            <li class="flex items-center gap-2">
+              <app-icon name="Clock" [size]="15" />
+              {{ hours.day }}, {{ hours.hours }}
+            </li>
+          }
+        </ul>
 
-      <div class="mt-4 border-t border-border pt-4">
-        <a
-          [routerLink]="['/services', service().id]"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition hover:gap-2.5 focus:outline-none focus-visible:underline"
-        >
+        <a [routerLink]="['/services', service().id]" class="btn-secondary mt-4 w-full">
           View details
           <app-icon name="ArrowRight" [size]="16" />
         </a>

@@ -48,7 +48,7 @@ import { ServiceFilterBarComponent } from './service-filter-bar.component';
         aria-label="Loading services"
       >
         @for (n of skeletons; track n) {
-          <div class="h-60 animate-pulse rounded-[14px] border border-border bg-surface"></div>
+          <div class="card h-60 animate-pulse"></div>
         }
       </div>
     } @else if (error()) {
