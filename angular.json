@@ -29,7 +29,9 @@
           },
           "configurations": {
             "production": {
-              "optimization": { "fonts": false },
+              "optimization": {
+                "fonts": false
+              },
               "budgets": [
                 {
                   "type": "initial",
@@ -65,7 +67,13 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "projet-angular:build:development",
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest",
+            "providersFile": "src/testing/test-providers.ts"
+          }
         }
       }
     }

@@ -8,7 +8,13 @@ import { StatusBadgeComponent } from '../ui/status-badge/status-badge.component'
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [AsyncPipe, CommonModule, PageHeaderComponent, StatisticsCardComponent, StatusBadgeComponent],
+  imports: [
+    AsyncPipe,
+    CommonModule,
+    PageHeaderComponent,
+    StatisticsCardComponent,
+    StatusBadgeComponent,
+  ],
   styleUrl: './home-page.component.css',
   templateUrl: './home-page.component.html',
 })

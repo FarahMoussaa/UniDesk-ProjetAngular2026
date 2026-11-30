@@ -1,5 +1,10 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
+import { API_URL } from './core/config/api.config';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
@@ -16,7 +21,9 @@ import {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideZonelessChangeDetection(),
+    provideRouter(routes, withComponentInputBinding()),
+    { provide: API_URL, useValue: 'http://localhost:3000' },
     provideHttpClient(withFetch()),
     provideLucideIcons(
       LucideSearch,
@@ -25,7 +32,7 @@ export const appConfig: ApplicationConfig = {
       LucideBell,
       LucideMenu,
       LucideFileText,
-      LucideCalendarDays
+      LucideCalendarDays,
     ),
   ],
 };

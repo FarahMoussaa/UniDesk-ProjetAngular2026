@@ -8,6 +8,7 @@ import { Component, Input } from '@angular/core';
   templateUrl: './loading-spinner.component.html',
 })
 export class LoadingSpinnerComponent {
+  @Input() label = 'Loading…';
   @Input() size = 24;
   @Input() loading = true;
 }

@@ -1,0 +1,141 @@
+<app-page-header title="My Events" subtitle="Find your registrations and your favorite events.">
+  <a routerLink="/campus-life/events" class="btn-secondary">Explore events</a>
+</app-page-header>
+
+<!-- Onglets -->
+<div class="mb-6 inline-flex rounded-lg border border-line bg-white p-1" role="tablist">
+  <button
+    type="button"
+    role="tab"
+    (click)="tab.set('registrations')"
+    [attr.aria-selected]="tab() === 'registrations'"
+    class="flex items-center gap-2 rounded-md px-4 py-1.5 text-sm font-medium transition cursor-pointer"
+    [class]="tab() === 'registrations' ? 'bg-navy text-white' : 'text-slate-blue hover:text-navy'"
+  >
+    <lucide-icon [img]="icons.Ticket" [size]="15" /> Registrations ({{ registrations().length }})
+  </button>
+  <button
+    type="button"
+    role="tab"
+    (click)="tab.set('favorites')"
+    [attr.aria-selected]="tab() === 'favorites'"
+    class="flex items-center gap-2 rounded-md px-4 py-1.5 text-sm font-medium transition cursor-pointer"
+    [class]="tab() === 'favorites' ? 'bg-navy text-white' : 'text-slate-blue hover:text-navy'"
+  >
+    <lucide-icon [img]="icons.Heart" [size]="15" /> Favorites ({{ favorites().length }})
+  </button>
+</div>
+
+@if (loading()) {
+  <app-loading-spinner />
+} @else if (error()) {
+  <app-empty-state
+    variant="error"
+    title="Loading error"
+    message="Make sure JSON Server is running."
+  >
+    <button type="button" class="btn-primary" (click)="load()">Try again</button>
+  </app-empty-state>
+} @else {
+  @switch (tab()) {
+    @case ('registrations') {
+      @if (registrations().length === 0) {
+        <app-empty-state
+          [icon]="icons.CalendarX2"
+          title="No registrations"
+          message="You are not registered for any event yet."
+        >
+          <a routerLink="/campus-life/events" class="btn-primary">Discover events</a>
+        </app-empty-state>
+      } @else {
+        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-blue">Upcoming</h2>
+        <div class="space-y-3">
+          @for (r of upcoming(); track r.id) {
+            <div class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
+              <div
+                class="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg bg-navy text-white"
+              >
+                <span class="text-lg font-bold leading-none">{{
+                  r.event.startDate | date: 'dd'
+                }}</span>
+                <span class="text-[10px] uppercase">{{ r.event.startDate | date: 'MMM' }}</span>
+              </div>
+              <div class="flex-1">
+                <a
+                  [routerLink]="['/campus-life/events', r.event.id]"
+                  class="font-semibold text-ink hover:text-navy"
+                >
+                  {{ r.event.title }}
+                </a>
+                <p class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-blue">
+                  <span class="flex items-center gap-1"
+                    ><lucide-icon [img]="icons.CalendarDays" [size]="14" />
+                    {{ r.event.startDate | date: 'EEE, MMM d, h:mm a' }}</span
+                  >
+                  <span class="flex items-center gap-1"
+                    ><lucide-icon [img]="icons.MapPin" [size]="14" /> {{ r.event.location }}</span
+                  >
+                </p>
+                <p class="mt-1 text-xs text-slate-blue">
+                  Registered on {{ r.createdAt | date: 'short' }}
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span [appEventStatus]="r.event">{{ r.event | eventStatus }}</span>
+                <button type="button" class="btn-danger" (click)="toCancel.set(r)">Cancel</button>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-sm text-slate-blue">No upcoming events.</p>
+          }
+        </div>
+
+        @if (past().length) {
+          <h2 class="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-blue">
+            History
+          </h2>
+          <div class="space-y-2">
+            @for (r of past(); track r.id) {
+              <div class="card flex items-center justify-between p-4 opacity-75">
+                <div>
+                  <p class="font-medium text-ink">{{ r.event.title }}</p>
+                  <p class="text-xs text-slate-blue">{{ r.event.startDate | date: 'longDate' }}</p>
+                </div>
+                <span [appEventStatus]="r.event">{{ r.event | eventStatus }}</span>
+              </div>
+            }
+          </div>
+        }
+      }
+    }
+    @case ('favorites') {
+      <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        @for (event of favorites(); track event.id) {
+          <!-- Réutilisation du même composant enfant EventCard -->
+          <app-event-card
+            [event]="event"
+            [registered]="eventService.isRegistered(event.id)"
+            (favoriteToggle)="removeFavorite($event)"
+          />
+        } @empty {
+          <div class="sm:col-span-2 xl:col-span-3">
+            <app-empty-state
+              [icon]="icons.Heart"
+              title="No favorites"
+              message="Click the heart on an event to add it here."
+            />
+          </div>
+        }
+      </div>
+    }
+  }
+}
+
+<app-confirm-dialog
+  [open]="toCancel() !== null"
+  title="Cancel registration?"
+  [message]="'Your seat for &quot;' + (toCancel()?.event?.title ?? '') + '&quot; will be released.'"
+  confirmLabel="Yes, cancel"
+  (confirm)="confirmCancel()"
+  (cancel)="toCancel.set(null)"
+/>

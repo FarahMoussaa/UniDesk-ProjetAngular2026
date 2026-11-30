@@ -20,7 +20,10 @@ export class HighlightRecentDirective {
     return this._date;
   }
 
-  constructor(private readonly el: ElementRef, private readonly renderer: Renderer2) {}
+  constructor(
+    private readonly el: ElementRef,
+    private readonly renderer: Renderer2,
+  ) {}
 
   private apply(dateString: string | null): void {
     this.renderer.removeClass(this.el.nativeElement, 'highlight-recent');

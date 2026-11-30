@@ -6,12 +6,19 @@
 </app-page-header>
 
 <section class="welcome">
-  <p>Connected as <strong>{{ (student$ | async)?.studentId }}</strong> — {{ (student$ | async)?.firstName }} {{ (student$ | async)?.lastName }}</p>
+  <p>
+    Connected as <strong>{{ (student$ | async)?.studentId }}</strong> —
+    {{ (student$ | async)?.firstName }} {{ (student$ | async)?.lastName }}
+  </p>
 </section>
 
 <section class="stats">
   <app-statistics-card value="0" label="Active requests" icon="FileText"></app-statistics-card>
-  <app-statistics-card value="0" label="Event registrations" icon="CalendarDays"></app-statistics-card>
+  <app-statistics-card
+    value="0"
+    label="Event registrations"
+    icon="CalendarDays"
+  ></app-statistics-card>
   <app-statistics-card value="0" label="Unread announcements" icon="Bell"></app-statistics-card>
   <app-statistics-card value="0" label="Active publications" icon="Search"></app-statistics-card>
 </section>

@@ -1,26 +1,37 @@
-<aside class="sidebar">
-  <div class="logo">
-    <svg lucideLayoutDashboard [size]="28"></svg>
-    <span class="logo-text">Uni<span class="logo-text-accent">Desk</span></span>
-  </div>
-  <nav class="nav">
-    <a
-      routerLink="/dashboard"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      class="nav-link"
+<aside
+  class="fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col bg-primary text-white transition-transform md:sticky md:top-0 md:h-screen md:shrink-0 md:translate-x-0"
+  [class.-translate-x-full]="!open"
+>
+  <div class="flex h-[68px] items-center justify-between px-6">
+    <span class="flex items-center gap-2 text-xl font-bold tracking-tight">
+      <span class="flex size-8 items-center justify-center rounded-lg bg-accent text-primary">
+        <app-icon name="GraduationCap" [size]="20" />
+      </span>
+      <span>Uni<span class="text-accent">Desk</span></span>
+    </span>
+    <button
+      type="button"
+      class="rounded-lg p-1.5 text-white/80 hover:bg-white/10 md:hidden"
+      aria-label="Close menu"
       (click)="close.emit()"
     >
-      <svg lucideLayoutDashboard [size]="20"></svg>
-      <span class="nav-label">Dashboard</span>
-    </a>
-    <a routerLink="/lost-found" routerLinkActive="active" class="nav-link" (click)="close.emit()">
-      <svg lucideSearch [size]="20"></svg>
-      <span class="nav-label">Lost &amp; Found</span>
-    </a>
-    <a routerLink="/profile" routerLinkActive="active" class="nav-link" (click)="close.emit()">
-      <svg lucideUserRound [size]="20"></svg>
-      <span class="nav-label">My Profile</span>
-    </a>
+      <app-icon name="X" [size]="20" />
+    </button>
+  </div>
+
+  <nav class="mt-2 flex flex-1 flex-col gap-1 px-3" aria-label="Main navigation">
+    @for (item of navItems; track item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="bg-white/10 shadow-[inset_4px_0_0_var(--color-accent)]"
+        (click)="close.emit()"
+        class="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
+      >
+        <app-icon [name]="item.icon" [size]="20" />
+        {{ item.label }}
+      </a>
+    }
   </nav>
+
+  <p class="px-6 py-4 text-xs text-white/50">University Services Companion</p>
 </aside>

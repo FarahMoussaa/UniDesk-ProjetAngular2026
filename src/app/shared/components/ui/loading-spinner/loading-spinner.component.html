@@ -1,5 +1,5 @@
 @if (loading) {
-  <div class="spinner" role="status" aria-label="Loading">
+  <div class="spinner" role="status" [attr.aria-label]="label">
     <svg
       [attr.width]="size"
       [attr.height]="size"
@@ -7,14 +7,7 @@
       fill="none"
       class="spinner-ring"
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        stroke="#063D60"
-        stroke-width="3"
-        stroke-linecap="round"
-      >
+      <circle cx="12" cy="12" r="9" stroke="#063D60" stroke-width="3" stroke-linecap="round">
         <animate
           attributeName="stroke-dasharray"
           values="18.85,56.55;56.55,18.85"

@@ -15,19 +15,17 @@ describe('PublicationFormPage', () => {
     service = {
       create: vi.fn().mockReturnValue(of({ id: 'new' })),
       update: vi.fn().mockReturnValue(of({ id })),
-      getItem: vi
-        .fn()
-        .mockReturnValue(
-          of({
-            studentId: owner,
-            title: 'Lost book',
-            description: 'A blue book lost on campus',
-            location: 'Library',
-            date: '2026-01-01',
-            type: 'lost',
-            category: 'books',
-          }),
-        ),
+      getItem: vi.fn().mockReturnValue(
+        of({
+          studentId: owner,
+          title: 'Lost book',
+          description: 'A blue book lost on campus',
+          location: 'Library',
+          date: '2026-01-01',
+          type: 'lost',
+          category: 'books',
+        }),
+      ),
     };
     TestBed.configureTestingModule({
       imports: [PublicationFormPage],

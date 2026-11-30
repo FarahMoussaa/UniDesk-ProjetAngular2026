@@ -14,8 +14,7 @@ describe('StatusBadgeComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Recovered');
   });
 
-  const badgeEl = (): HTMLElement =>
-    fixture.nativeElement.querySelector('.badge')!;
+  const badgeEl = (): HTMLElement => fixture.nativeElement.querySelector('.badge')!;
 
   it('maps recovered to the green variant class', () => {
     fixture.componentInstance.status = 'recovered';

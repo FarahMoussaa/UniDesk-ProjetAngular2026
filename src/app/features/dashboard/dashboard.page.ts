@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DashboardChartsComponent } from './components/dashboard-charts.component';
 import { DashboardService } from './services/dashboard.service';
 import {
   RecentActivityListComponent,
@@ -14,6 +15,7 @@ type DashboardData =
   selector: 'app-dashboard',
   imports: [
     RouterLink,
+    DashboardChartsComponent,
     StatisticsCardComponent,
     RecentActivityListComponent,
     UpcomingEventsListComponent,
@@ -21,7 +23,20 @@ type DashboardData =
     QuickActionsComponent,
   ],
   template: ` <div class="space-y-6">
-    <h1 class="text-3xl font-bold text-primary">Student dashboard</h1>
+    <header
+      class="rounded-card border border-border bg-surface p-6 sm:p-8 flex flex-wrap justify-between gap-4"
+    >
+      <div>
+        <p class="text-xs uppercase tracking-widest text-secondary font-semibold mb-2">
+          Your university, connected
+        </p>
+        <h1 class="text-3xl font-bold text-primary">Student dashboard</h1>
+        <p class="text-secondary mt-2">A clear view of your requests, campus life and community.</p>
+      </div>
+      <button class="btn-secondary self-center" (click)="load()" [disabled]="loading()">
+        Refresh overview
+      </button>
+    </header>
     @if (error()) {
       <p role="alert" class="text-error">{{ error() }}</p>
       <button class="ud-button" (click)="load()">Retry</button>
@@ -53,13 +68,44 @@ type DashboardData =
             icon="search"
         /></a>
       </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <a routerLink="/services" class="ud-panel"
+          ><p class="text-sm text-secondary">Available university services</p>
+          <strong class="text-2xl text-primary">{{ d.stats.services }}</strong></a
+        ><a routerLink="/checklist" class="ud-panel"
+          ><p class="text-sm text-secondary">Required documents prepared</p>
+          <strong class="text-2xl text-primary"
+            >{{ d.checklist.done }} / {{ d.checklist.total }}</strong
+          >
+          <div class="h-2 bg-border rounded mt-3 overflow-hidden">
+            <div class="h-full bg-accent" [style.width.%]="d.stats.checklistPercent"></div></div></a
+        ><a routerLink="/notifications" class="ud-panel"
+          ><p class="text-sm text-secondary">Unread notifications</p>
+          <strong class="text-2xl text-primary">{{ d.stats.notifications }}</strong></a
+        >
+      </div>
+      <app-dashboard-charts [data]="d" />
       <app-quick-actions />
       <div class="grid gap-6 lg:grid-cols-2">
         <app-recent-activity-list [items]="d.activity" /><app-upcoming-events-list
           [events]="d.events"
         />
       </div>
-      <app-recent-requests-list [requests]="d.requests" />
+      <div class="grid gap-6 lg:grid-cols-2">
+        <app-recent-requests-list [requests]="d.requests" />
+        <section class="ud-panel">
+          <h2 class="ud-heading">Announcements to catch up on</h2>
+          @for (notice of d.notices; track notice.title) {
+            <a
+              class="block py-3 border-b border-border text-sm text-primary"
+              [routerLink]="notice.route"
+              >{{ notice.title }}</a
+            >
+          } @empty {
+            <p class="text-secondary text-sm">You're all caught up.</p>
+          }
+        </section>
+      </div>
     }
   </div>`,
 })

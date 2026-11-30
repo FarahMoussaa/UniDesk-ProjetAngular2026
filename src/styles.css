@@ -3,21 +3,21 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary: #063D60;
-  --color-accent: #9CB93F;
-  --color-secondary: #4F6B80;
+  --color-primary: #063d60;
+  --color-accent: #9cb93f;
+  --color-secondary: #4f6b80;
 
-  --color-background: #F5F7F8;
-  --color-surface: #FFFFFF;
-  --color-border: #E7EDF0;
+  --color-background: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-border: #e7edf0;
 
   --color-text: #243746;
   --color-muted: #718096;
 
-  --color-success: #16A34A;
-  --color-warning: #D97706;
-  --color-error: #DC2626;
-  --color-info: #2563EB;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-info: #2563eb;
 
   --radius-card: 14px;
   --radius-button: 8px;
@@ -27,13 +27,81 @@
 }
 
 .highlight-recent {
-  border-left: 3px solid #9CB93F !important;
-  background: rgba(156, 185, 63, 0.10) !important;
+  border-left: 3px solid #9cb93f !important;
+  background: rgba(156, 185, 63, 0.1) !important;
 }
 
 @layer components {
- .ud-input { @apply block w-full mt-2 rounded-input border border-border bg-surface px-3 py-2.5 text-text focus:outline-2 focus:outline-primary; }
- .ud-button { @apply rounded-button bg-primary px-4 py-2.5 text-white font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed; }
- .ud-panel { @apply rounded-card border border-border bg-surface p-6; }
- .ud-heading { @apply text-xl font-semibold text-primary mb-4; }
+  .ud-input {
+    @apply block w-full mt-2 rounded-input border border-border bg-surface px-3 py-2.5 text-text focus:outline-2 focus:outline-primary;
+  }
+  .ud-button {
+    @apply rounded-button bg-primary px-4 py-2.5 text-white font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .ud-panel {
+    @apply rounded-card border border-border bg-surface p-6;
+  }
+  .ud-heading {
+    @apply text-xl font-semibold text-primary mb-4;
+  }
+}
+
+@theme {
+  --color-navy: var(--color-primary);
+  --color-fresh: var(--color-accent);
+  --color-slate-blue: var(--color-secondary);
+  --color-page: var(--color-background);
+  --color-line: var(--color-border);
+  --color-ink: var(--color-text);
+}
+/* Composants CSS réutilisables : mêmes boutons / cartes / champs dans tout UniDesk */
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-xl shadow-sm;
+  }
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
+           disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-navy/90;
+  }
+  .btn-secondary {
+    @apply bg-white text-navy border border-line hover:bg-page;
+  }
+  .btn-success {
+    @apply bg-fresh text-navy hover:bg-fresh/90;
+  }
+  .btn-danger {
+    @apply bg-white text-red-600 border border-red-200 hover:bg-red-50;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-ink mb-1;
+  }
+  .form-input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink
+           placeholder:text-slate-blue/60 focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy;
+  }
+  .form-input-error {
+    @apply border-red-400 focus:ring-red-200 focus:border-red-400;
+  }
+  .form-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }

@@ -22,9 +22,7 @@ describe('ConfirmDialogComponent', () => {
     const overlay: HTMLElement = fixture.nativeElement.querySelector('.overlay')!;
     expect(overlay).toBeTruthy();
     expect(fixture.nativeElement.textContent).toContain('Delete publication?');
-    expect(fixture.nativeElement.textContent).toContain(
-      'This action cannot be undone.'
-    );
+    expect(fixture.nativeElement.textContent).toContain('This action cannot be undone.');
   });
 
   it('emits confirmed on confirm button click', () => {
@@ -32,9 +30,7 @@ describe('ConfirmDialogComponent', () => {
     fixture.componentInstance.visible = true;
     fixture.componentInstance.confirmed.subscribe(() => (confirmed = true));
     fixture.detectChanges();
-    const btn: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '.btn-danger'
-    )!;
+    const btn: HTMLButtonElement = fixture.nativeElement.querySelector('.btn-danger')!;
     btn.click();
     expect(confirmed).toBe(true);
   });
@@ -44,9 +40,7 @@ describe('ConfirmDialogComponent', () => {
     fixture.componentInstance.visible = true;
     fixture.componentInstance.cancelled.subscribe(() => (cancelled = true));
     fixture.detectChanges();
-    const btn: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '.btn-secondary'
-    )!;
+    const btn: HTMLButtonElement = fixture.nativeElement.querySelector('.btn-secondary')!;
     btn.click();
     expect(cancelled).toBe(true);
   });

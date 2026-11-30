@@ -1,0 +1,128 @@
+<a
+  routerLink="/campus-life/events"
+  class="mb-4 inline-flex items-center gap-1 text-sm font-medium text-slate-blue hover:text-navy"
+>
+  <lucide-icon [img]="icons.ArrowLeft" [size]="16" /> Back to events
+</a>
+
+@if (loading()) {
+  <app-loading-spinner label="Loading event..." />
+} @else if (error() || !event()) {
+  <app-empty-state
+    variant="error"
+    title="Event not found"
+    message="This event does not exist or has been deleted."
+  >
+    <a routerLink="/campus-life/events" class="btn-primary">View all events</a>
+  </app-empty-state>
+} @else {
+  <!-- "as" crée une variable locale typée pour éviter de répéter event()! -->
+  @if (event(); as e) {
+    <div class="grid gap-6 lg:grid-cols-3">
+      <article class="card overflow-hidden lg:col-span-2">
+        <div class="bg-gradient-to-br p-6 text-white" [ngClass]="categoryStyles[e.category]">
+          <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-navy">{{
+            e.category
+          }}</span>
+          <h1 class="mt-4 text-2xl font-bold sm:text-3xl">{{ e.title }}</h1>
+          <p class="mt-1 text-sm text-white/80">Organized by {{ e.organizer }}</p>
+        </div>
+
+        <div class="p-6">
+          <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-blue">
+            Description
+          </h2>
+          <p class="leading-relaxed text-ink">{{ e.description }}</p>
+
+          @if (e.tags.length) {
+            <div class="mt-6 flex flex-wrap gap-2">
+              @for (tag of e.tags; track tag) {
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-page px-3 py-1 text-xs text-slate-blue"
+                >
+                  <lucide-icon [img]="icons.Tag" [size]="12" /> {{ tag | titlecase }}
+                </span>
+              }
+            </div>
+          }
+        </div>
+      </article>
+
+      <aside class="card h-fit space-y-5 p-6">
+        <div class="flex items-center justify-between">
+          <span [appEventStatus]="e">{{ e | eventStatus }}</span>
+          <button
+            type="button"
+            class="btn-secondary !px-3"
+            (click)="toggleFavorite()"
+            [attr.aria-pressed]="e.isFavorite"
+          >
+            <lucide-icon
+              [img]="icons.Heart"
+              [size]="16"
+              [class]="e.isFavorite ? 'fill-red-500 text-red-500' : ''"
+            />
+            {{ e.isFavorite ? 'Favorite' : 'Add to favorites' }}
+          </button>
+        </div>
+
+        <ul class="space-y-3 text-sm">
+          <li class="flex gap-3">
+            <lucide-icon [img]="icons.CalendarDays" [size]="18" class="text-navy" />
+            <span>{{ e.startDate | date: 'fullDate' }}</span>
+          </li>
+          <li class="flex gap-3">
+            <lucide-icon [img]="icons.Clock" [size]="18" class="text-navy" />
+            <span
+              >{{ e.startDate | date: 'h:mm a' }} –
+              {{ e.endDate | date: (sameDay(e) ? 'h:mm a' : 'MMM d, h:mm a') }}</span
+            >
+          </li>
+          <li class="flex gap-3">
+            <lucide-icon [img]="icons.MapPin" [size]="18" class="text-navy" />
+            <span>{{ e.location }}</span>
+          </li>
+          <li class="flex gap-3">
+            <lucide-icon [img]="icons.Building" [size]="18" class="text-navy" />
+            <span>{{ e.organizer }}</span>
+          </li>
+          <li class="flex gap-3">
+            <lucide-icon [img]="icons.Users" [size]="18" class="text-navy" />
+            <span
+              >{{ e.registeredCount }} registered out of {{ e.capacity }} ·
+              <strong>{{ seatsLeft() }}</strong> seat(s) left</span
+            >
+          </li>
+        </ul>
+
+        <!-- Bouton d'inscription selon l'état -->
+        @if (isRegistered()) {
+          <div class="rounded-lg bg-fresh/15 p-3 text-sm font-medium text-[#5d7320]">
+            <lucide-icon [img]="icons.CircleCheck" [size]="16" class="mr-1 inline" />
+            You are registered for this event.
+          </div>
+          <a routerLink="/campus-life/my-events" class="btn-secondary w-full"
+            >Manage my registrations</a
+          >
+        } @else if (canRegister()) {
+          <a [routerLink]="['/campus-life/events', e.id, 'register']" class="btn-primary w-full"
+            >Register</a
+          >
+        } @else {
+          @switch (status()) {
+            @case ('full') {
+              <p class="text-sm text-amber-700">This event is full.</p>
+            }
+            @case ('past') {
+              <p class="text-sm text-slate-blue">This event has ended.</p>
+            }
+            @case ('ongoing') {
+              <p class="text-sm text-navy">The event is ongoing, registrations are closed.</p>
+            }
+          }
+          <button type="button" class="btn-primary w-full" disabled>Registrations closed</button>
+        }
+      </aside>
+    </div>
+  }
+}

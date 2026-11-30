@@ -4,9 +4,10 @@ export interface Student {
   lastName: string;
   email: string;
   studentId: string;
+  studyLevel?: 'L1' | 'L2' | 'L3' | 'M1' | 'M2' | 'PhD';
   academicLevel?: string;
   specialization?: string;
-  avatarUrl?: string;
+  avatarUrl?: string | null;
 }
 
 export interface StudentUpdate {
@@ -15,7 +16,7 @@ export interface StudentUpdate {
   email?: string;
   academicLevel?: string;
   specialization?: string;
-  avatarUrl?: string;
+  avatarUrl?: string | null;
 }
 
 export function studentFullName(student: Student): string {

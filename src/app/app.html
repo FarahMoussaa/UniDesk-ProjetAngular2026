@@ -1,8 +1,16 @@
-﻿<app-sidebar class="sidebar" [class.open]="sidebarOpen()" (close)="closeSidebar()"></app-sidebar>
-<div class="overlay" [class.show]="sidebarOpen()" (click)="closeSidebar()"></div>
-<div class="shell">
-  <app-navbar class="navbar" [pageTitle]="'UniDesk'" (menuToggle)="toggleSidebar()"></app-navbar>
-  <main class="content">
-    <router-outlet></router-outlet>
-  </main>
+<div class="min-h-screen md:flex">
+  @if (sidebarOpen()) {
+    <button
+      type="button"
+      aria-label="Close menu"
+      class="fixed inset-0 z-30 bg-black/40 md:hidden"
+      (click)="closeSidebar()"
+    ></button>
+  }
+  <app-sidebar [open]="sidebarOpen()" (close)="closeSidebar()" />
+  <div class="min-w-0 flex-1 flex flex-col">
+    <app-topbar (menuClick)="toggleSidebar()" />
+    <main class="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-8"><router-outlet /></main>
+  </div>
+  <app-toast-container />
 </div>

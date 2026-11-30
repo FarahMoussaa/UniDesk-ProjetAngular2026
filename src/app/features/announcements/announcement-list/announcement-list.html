@@ -1,0 +1,68 @@
+<app-page-header title="Announcements" subtitle="Official information from the university.">
+  <span class="rounded-full bg-navy/10 px-3 py-1.5 text-sm font-medium text-navy">
+    {{ service.unreadCount() }} unread
+  </span>
+</app-page-header>
+
+<section class="card mb-6 grid gap-3 p-4 md:grid-cols-[1fr_auto_auto_auto] md:items-center">
+  <app-search-bar placeholder="Search announcements..." (search)="search.set($event)" />
+
+  <!-- ngModel (FormsModule) : [ngModel] lit la valeur, (ngModelChange) reçoit la nouvelle -->
+  <select
+    class="form-input md:w-44"
+    [ngModel]="category()"
+    (ngModelChange)="category.set($event)"
+    aria-label="Category"
+  >
+    <option value="">All categories</option>
+    @for (cat of categories(); track cat) {
+      <option [value]="cat">{{ cat }}</option>
+    }
+  </select>
+  <select
+    class="form-input md:w-40"
+    [ngModel]="priority()"
+    (ngModelChange)="priority.set($event)"
+    aria-label="Priority"
+  >
+    <option value="">All priorities</option>
+    <option value="high">Important</option>
+    <option value="medium">Normal</option>
+    <option value="low">Info</option>
+  </select>
+  <label class="flex cursor-pointer items-center gap-2 text-sm whitespace-nowrap">
+    <input
+      type="checkbox"
+      class="h-4 w-4 accent-navy"
+      [checked]="unreadOnly()"
+      (change)="unreadOnly.set(!unreadOnly())"
+    />
+    Unread only
+  </label>
+</section>
+
+@if (loading()) {
+  <app-loading-spinner label="Loading announcements..." />
+} @else if (error()) {
+  <app-empty-state
+    variant="error"
+    title="Unable to load announcements"
+    message="Make sure JSON Server is running."
+  >
+    <button type="button" class="btn-primary" (click)="reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  <div class="space-y-4">
+    @for (a of filtered(); track a.id) {
+      <app-announcement-card
+        [announcement]="a"
+        [expanded]="expandedId() === a.id"
+        (toggle)="onToggle($event)"
+      />
+    } @empty {
+      <app-empty-state title="No announcements" message="No announcement matches your criteria.">
+        <button type="button" class="btn-secondary" (click)="resetFilters()">Reset filters</button>
+      </app-empty-state>
+    }
+  </div>
+}

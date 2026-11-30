@@ -1,8 +1,16 @@
-<div class="empty-state">
-  <svg lucideSearch [size]="48" class="empty-icon"></svg>
+<div
+  class="empty-state"
+  [class.text-error]="variant === 'error'"
+  [attr.role]="variant === 'error' ? 'alert' : null"
+>
+  @if (icon) {
+    <lucide-icon [img]="icon" [size]="40" class="empty-icon" />
+  } @else {
+    <svg lucideSearch [size]="40" class="empty-icon"></svg>
+  }
   <h3 class="empty-title">{{ title }}</h3>
   @if (message) {
     <p class="empty-message">{{ message }}</p>
   }
-  <ng-content select="[appEmptyAction]"></ng-content>
+  <ng-content />
 </div>

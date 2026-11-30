@@ -1,36 +1,38 @@
-export interface RequestSummary {
-  id: string;
-  studentId: string;
-  title: string;
-  status: 'submitted' | 'pending' | 'approved' | 'rejected' | 'completed' | 'closed';
-  submittedAt: string;
-}
-export interface EventSummary {
-  id: string;
-  title: string;
-  date: string;
-  location: string;
-}
-export interface EventRegistration {
-  id: string;
-  studentId: string;
-  eventId: string;
-  createdAt?: string;
-}
-export interface AnnouncementSummary {
-  id: string;
-  title: string;
-  date: string;
-}
+import { Student } from './student.model';
+import { AdministrativeRequest } from './request.model';
+import { CampusEvent } from './event.model';
 export interface ActivityItem {
   id: string;
   title: string;
   date: string;
   route: string;
 }
-export interface DashboardStats {
+export interface ChartDatum {
+  label: string;
+  value: number;
+}
+export interface MonthlyActivity {
+  label: string;
   requests: number;
   registrations: number;
-  announcements: number;
   publications: number;
+}
+export interface DashboardSnapshot {
+  student: Student;
+  requests: AdministrativeRequest[];
+  events: CampusEvent[];
+  activity: ActivityItem[];
+  stats: {
+    requests: number;
+    registrations: number;
+    announcements: number;
+    publications: number;
+    services: number;
+    notifications: number;
+    checklistPercent: number;
+  };
+  requestStatuses: ChartDatum[];
+  monthlyActivity: MonthlyActivity[];
+  checklist: { done: number; total: number };
+  notices: { title: string; route: string }[];
 }

@@ -1,10 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ActivityItem, EventSummary, RequestSummary } from '../../../core/models/dashboard.model';
+import { ActivityItem } from '../../../core/models/dashboard.model';
+import { CampusEvent } from '../../../core/models/event.model';
+import { AdministrativeRequest } from '../../../core/models/request.model';
 import { TimeAgoPipe } from '../../../shared/pipes/time-ago.pipe';
 import { HighlightRecentDirective } from '../../../shared/directives/highlight-recent.directive';
-import { StatusBadgeComponent } from '../../../shared/components/ui/status-badge/status-badge.component';
+import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
 @Component({
   selector: 'app-recent-activity-list',
   imports: [RouterLink, TimeAgoPipe, HighlightRecentDirective],
@@ -31,10 +33,10 @@ export class RecentActivityListComponent {
   template: `<section class="ud-panel">
     <h2 class="ud-heading">Upcoming events</h2>
     @for (event of events.slice(0, 3); track event.id) {
-      <a routerLink="/campus-life" class="block border-b border-border py-3"
+      <a [routerLink]="['/campus-life/events', event.id]" class="block border-b border-border py-3"
         >{{ event.title
         }}<span class="block text-sm text-muted"
-          >{{ event.date | date: 'medium' }} · {{ event.location }}</span
+          >{{ event.startDate | date: 'medium' }} · {{ event.location }}</span
         ></a
       >
     } @empty {
@@ -43,7 +45,7 @@ export class RecentActivityListComponent {
   </section>`,
 })
 export class UpcomingEventsListComponent {
-  @Input() events: EventSummary[] = [];
+  @Input() events: CampusEvent[] = [];
 }
 @Component({
   selector: 'app-recent-requests-list',
@@ -52,8 +54,9 @@ export class UpcomingEventsListComponent {
     <h2 class="ud-heading">Recent requests</h2>
     @for (request of requests.slice(0, 3); track request.id) {
       <div class="flex justify-between gap-3 border-b border-border py-3">
-        <a routerLink="/requests">{{ request.title }}</a
-        ><app-status-badge [status]="request.status" />
+        <a [routerLink]="['/requests', request.id]">{{ request.subject }}</a><app-status-badge
+          [status]="request.status"
+        />
       </div>
     } @empty {
       <p>No requests yet.</p>
@@ -61,7 +64,7 @@ export class UpcomingEventsListComponent {
   </section>`,
 })
 export class RecentRequestsListComponent {
-  @Input() requests: RequestSummary[] = [];
+  @Input() requests: AdministrativeRequest[] = [];
 }
 @Component({
   selector: 'app-quick-actions',

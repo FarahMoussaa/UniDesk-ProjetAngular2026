@@ -1,0 +1,73 @@
+<app-page-header
+  title="Notifications"
+  subtitle="Alerts about your events, announcements and requests."
+>
+  <button
+    type="button"
+    class="btn-secondary"
+    (click)="markAll()"
+    [disabled]="service.unreadCount() === 0"
+  >
+    <lucide-icon [img]="icons.CheckCheck" [size]="16" /> Mark all as read
+  </button>
+</app-page-header>
+
+<div class="mb-4 flex flex-wrap gap-2">
+  @for (f of filters; track f.value) {
+    <button
+      type="button"
+      (click)="filter.set(f.value)"
+      class="rounded-full border px-3 py-1 text-xs font-medium transition cursor-pointer"
+      [class]="
+        filter() === f.value
+          ? 'border-navy bg-navy text-white'
+          : 'border-line bg-white text-slate-blue hover:border-navy'
+      "
+    >
+      {{ f.label }}
+      @if (f.value === 'unread' && service.unreadCount() > 0) {
+        <span class="ml-1 rounded-full bg-fresh px-1.5 text-[10px] font-bold text-navy">{{
+          service.unreadCount()
+        }}</span>
+      }
+    </button>
+  }
+</div>
+
+@if (loading()) {
+  <app-loading-spinner label="Loading notifications..." />
+} @else if (error()) {
+  <app-empty-state
+    variant="error"
+    title="Unable to load notifications"
+    message="Make sure JSON Server is running."
+  >
+    <button type="button" class="btn-primary" (click)="reload()">Try again</button>
+  </app-empty-state>
+} @else if (visible().length === 0) {
+  <app-empty-state
+    [icon]="icons.BellOff"
+    title="No notifications"
+    message="You are all caught up!"
+  />
+} @else {
+  <ul class="card divide-y divide-line overflow-hidden">
+    @for (n of visible(); track n.id) {
+      <app-notification-item
+        [notification]="n"
+        (open)="onOpen($event)"
+        (markRead)="onMarkRead($event)"
+        (remove)="toDelete.set($event)"
+      />
+    }
+  </ul>
+}
+
+<app-confirm-dialog
+  [open]="toDelete() !== null"
+  title="Delete notification?"
+  message="This action cannot be undone."
+  confirmLabel="Delete"
+  (confirm)="confirmDelete()"
+  (cancel)="toDelete.set(null)"
+/>
