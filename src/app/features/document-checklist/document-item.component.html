@@ -1,0 +1,65 @@
+<article appCard class="p-4">
+  <div class="flex items-start gap-3">
+    <input
+      appInput
+      type="checkbox"
+      class="mt-1 size-5 shrink-0"
+      [id]="'doc-' + document().id"
+      [checked]="checked()"
+      (change)="toggled.emit(document().id)"
+    />
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <label
+          class="cursor-pointer text-base font-semibold"
+          [for]="'doc-' + document().id"
+          [class]="checked() ? 'text-muted line-through' : 'text-primary'"
+        >
+          {{ document().name }}
+        </label>
+        <span
+          class="rounded-full px-2 py-0.5 text-xs font-medium"
+          [class]="document().required ? 'bg-info/10 text-info' : 'bg-border text-muted'"
+        >
+          {{ document().required ? 'Required' : 'Optional' }}
+        </span>
+      </div>
+
+      <p class="mt-1 text-sm text-muted">{{ document().description }}</p>
+
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button
+          appButton
+          variant="secondary"
+          type="button"
+          class="transition"
+          [attr.aria-expanded]="showInstructions()"
+          (click)="showInstructions.set(!showInstructions())"
+        >
+          {{ showInstructions() ? 'Hide instructions' : 'View instructions' }}
+        </button>
+
+        @if (document().template; as template) {
+          <button
+            appButton
+            variant="secondary"
+            type="button"
+            class="inline-flex items-center gap-1.5 transition"
+            [appDownloadFile]="template.fileName"
+            [fileContent]="template.content"
+          >
+            <app-icon name="Download" [size]="16" />
+            Download template
+          </button>
+        }
+      </div>
+
+      @if (showInstructions()) {
+        <p class="mt-3 rounded-lg bg-background p-3 text-sm leading-relaxed">
+          {{ document().instructions }}
+        </p>
+      }
+    </div>
+  </div>
+</article>

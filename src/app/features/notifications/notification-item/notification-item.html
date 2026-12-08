@@ -1,0 +1,59 @@
+<li
+  class="flex gap-4 p-4 transition hover:bg-page"
+  [ngClass]="{ 'bg-navy/[0.03]': !notification.isRead }"
+>
+  <span
+    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+    [ngClass]="typeConfig[notification.type].style"
+  >
+    <app-icon [name]="typeConfig[notification.type].icon" [size]="18" />
+  </span>
+
+  <button
+    appButton
+    variant="content"
+    layout="block"
+    type="button"
+    class="flex-1"
+    (click)="open.emit(notification)"
+  >
+    <p
+      class="flex items-center gap-2 text-sm text-ink"
+      [class.font-semibold]="!notification.isRead"
+    >
+      {{ notification.title }}
+      @if (!notification.isRead) {
+        <span class="h-2 w-2 rounded-full bg-fresh" aria-label="Unread"></span>
+      }
+    </p>
+    <p class="mt-0.5 text-sm text-slate-blue">{{ notification.message }}</p>
+    <p class="mt-1 text-xs text-slate-blue/80">
+      {{ typeConfig[notification.type].label }} · {{ notification.createdAt | appDate }}
+    </p>
+  </button>
+
+  <div class="flex shrink-0 items-start gap-1">
+    @if (!notification.isRead) {
+      <button
+        appButton
+        variant="content"
+        type="button"
+        (click)="markRead.emit(notification)"
+        title="Mark as read"
+        aria-label="Mark as read"
+      >
+        <app-icon name="Check" [size]="16" />
+      </button>
+    }
+    <button
+      appButton
+      variant="content"
+      type="button"
+      (click)="remove.emit(notification)"
+      title="Delete"
+      aria-label="Delete"
+    >
+      <app-icon name="Trash2" [size]="16" />
+    </button>
+  </div>
+</li>

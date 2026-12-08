@@ -3,8 +3,8 @@
   description="Publish and discover lost or found objects within the university."
 >
   <div appPageHeaderAction class="flex flex-wrap gap-3">
-    <a routerLink="/lost-found/mine" class="action-btn">Show my publications</a>
-    <a routerLink="/lost-found/new" class="action-btn">+ Publish an item</a>
+    <a appButton variant="secondary" routerLink="/lost-found/mine">Show my publications</a>
+    <a appButton variant="secondary" appFormLink="/lost-found/new">+ Publish an item</a>
   </div>
 </app-page-header>
 
@@ -19,8 +19,8 @@
   </div>
 } @else if (error()) {
   <div class="list-container error">
-    <p class="error-message">{{ error() }}</p>
-    <button class="btn-retry" (click)="load()">Try again</button>
+    <app-feedback [message]="error() || ''" />
+    <button appButton variant="secondary" (click)="load()">Try again</button>
   </div>
 } @else if (items().length === 0) {
   <app-empty-state

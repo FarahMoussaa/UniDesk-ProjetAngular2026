@@ -13,13 +13,6 @@ export function universityEmailValidator(domain: string): ValidatorFn {
   };
 }
 
-/** Refuse un champ qui ne contient que des espaces. */
-export const noWhitespaceValidator: ValidatorFn = (control) => {
-  const value = control.value as string | null;
-  if (value === null || value === '') return null;
-  return value.trim().length === 0 ? { whitespace: true } : null;
-};
-
 /**
  * Validateur ASYNCHRONE : interroge le serveur pour savoir si l'email est déjà
  * inscrit à cet événement. `timer(400)` évite d'envoyer une requête à chaque touche

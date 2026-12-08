@@ -1,0 +1,59 @@
+<a
+  routerLink="/checklist"
+  class="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-primary"
+>
+  <app-icon name="ArrowLeft" [size]="16" />
+  Back to checklists
+</a>
+
+@switch (status()) {
+  @case ('loading') {
+    <app-loading-spinner />
+  }
+  @case ('error') {
+    <app-empty-state
+      title="Checklist not found"
+      message="This procedure does not exist or could not be loaded."
+    >
+      <a appButton variant="primary" routerLink="/checklist"> Back to checklists </a>
+    </app-empty-state>
+  }
+  @case ('ready') {
+    @if (procedure(); as p) {
+      <app-page-header [title]="p.title" [description]="p.service?.name ?? ''" />
+
+      <section appCard class="mb-6 p-5">
+        <app-progress-bar label="Required documents prepared" [value]="summary().percent" />
+        <p class="mt-3 text-sm text-muted">
+          {{ summary().done }} of {{ summary().total }} required documents ready &middot;
+          <span class="font-medium text-primary">{{ summary().percent | progressStatus }}</span>
+        </p>
+      </section>
+
+      @if (summary().percent === 100) {
+        <app-feedback tone="success"
+          >All required documents are ready. You can now submit your request.</app-feedback
+        >
+      }
+
+      @if (saveError()) {
+        <app-feedback>Your change could not be saved. Please try again.</app-feedback>
+      }
+
+      <div class="flex flex-col gap-3">
+        @for (doc of documents(); track doc.id) {
+          <app-document-item
+            [document]="doc"
+            [checked]="checkedIds().includes(doc.id)"
+            (toggled)="toggle($event)"
+          />
+        } @empty {
+          <app-empty-state
+            title="No documents required"
+            message="This procedure does not require any document."
+          />
+        }
+      </div>
+    }
+  }
+}

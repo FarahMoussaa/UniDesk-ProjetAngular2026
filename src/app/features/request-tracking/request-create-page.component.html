@@ -1,0 +1,94 @@
+<app-modal-dialog title="New request" [busy]="submitting()" (closed)="modals.close()">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5" novalidate>
+    <app-form-field
+      label="Procedure"
+      fieldId="request-procedure"
+      [control]="form.controls.procedureId"
+      ><select appInput formControlName="procedureId">
+        <option [ngValue]="null" disabled>Select a procedure</option>
+        @for (p of procedures(); track p.id) {
+          <option [ngValue]="p.id">{{ p.title }} ({{ p.service?.name }})</option>
+        }
+      </select>
+      @if (selectedProcedureId(); as procedureId) {
+        <a
+          [routerLink]="['/checklist', procedureId]"
+          class="inline-block mt-2 text-sm text-primary underline"
+          >Review the document checklist</a
+        >
+      }
+    </app-form-field>
+    <app-form-field label="Subject" fieldId="request-subject" [control]="form.controls.subject"
+      ><input appInput formControlName="subject" placeholder="Short title of your request"
+    /></app-form-field>
+    <app-form-field
+      label="Description"
+      fieldId="request-description"
+      [control]="form.controls.description"
+      [hint]="form.controls.description.value.length + '/500 characters'"
+    >
+      <textarea
+        appInput
+        formControlName="description"
+        rows="5"
+        placeholder="Explain what you need and why"
+      ></textarea>
+    </app-form-field>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <app-form-field
+        label="Contact email"
+        fieldId="request-email"
+        [control]="form.controls.contactEmail"
+        ><input appInput type="email" formControlName="contactEmail" placeholder="name@univ.tn"
+      /></app-form-field>
+      <app-form-field
+        label="Phone"
+        fieldId="request-phone"
+        [control]="form.controls.contactPhone"
+        hint="Use 8 to 15 digits, with an optional country code."
+        ><input appInput type="tel" formControlName="contactPhone" placeholder="+216 20 123 456"
+      /></app-form-field>
+    </div>
+    <app-form-field
+      label="How do you want to receive the result?"
+      fieldId="request-delivery"
+      [control]="form.controls.deliveryMethod"
+      ><select appInput formControlName="deliveryMethod">
+        @for (method of deliveryMethods; track method) {
+          <option [ngValue]="method">{{ method }}</option>
+        }
+      </select></app-form-field
+    >
+    @if (needsAddress()) {
+      <app-form-field
+        label="Postal address"
+        fieldId="request-address"
+        [control]="form.controls.deliveryAddress"
+        ><input appInput formControlName="deliveryAddress" placeholder="Street, city, postal code"
+      /></app-form-field>
+    }
+    <app-form-field
+      label="Certification"
+      fieldId="request-certified"
+      [control]="form.controls.certified"
+      [errorMessages]="{ required: 'You must certify this statement.' }"
+      ><div class="flex items-start gap-3">
+        <input appInput type="checkbox" formControlName="certified" /><span
+          class="text-sm text-secondary"
+          >I certify that the information provided is accurate and that I have prepared the required
+          documents.</span
+        >
+      </div></app-form-field
+    >
+    @if (submitError()) {
+      <app-feedback
+        message="Your request could not be submitted. Check the API connection and try again."
+      />
+    }
+    <div class="flex flex-wrap justify-end gap-3 border-t border-border pt-5">
+      <button appButton variant="secondary" [disabled]="submitting()" (click)="modals.close()">
+        Cancel</button
+      ><button appButton type="submit" [loading]="submitting()">Submit request</button>
+    </div>
+  </form>
+</app-modal-dialog>

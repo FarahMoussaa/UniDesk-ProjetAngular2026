@@ -12,5 +12,6 @@
     <app-topbar (menuClick)="toggleSidebar()" />
     <main class="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-8"><router-outlet /></main>
   </div>
+  <router-outlet name="modal" />
   <app-toast-container />
 </div>

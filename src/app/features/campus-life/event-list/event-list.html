@@ -1,43 +1,31 @@
 <app-page-header
   title="Campus Life"
-  subtitle="Discover university events and sign up in one click."
+  description="Discover university events and sign up in one click."
 >
-  <a routerLink="/campus-life/my-events" class="btn-primary">
-    <lucide-icon [img]="icons.CalendarHeart" [size]="16" />
+  <a appButton variant="primary" routerLink="/campus-life/my-events">
+    <app-icon name="CalendarHeart" [size]="16" />
     My Events ({{ eventService.myEventsCount() }})
   </a>
 </app-page-header>
 
 <!-- Barre de filtres -->
-<section class="card mb-6 space-y-4 p-4">
+<section appCard class="card mb-6 space-y-4 p-4">
   <app-search-bar
+    [value]="search()"
     placeholder="Search for an event, a place, a club..."
-    (search)="onSearch($event)"
+    (searchChange)="onSearch($event)"
   />
 
   <div class="flex flex-wrap items-center gap-2">
-    <button
-      type="button"
-      (click)="selectCategory('')"
-      class="rounded-full border px-3 py-1 text-xs font-medium transition cursor-pointer"
-      [class]="
-        category() === ''
-          ? 'border-navy bg-navy text-white'
-          : 'border-line bg-white text-slate-blue hover:border-navy'
-      "
-    >
+    <button appFilterChip type="button" (click)="selectCategory('')" [selected]="category() === ''">
       All
     </button>
     @for (cat of categories; track cat) {
       <button
+        appFilterChip
         type="button"
         (click)="selectCategory(cat)"
-        class="rounded-full border px-3 py-1 text-xs font-medium transition cursor-pointer"
-        [class]="
-          category() === cat
-            ? 'border-navy bg-navy text-white'
-            : 'border-line bg-white text-slate-blue hover:border-navy'
-        "
+        [selected]="category() === cat"
       >
         {{ cat }}
       </button>
@@ -47,17 +35,19 @@
   <div class="flex flex-wrap gap-4 text-sm text-ink">
     <label class="flex cursor-pointer items-center gap-2">
       <input
+        appInput
         type="checkbox"
-        class="h-4 w-4 accent-navy"
+        class="h-4 w-4"
         [checked]="favoritesOnly()"
         (change)="favoritesOnly.set(!favoritesOnly())"
       />
-      <lucide-icon [img]="icons.Heart" [size]="14" class="text-red-500" /> Favorites only
+      <app-icon name="Heart" [size]="14" class="text-red-500" /> Favorites only
     </label>
     <label class="flex cursor-pointer items-center gap-2">
       <input
+        appInput
         type="checkbox"
-        class="h-4 w-4 accent-navy"
+        class="h-4 w-4"
         [checked]="hidePast()"
         (change)="hidePast.set(!hidePast())"
       />
@@ -71,7 +61,7 @@
   <app-loading-spinner label="Loading events..." />
 } @else if (error()) {
   <app-empty-state variant="error" title="Loading error" [message]="error()!">
-    <button type="button" class="btn-primary" (click)="loadEvents()">Try again</button>
+    <button appButton variant="primary" type="button" (click)="loadEvents()">Try again</button>
   </app-empty-state>
 } @else {
   <p class="mb-3 text-sm text-slate-blue">{{ visibleEvents().length }} event(s)</p>
@@ -89,7 +79,7 @@
           title="No events found"
           message="Try another search or remove some filters."
         >
-          <button type="button" class="btn-secondary" (click)="resetFilters()">
+          <button appButton variant="secondary" type="button" (click)="resetFilters()">
             Reset filters
           </button>
         </app-empty-state>

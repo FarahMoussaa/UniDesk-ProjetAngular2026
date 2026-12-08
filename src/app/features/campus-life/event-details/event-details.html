@@ -2,7 +2,7 @@
   routerLink="/campus-life/events"
   class="mb-4 inline-flex items-center gap-1 text-sm font-medium text-slate-blue hover:text-navy"
 >
-  <lucide-icon [img]="icons.ArrowLeft" [size]="16" /> Back to events
+  <app-icon name="ArrowLeft" [size]="16" /> Back to events
 </a>
 
 @if (loading()) {
@@ -13,17 +13,15 @@
     title="Event not found"
     message="This event does not exist or has been deleted."
   >
-    <a routerLink="/campus-life/events" class="btn-primary">View all events</a>
+    <a appButton variant="primary" routerLink="/campus-life/events">View all events</a>
   </app-empty-state>
 } @else {
   <!-- "as" crée une variable locale typée pour éviter de répéter event()! -->
   @if (event(); as e) {
     <div class="grid gap-6 lg:grid-cols-3">
-      <article class="card overflow-hidden lg:col-span-2">
+      <article appCard class="card overflow-hidden lg:col-span-2" layout="column" [fill]="true">
         <div class="bg-gradient-to-br p-6 text-white" [ngClass]="categoryStyles[e.category]">
-          <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-navy">{{
-            e.category
-          }}</span>
+          <app-status-badge [label]="e.category" />
           <h1 class="mt-4 text-2xl font-bold sm:text-3xl">{{ e.title }}</h1>
           <p class="mt-1 text-sm text-white/80">Organized by {{ e.organizer }}</p>
         </div>
@@ -40,7 +38,7 @@
                 <span
                   class="inline-flex items-center gap-1 rounded-full bg-page px-3 py-1 text-xs text-slate-blue"
                 >
-                  <lucide-icon [img]="icons.Tag" [size]="12" /> {{ tag | titlecase }}
+                  <app-icon name="Tag" [size]="12" /> {{ tag | titlecase }}
                 </span>
               }
             </div>
@@ -48,17 +46,18 @@
         </div>
       </article>
 
-      <aside class="card h-fit space-y-5 p-6">
+      <aside appCard class="card h-fit space-y-5 p-6">
         <div class="flex items-center justify-between">
-          <span [appEventStatus]="e">{{ e | eventStatus }}</span>
+          <app-status-badge [label]="e | eventStatus" [tone]="e | eventStatus | statusTone" />
           <button
+            appButton
+            variant="secondary"
             type="button"
-            class="btn-secondary !px-3"
             (click)="toggleFavorite()"
             [attr.aria-pressed]="e.isFavorite"
           >
-            <lucide-icon
-              [img]="icons.Heart"
+            <app-icon
+              name="Heart"
               [size]="16"
               [class]="e.isFavorite ? 'fill-red-500 text-red-500' : ''"
             />
@@ -68,26 +67,29 @@
 
         <ul class="space-y-3 text-sm">
           <li class="flex gap-3">
-            <lucide-icon [img]="icons.CalendarDays" [size]="18" class="text-navy" />
-            <span>{{ e.startDate | date: 'fullDate' }}</span>
+            <app-icon name="CalendarDays" [size]="18" class="text-navy" />
+            <span>{{ e.startDate | appDate }}</span>
           </li>
           <li class="flex gap-3">
-            <lucide-icon [img]="icons.Clock" [size]="18" class="text-navy" />
+            <app-icon name="Clock" [size]="18" class="text-navy" />
             <span
-              >{{ e.startDate | date: 'h:mm a' }} –
-              {{ e.endDate | date: (sameDay(e) ? 'h:mm a' : 'MMM d, h:mm a') }}</span
+              >{{ e.startDate | date: 'HH:mm' }} –
+              @if (!sameDay(e)) {
+                {{ e.endDate | appDate }}
+              }
+              {{ e.endDate | date: 'HH:mm' }}</span
             >
           </li>
           <li class="flex gap-3">
-            <lucide-icon [img]="icons.MapPin" [size]="18" class="text-navy" />
+            <app-icon name="MapPin" [size]="18" class="text-navy" />
             <span>{{ e.location }}</span>
           </li>
           <li class="flex gap-3">
-            <lucide-icon [img]="icons.Building" [size]="18" class="text-navy" />
+            <app-icon name="Building" [size]="18" class="text-navy" />
             <span>{{ e.organizer }}</span>
           </li>
           <li class="flex gap-3">
-            <lucide-icon [img]="icons.Users" [size]="18" class="text-navy" />
+            <app-icon name="Users" [size]="18" class="text-navy" />
             <span
               >{{ e.registeredCount }} registered out of {{ e.capacity }} ·
               <strong>{{ seatsLeft() }}</strong> seat(s) left</span
@@ -98,14 +100,18 @@
         <!-- Bouton d'inscription selon l'état -->
         @if (isRegistered()) {
           <div class="rounded-lg bg-fresh/15 p-3 text-sm font-medium text-[#5d7320]">
-            <lucide-icon [img]="icons.CircleCheck" [size]="16" class="mr-1 inline" />
+            <app-icon name="CircleCheck" [size]="16" class="mr-1 inline" />
             You are registered for this event.
           </div>
-          <a routerLink="/campus-life/my-events" class="btn-secondary w-full"
+          <a appButton variant="secondary" routerLink="/campus-life/my-events" class="w-full"
             >Manage my registrations</a
           >
         } @else if (canRegister()) {
-          <a [routerLink]="['/campus-life/events', e.id, 'register']" class="btn-primary w-full"
+          <a
+            appButton
+            variant="primary"
+            [appFormLink]="'/campus-life/events/' + e.id + '/register'"
+            class="w-full"
             >Register</a
           >
         } @else {
@@ -120,7 +126,9 @@
               <p class="text-sm text-navy">The event is ongoing, registrations are closed.</p>
             }
           }
-          <button type="button" class="btn-primary w-full" disabled>Registrations closed</button>
+          <button appButton variant="primary" type="button" class="w-full" disabled>
+            Registrations closed
+          </button>
         }
       </aside>
     </div>

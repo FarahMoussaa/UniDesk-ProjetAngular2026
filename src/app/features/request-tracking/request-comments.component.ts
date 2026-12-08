@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
 
 import { RequestComment } from '../../core/models/request.model';
-import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
+import { AppDatePipe } from '../../shared/pipes/app-date.pipe';
 
 @Component({
   selector: 'app-request-comments',
-  imports: [TimeAgoPipe],
+  imports: [AppDatePipe],
   template: `
     @if (comments().length === 0) {
       <p class="rounded-lg bg-background p-4 text-sm text-muted">
@@ -25,7 +25,7 @@ import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
               <p class="text-sm font-semibold text-primary">
                 {{ comment.author }}
                 <span class="ml-1 text-xs font-normal text-muted">{{
-                  comment.date | timeAgo
+                  comment.date | appDate
                 }}</span>
               </p>
               <p class="mt-1 text-sm leading-relaxed">{{ comment.message }}</p>

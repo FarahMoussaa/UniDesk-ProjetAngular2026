@@ -1,0 +1,63 @@
+<div class="dashboard-layout">
+  <app-page-header
+    variant="hero"
+    eyebrow="Your university, connected"
+    title="Student dashboard"
+    description="A clear view of your requests, campus life and community."
+    ><button appButton variant="secondary" (click)="load()" [disabled]="loading()">
+      Refresh overview
+    </button></app-page-header
+  >
+  <app-quick-actions />
+  @if (error()) {
+    <app-feedback [message]="error()" />
+    <button appButton variant="secondary" (click)="load()">Retry</button>
+  }
+  @if (loading()) {
+    <app-loading-spinner label="Loading dashboard…" />
+  } @else if (data(); as d) {
+    <p>Welcome back, {{ d.student.firstName }}. Here is your university activity.</p>
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <a routerLink="/requests"
+        ><app-statistics-card
+          [value]="d.stats.requests"
+          label="Active requests"
+          icon="file-text" /></a
+      ><a routerLink="/campus-life"
+        ><app-statistics-card
+          [value]="d.stats.registrations"
+          label="Event registrations"
+          icon="calendar-days" /></a
+      ><a routerLink="/announcements"
+        ><app-statistics-card
+          [value]="d.stats.announcements"
+          label="Unread announcements"
+          icon="bell" /></a
+      ><a routerLink="/lost-found/mine"
+        ><app-statistics-card
+          [value]="d.stats.publications"
+          label="Active publications"
+          icon="search"
+      /></a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <a routerLink="/services"
+        ><app-statistics-card label="Available university services" [value]="d.stats.services"
+      /></a>
+      <a routerLink="/checklist"
+        ><app-statistics-card
+          label="Required documents prepared"
+          [value]="d.checklist.done + ' / ' + d.checklist.total"
+          [progress]="d.stats.checklistPercent"
+      /></a>
+      <a routerLink="/notifications"
+        ><app-statistics-card label="Unread notifications" [value]="d.stats.notifications"
+      /></a>
+    </div>
+    <app-dashboard-charts [data]="d" />
+    <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
+      <app-recent-requests-list [requests]="d.requests" />
+      <app-upcoming-events-list [events]="d.events" />
+    </div>
+  }
+</div>

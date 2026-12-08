@@ -41,7 +41,7 @@ describe('PublicationFormPage', () => {
     });
     const c = TestBed.createComponent(PublicationFormPage).componentInstance;
     c.ngOnInit();
-    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     return c;
   }
   it('blocks invalid forms and creates a publication for the current student', () => {
@@ -70,6 +70,12 @@ describe('PublicationFormPage', () => {
   });
   it('blocks editing another student publication', () => {
     const c = setup('lf2', 's2');
+    c.form.patchValue({
+      title: 'Lost book',
+      description: 'A blue book lost on campus',
+      location: 'Library',
+      date: '2026-01-01',
+    });
     c.save();
     expect(c.error()).toContain('only edit your own');
     expect(service.update).not.toHaveBeenCalled();

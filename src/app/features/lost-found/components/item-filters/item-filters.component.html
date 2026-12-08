@@ -1,21 +1,29 @@
-<div class="filters" role="search" aria-label="Filter lost and found items">
+<div appCard padding="sm" class="filters" role="search" aria-label="Filter lost and found items">
   <form class="filters-form" (ngSubmit)="emitChange()">
     <div class="filter-row">
-      <div class="filter-field">
-        <label class="filter-label">Search</label>
+      <app-form-field
+        class="filter-field"
+        label="Search"
+        [optional]="false"
+        fieldId="filter-search"
+      >
         <input
-          class="filter-input"
+          appInput
           type="search"
           placeholder="Title or description"
           [ngModel]="filters.search"
           (ngModelChange)="updateFilter('search', $event)"
           name="search"
         />
-      </div>
-      <div class="filter-field">
-        <label class="filter-label">Category</label>
+      </app-form-field>
+      <app-form-field
+        class="filter-field"
+        label="Category"
+        [optional]="false"
+        fieldId="filter-category"
+      >
         <select
-          class="filter-select"
+          appInput
           [ngModel]="filters.category"
           (ngModelChange)="updateFilter('category', $event)"
           name="category"
@@ -25,24 +33,27 @@
             <option [value]="cat.value">{{ cat.label }}</option>
           }
         </select>
-      </div>
-      <div class="filter-field">
-        <label class="filter-label">Location</label>
+      </app-form-field>
+      <app-form-field
+        class="filter-field"
+        label="Location"
+        [optional]="false"
+        fieldId="filter-location"
+      >
         <input
-          class="filter-input"
+          appInput
           type="text"
           placeholder="Location"
           [ngModel]="filters.location"
           (ngModelChange)="updateFilter('location', $event)"
           name="location"
         />
-      </div>
+      </app-form-field>
     </div>
     <div class="filter-row">
-      <div class="filter-field">
-        <label class="filter-label">Type</label>
+      <app-form-field class="filter-field" label="Type" [optional]="false" fieldId="filter-type">
         <select
-          class="filter-select"
+          appInput
           [ngModel]="filters.type"
           (ngModelChange)="updateFilter('type', $event)"
           name="type"
@@ -52,11 +63,15 @@
             <option [value]="t.value">{{ t.label }}</option>
           }
         </select>
-      </div>
-      <div class="filter-field">
-        <label class="filter-label">Status</label>
+      </app-form-field>
+      <app-form-field
+        class="filter-field"
+        label="Status"
+        [optional]="false"
+        fieldId="filter-status"
+      >
         <select
-          class="filter-select"
+          appInput
           [ngModel]="filters.status"
           (ngModelChange)="updateFilter('status', $event)"
           name="status"
@@ -66,36 +81,33 @@
             <option [value]="s.value">{{ s.label }}</option>
           }
         </select>
-      </div>
+      </app-form-field>
       <div class="filter-field date-group">
         <label class="filter-label">Date range</label>
         <div class="date-inputs">
-          <input
-            class="filter-input filter-input-date"
-            type="date"
-            placeholder="From"
+          <app-date-input
+            label="From date"
             [ngModel]="filters.dateFrom"
-            (ngModelChange)="updateFilter('dateFrom', $event)"
             name="dateFrom"
+            (ngModelChange)="updateFilter('dateFrom', $event)"
           />
           <span class="date-separator">to</span>
-          <input
-            class="filter-input filter-input-date"
-            type="date"
-            placeholder="To"
+          <app-date-input
+            label="To date"
             [ngModel]="filters.dateTo"
-            (ngModelChange)="updateFilter('dateTo', $event)"
             name="dateTo"
+            (ngModelChange)="updateFilter('dateTo', $event)"
           />
           @if (filters.dateFrom || filters.dateTo) {
-            <button class="btn-clear-date" type="button" (click)="clearDateRange()">Clear</button>
+            <button appButton variant="secondary" type="button" (click)="clearDateRange()">
+              Clear
+            </button>
           }
         </div>
       </div>
-      <div class="filter-field">
-        <label class="filter-label">Sort</label>
+      <app-form-field class="filter-field" label="Sort" [optional]="false" fieldId="filter-sort">
         <select
-          class="filter-select"
+          appInput
           [ngModel]="filters.sort"
           (ngModelChange)="updateFilter('sort', $event)"
           name="sort"
@@ -105,7 +117,7 @@
             <option [value]="s.value">{{ s.label }}</option>
           }
         </select>
-      </div>
+      </app-form-field>
     </div>
   </form>
 </div>

@@ -1,0 +1,44 @@
+<app-page-header
+  title="University Services"
+  description="Browse services, opening hours and the procedures available to you."
+/>
+
+<app-service-filter-bar [(search)]="search" [(category)]="category" />
+
+<div class="-mt-2 mb-6">
+  <button
+    appFilterChip
+    type="button"
+    [selected]="favoritesOnly()"
+    [attr.aria-pressed]="favoritesOnly()"
+    (click)="favoritesOnly.set(!favoritesOnly())"
+  >
+    <app-icon name="Star" [size]="16" [filled]="favoritesOnly()" />
+    Favorites only
+  </button>
+</div>
+
+@if (loading() && services().length === 0) {
+  <app-loading-spinner label="Loading services" variant="cards" />
+} @else if (error()) {
+  <app-empty-state
+    title="Something went wrong"
+    message="We could not load the services. Make sure the API is running (npm run api)."
+  />
+} @else if (visibleServices().length === 0) {
+  <app-empty-state
+    [title]="favoritesOnly() ? 'No favorite yet' : 'No services found'"
+    [message]="
+      favoritesOnly()
+        ? 'Click the star on a service card to add it to your favorites.'
+        : 'Try a different keyword or select another category.'
+    "
+  />
+} @else {
+  <p class="mb-3 text-sm text-muted">{{ visibleServices().length }} service(s) found</p>
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    @for (service of visibleServices(); track service.id) {
+      <app-service-card [service]="service" [term]="search()" />
+    }
+  </div>
+}

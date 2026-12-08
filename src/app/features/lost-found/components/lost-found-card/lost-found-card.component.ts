@@ -1,40 +1,37 @@
+import { MetadataItemComponent } from '../../../../shared/components/metadata/metadata-item.component';
+import { CardMediaComponent } from '../../../../shared/components/card/card-media.component';
+import { CardActionsComponent } from '../../../../shared/components/card/card-actions.component';
+import { CardBodyComponent } from '../../../../shared/components/card/card-body.component';
+import { StatusTonePipe } from '../../../../shared/pipes/status-tone.pipe';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { IconComponent } from '../../../../shared/components/icon.component';
+import { CardComponent } from '../../../../shared/components/card/card.component';
+import { AppDatePipe } from '../../../../shared/pipes/app-date.pipe';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import {
-  LucideImage,
-  LucideMapPin,
-  LucideTag,
-  LucideClock,
-  LucidePencil,
-  LucideCheck,
-  LucideTrash2,
-  LucideArrowUpRight,
-} from '@lucide/angular';
 import { HighlightRecentDirective } from '../../../../shared/directives/highlight-recent.directive';
-import { StatusBadgeComponent } from '../../../../shared/components/ui/status-badge/status-badge.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge.component';
 import { LostFoundItem, PUBLICATION_TYPES } from '../../models/lost-found-item.model';
 
 @Component({
   selector: 'app-lost-found-card',
   standalone: true,
   imports: [
-    DatePipe,
-    LucidePencil,
-    LucideCheck,
-    LucideTrash2,
-    LucideArrowUpRight,
-    LucideImage,
-    LucideMapPin,
-    LucideTag,
-    LucideClock,
+    CardComponent,
+    AppDatePipe,
     HighlightRecentDirective,
     StatusBadgeComponent,
+    IconComponent,
+    ButtonComponent,
+    StatusTonePipe,
+    CardBodyComponent,
+    CardActionsComponent,
+    CardMediaComponent,
+    MetadataItemComponent,
   ],
   styleUrl: './lost-found-card.component.css',
   templateUrl: './lost-found-card.component.html',
 })
 export class LostFoundCardComponent {
-  imageFailed = false;
   @Input() item!: LostFoundItem;
   @Input() manageable = false;
   @Input() busy = false;

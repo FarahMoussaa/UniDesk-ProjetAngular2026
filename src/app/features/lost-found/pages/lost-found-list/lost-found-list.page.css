@@ -1,21 +1,7 @@
 :host {
   display: block;
 }
-.action-btn {
-  background: #063D60;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-.action-btn:hover {
-  background: #053250;
-}
+
 .list-container {
   display: flex;
   flex-direction: column;
@@ -37,18 +23,6 @@
 }
 .error-message {
   font-size: 0.95rem;
-  color: #DC2626;
+  color: #dc2626;
   margin: 0;
-}
-.btn-retry {
-  background: #063D60;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.btn-retry:hover {
-  background: #053250;
 }

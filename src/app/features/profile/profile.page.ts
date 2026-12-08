@@ -1,72 +1,113 @@
-import { Component, inject, signal } from '@angular/core';
+import { finalize } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LoadingSpinnerComponent } from '../../shared/components/ui/loading-spinner/loading-spinner.component';
+import { FeedbackMessageComponent } from '../../shared/components/feedback/feedback-message.component';
+import { PageHeaderComponent } from '../../shared/components/page-header.component';
+import { ButtonComponent } from '../../shared/components/button/button.component';
+import { ModalDialogComponent } from '../../shared/components/modal-dialog/modal-dialog.component';
+import { DestroyRef, Component, inject, signal, OnInit } from '@angular/core';
 import { CurrentUserService } from '../../core/services/current-user.service';
 import { Student, StudentUpdate } from '../../core/models/student.model';
 import { ProfileCardComponent } from './components/profile-card.component';
 import { ProfileEditFormComponent } from './components/profile-edit-form.component';
 @Component({
   selector: 'app-profile',
-  imports: [ProfileCardComponent, ProfileEditFormComponent],
+  imports: [
+    ModalDialogComponent,
+    ProfileCardComponent,
+    ProfileEditFormComponent,
+    ButtonComponent,
+    PageHeaderComponent,
+    FeedbackMessageComponent,
+    LoadingSpinnerComponent,
+  ],
   template: `<div class="space-y-6">
-    <h1 class="text-3xl font-bold text-primary">My profile</h1>
+    <app-page-header title="My profile" variant="hero">
+      <button
+        appButton
+        variant="primary"
+        type="button"
+        [disabled]="!student()"
+        (click)="openEdit()"
+      >
+        Edit profile
+      </button>
+    </app-page-header>
     @if (error()) {
-      <p role="alert" class="text-error">{{ error() }}</p>
-      <button class="ud-button" (click)="load()">Reload</button>
+      <app-feedback [message]="error()" />
+      <button appButton variant="secondary" (click)="load()">Reload</button>
     }
     @if (message()) {
-      <p role="status" class="text-success">{{ message() }}</p>
+      <app-feedback tone="success" [message]="message()" />
     }
     @if (loading()) {
-      <p role="status">Loading profile…</p>
+      <app-loading-spinner label="Loading profile…" />
     } @else if (student(); as s) {
-      <div class="grid gap-6 lg:grid-cols-2">
-        <app-profile-card [student]="s" /><app-profile-edit-form
-          [student]="s"
-          [saving]="saving()"
-          (saved)="save($event)"
-        />
-      </div>
+      <div class="max-w-3xl"><app-profile-card [student]="s" /></div>
+      @if (editing()) {
+        <app-modal-dialog title="Edit profile" [busy]="saving()" (closed)="editing.set(false)">
+          @if (error()) {
+            <app-feedback [message]="error()" />
+          }
+          <app-profile-edit-form [student]="s" [saving]="saving()" (saved)="save($event)" />
+        </app-modal-dialog>
+      }
     }
   </div>`,
 })
-export class ProfilePage {
-  private users = inject(CurrentUserService);
+export class ProfilePage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  readonly editing = signal(false);
+  private readonly users = inject(CurrentUserService);
   readonly student = signal<Student | null>(null);
   readonly saving = signal(false);
   readonly loading = signal(false);
   readonly error = signal('');
   readonly message = signal('');
-  ngOnInit() {
+  ngOnInit(): void {
     this.load();
   }
-  load() {
+  openEdit(): void {
+    this.error.set('');
+    this.editing.set(true);
+  }
+
+  load(): void {
     this.loading.set(true);
     this.error.set('');
-    this.users.getCurrentStudent().subscribe({
-      next: (s) => {
-        this.student.set(s);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Unable to load profile.');
-        this.loading.set(false);
-      },
-    });
+    this.users
+      .getCurrentStudent()
+      .pipe(
+        finalize(() => this.loading.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (student) => this.student.set(student),
+        error: () => {
+          this.error.set('Unable to load profile.');
+        },
+      });
   }
-  save(value: StudentUpdate) {
+  save(value: StudentUpdate): void {
     if (this.saving()) return;
     this.saving.set(true);
     this.error.set('');
     this.message.set('');
-    this.users.updateStudent(value).subscribe({
-      next: (s) => {
-        this.student.set(s);
-        this.saving.set(false);
-        this.message.set('Profile updated.');
-      },
-      error: () => {
-        this.error.set('Unable to save profile.');
-        this.saving.set(false);
-      },
-    });
+    this.users
+      .updateStudent(value)
+      .pipe(
+        finalize(() => this.saving.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (student) => {
+          this.student.set(student);
+          this.message.set('Profile updated.');
+          this.editing.set(false);
+        },
+        error: () => {
+          this.error.set('Unable to save profile.');
+        },
+      });
   }
 }

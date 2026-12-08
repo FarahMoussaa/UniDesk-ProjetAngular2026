@@ -32,19 +32,6 @@
 }
 
 @layer components {
-  .ud-input {
-    @apply block w-full mt-2 rounded-input border border-border bg-surface px-3 py-2.5 text-text focus:outline-2 focus:outline-primary;
-  }
-  .ud-button {
-    @apply rounded-button bg-primary px-4 py-2.5 text-white font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .card,
-  .ud-panel {
-    @apply rounded-card border border-border bg-surface shadow-sm transition-colors;
-  }
-  .ud-panel {
-    @apply p-6;
-  }
   .ud-heading {
     @apply text-xl font-semibold text-primary mb-4;
   }
@@ -58,48 +45,6 @@
   --color-line: var(--color-border);
   --color-ink: var(--color-text);
 }
-/* Composants CSS réutilisables : mêmes boutons / cartes / champs dans tout UniDesk */
-@layer components {
-  .btn,
-  .btn-primary,
-  .btn-secondary,
-  .btn-success,
-  .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
-           disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
-  }
-  .card-interactive {
-    @apply transition;
-  }
-  .card-interactive:hover {
-    @apply -translate-y-0.5 shadow-md;
-  }
-  .btn-primary {
-    @apply bg-navy text-white hover:bg-navy/90;
-  }
-  .btn-secondary {
-    @apply bg-white text-navy border border-line hover:bg-page;
-  }
-  .btn-success {
-    @apply bg-fresh text-navy hover:bg-fresh/90;
-  }
-  .btn-danger {
-    @apply bg-white text-red-600 border border-red-200 hover:bg-red-50;
-  }
-  .form-label {
-    @apply block text-sm font-medium text-ink mb-1;
-  }
-  .form-input {
-    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink
-           placeholder:text-slate-blue/60 focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy;
-  }
-  .form-input-error {
-    @apply border-red-400 focus:ring-red-200 focus:border-red-400;
-  }
-  .form-error {
-    @apply mt-1 text-xs text-red-600;
-  }
-}
 
 body {
   margin: 0;
@@ -111,4 +56,41 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+@layer components {
+  .app-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .app-input:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+  .app-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .app-input.app-input-error {
+    border-color: var(--color-error);
+  }
+  .app-input[type='checkbox'],
+  .app-input[type='radio'] {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    padding: 0;
+    accent-color: var(--color-primary);
+    flex-shrink: 0;
+  }
+  textarea.app-input {
+    resize: vertical;
+  }
 }

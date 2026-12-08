@@ -1,66 +1,75 @@
-<article class="card card-interactive" [appHighlightRecent]="item.createdAt">
-  <div class="card-image">
-    @if (item.imageUrl && !imageFailed) {
-      <img loading="lazy" (error)="imageFailed = true" [src]="item.imageUrl" [alt]="item.title" />
-    } @else {
-      <div class="image-fallback">
-        <svg lucideImage [size]="40"></svg>
-      </div>
-    }
-  </div>
-  <div class="card-body">
+<article
+  appCard
+  variant="media"
+  [interactive]="true"
+  [appHighlightRecent]="item.createdAt"
+  layout="column"
+  [fill]="true"
+>
+  <app-card-media [src]="item.imageUrl" [alt]="item.title" />
+  <div appCardBody>
     <div class="card-header">
-      <span class="type-badge">{{ typeLabel(item.type) }} </span>
-      <app-status-badge [status]="item.status"></app-status-badge>
+      <app-status-badge [label]="typeLabel(item.type)" [tone]="item.type | statusTone" />
+      <app-status-badge [label]="item.status" [tone]="item.status | statusTone"></app-status-badge>
     </div>
     <h3 class="card-title">
-      <button type="button" (click)="onView()" class="title-link">
-        {{ item.title }}<svg lucideArrowUpRight [size]="18"></svg>
+      <button appButton variant="content" type="button" (click)="onView()" class="title-link">
+        {{ item.title }}<app-icon name="ArrowUpRight" [size]="18"></app-icon>
       </button>
     </h3>
     <p class="card-description">{{ item.description }}</p>
     <div class="card-meta">
-      <div class="meta-item">
-        <svg lucideTag [size]="16"></svg>
-        <span>{{ item.category }}</span>
-      </div>
-      <div class="meta-item">
-        <svg lucideMapPin [size]="16"></svg>
-        <span>{{ item.location }}</span>
-      </div>
-      <div class="meta-item">
-        <svg lucideClock [size]="16"></svg>
-        <span>{{ item.date | date: 'mediumDate' }}</span>
-      </div>
+      <app-metadata-item icon="Tag" [value]="item.category" />
+      <app-metadata-item icon="MapPin" [value]="item.location" />
+      <app-metadata-item icon="Clock" [value]="item.date | appDate" />
     </div>
   </div>
-  <footer class="card-actions">
+  <footer appCardActions class="card-actions">
     @if (manageable) {
-      <button type="button" class="card-action" [disabled]="busy" (click)="edit.emit(item.id)">
-        <svg lucidePencil [size]="16"></svg>Edit
+      <button
+        appButton
+        variant="secondary"
+        type="button"
+        class="card-action"
+        [disabled]="busy"
+        (click)="edit.emit(item.id)"
+      >
+        <app-icon name="Pencil" [size]="16"></app-icon>Edit
       </button>
       @if (item.status === 'active') {
         <button
+          appButton
+          variant="primary"
+          size="sm"
           type="button"
           class="card-action recover"
           [disabled]="busy"
           (click)="recover.emit(item)"
         >
-          <svg lucideCheck [size]="16"></svg
-          >{{ item.type === 'found' ? 'Mark returned' : 'Mark recovered' }}
+          <app-icon name="Check" [size]="16" />{{
+            item.type === 'found' ? 'Mark returned' : 'Mark recovered'
+          }}
         </button>
       }
       <button
+        appButton
+        variant="danger"
         type="button"
         class="card-action delete"
         [disabled]="busy"
         (click)="remove.emit(item)"
       >
-        <svg lucideTrash2 [size]="16"></svg>Delete
+        <app-icon name="Trash2" [size]="16"></app-icon>Delete
       </button>
     } @else {
-      <button type="button" class="card-action details" (click)="onView()">
-        View details<svg lucideArrowUpRight [size]="16"></svg>
+      <button
+        appButton
+        variant="secondary"
+        type="button"
+        class="card-action details"
+        (click)="onView()"
+      >
+        View details<app-icon name="ArrowUpRight" [size]="16"></app-icon>
       </button>
     }
   </footer>

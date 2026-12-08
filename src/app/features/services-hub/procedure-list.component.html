@@ -1,0 +1,39 @@
+@if (procedures().length === 0) {
+  <app-empty-state
+    title="No procedures available"
+    message="This service has no online procedures yet."
+  />
+} @else {
+  <ul class="flex flex-col gap-3">
+    @for (p of procedures(); track p.id) {
+      <li
+        appCard
+        class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+        layout="column"
+      >
+        <div>
+          <h3 class="text-base font-semibold text-primary">{{ p.title }}</h3>
+          <p class="mt-1 text-sm text-muted">{{ p.description }}</p>
+          <p class="mt-2 text-xs text-secondary">
+            Estimated time: {{ p.estimatedDays }} {{ p.estimatedDays === 1 ? 'day' : 'days' }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a appButton variant="secondary" [routerLink]="['/checklist', p.id]" class="transition">
+            Document checklist
+          </a>
+          <a
+            appButton
+            variant="secondary"
+            appFormLink="/requests/new"
+            [queryParams]="{ procedureId: p.id }"
+            class="transition"
+          >
+            Start request
+          </a>
+        </div>
+      </li>
+    }
+  </ul>
+}

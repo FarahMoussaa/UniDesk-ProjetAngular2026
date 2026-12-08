@@ -1,4 +1,13 @@
-import { Component, inject, signal } from '@angular/core';
+import { ToastService } from '../../../../core/services/toast.service';
+import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
+import { FeedbackMessageComponent } from '../../../../shared/components/feedback/feedback-message.component';
+import { PageHeaderComponent } from '../../../../shared/components/page-header.component';
+
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { FormModalService } from '../../../../core/services/form-modal.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormLinkDirective } from '../../../../shared/directives/form-link.directive';
+import { DestroyRef, Component, inject, signal, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { CurrentUserService } from '../../../../core/services/current-user.service';
@@ -8,12 +17,29 @@ import { LostFoundCardComponent } from '../../components/lost-found-card/lost-fo
 import { ConfirmDialogComponent } from '../../../../shared/components/ui/confirm-dialog/confirm-dialog.component';
 @Component({
   selector: 'app-my-publications',
-  imports: [RouterLink, LostFoundCardComponent, ConfirmDialogComponent],
+  imports: [
+    FormLinkDirective,
+    RouterLink,
+    LostFoundCardComponent,
+    ConfirmDialogComponent,
+    ButtonComponent,
+    PageHeaderComponent,
+    FeedbackMessageComponent,
+    LoadingSpinnerComponent,
+  ],
   templateUrl: './my-publications.page.html',
 })
-export class MyPublicationsPage {
-  private service = inject(LostFoundService);
-  private users = inject(CurrentUserService);
+export class MyPublicationsPage implements OnInit {
+  private readonly toast = inject(ToastService);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly modals = inject(FormModalService);
+  constructor() {
+    this.modals.saved$
+      .pipe(takeUntilDestroyed())
+      .subscribe({ next: () => this.load(), error: () => this.toast.error() });
+  }
+  private readonly service = inject(LostFoundService);
+  private readonly users = inject(CurrentUserService);
   readonly router = inject(Router);
   readonly items = signal<LostFoundItem[]>([]);
   readonly loading = signal(false);
@@ -28,7 +54,10 @@ export class MyPublicationsPage {
     this.error.set('');
     this.users
       .getCurrentStudent()
-      .pipe(switchMap((user) => this.service.getItems({ studentId: user.id, sort: 'date-desc' })))
+      .pipe(
+        switchMap((user) => this.service.getItems({ studentId: user.id, sort: 'date-desc' })),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: (items) => {
           this.items.set(items);
@@ -43,31 +72,37 @@ export class MyPublicationsPage {
   recover(item: LostFoundItem): void {
     if (this.busy()) return;
     this.busy.set(true);
-    this.service.markAsRecovered(item.id).subscribe({
-      next: () => {
-        this.busy.set(false);
-        this.load();
-      },
-      error: () => {
-        this.busy.set(false);
-        this.error.set('Unable to update publication.');
-      },
-    });
+    this.service
+      .markAsRecovered(item.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.busy.set(false);
+          this.load();
+        },
+        error: () => {
+          this.busy.set(false);
+          this.error.set('Unable to update publication.');
+        },
+      });
   }
   remove(): void {
     const item = this.pending();
     if (!item || this.busy()) return;
     this.pending.set(null);
     this.busy.set(true);
-    this.service.delete(item.id).subscribe({
-      next: () => {
-        this.busy.set(false);
-        this.load();
-      },
-      error: () => {
-        this.busy.set(false);
-        this.error.set('Unable to delete publication.');
-      },
-    });
+    this.service
+      .delete(item.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.busy.set(false);
+          this.load();
+        },
+        error: () => {
+          this.busy.set(false);
+          this.error.set('Unable to delete publication.');
+        },
+      });
   }
 }

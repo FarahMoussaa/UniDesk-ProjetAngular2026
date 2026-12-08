@@ -1,0 +1,120 @@
+<app-page-header title="My Requests" description="Track and manage your administrative requests.">
+  <a
+    appButton
+    variant="primary"
+    appFormLink="/requests/new"
+    class="inline-flex items-center gap-2 transition"
+  >
+    <app-icon name="Plus" [size]="18" />
+    New request
+  </a>
+</app-page-header>
+
+@if (requests().length > 0) {
+  <div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    @for (s of stats(); track s.label) {
+      <app-statistics-card
+        [label]="s.label"
+        [value]="s.value"
+        [icon]="s.icon"
+        [tone]="s.tone"
+        layout="horizontal"
+      />
+    }
+  </div>
+}
+
+<div class="mb-4">
+  <app-search-bar
+    inputId="request-search"
+    placeholder="Search by reference, subject or procedure..."
+    [value]="search()"
+    [debounce]="0"
+    (searchChange)="search.set($event)"
+  />
+</div>
+
+<div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter by status">
+  @for (entry of counts() | keyvalue: keepOrder; track entry.key) {
+    <button
+      appFilterChip
+      type="button"
+      [selected]="statusFilter() === entry.key"
+      [attr.aria-pressed]="statusFilter() === entry.key"
+      (click)="statusFilter.set(entry.key)"
+    >
+      {{ entry.key }}
+      <span class="ml-1 text-xs opacity-70">{{ entry.value }}</span>
+    </button>
+  }
+</div>
+
+@if (loading() && requests().length === 0) {
+  <app-loading-spinner label="Loading requests" variant="rows" />
+} @else if (error()) {
+  <app-empty-state
+    title="Something went wrong"
+    message="We could not load your requests. Make sure the API is running (npm run api)."
+  />
+} @else if (requests().length === 0) {
+  <app-empty-state
+    title="No request yet"
+    message="You have not submitted any request. Create your first one."
+  >
+    <a appButton variant="primary" appFormLink="/requests/new"> New request </a>
+  </app-empty-state>
+} @else if (filtered().length === 0) {
+  <app-empty-state
+    title="No matching request"
+    message="Try another keyword or select another status."
+  />
+} @else {
+  <div appCard class="overflow-x-auto" [scrollable]="true">
+    <table class="w-full min-w-[760px] text-left text-sm">
+      <thead class="border-b border-border bg-background text-[13px] font-medium text-secondary">
+        <tr>
+          <th scope="col" class="px-4 py-3">Reference</th>
+          <th scope="col" class="px-4 py-3">Procedure</th>
+          <th scope="col" class="px-4 py-3">Subject</th>
+          <th scope="col" class="px-4 py-3">Submitted</th>
+          <th scope="col" class="px-4 py-3">Status</th>
+          <th scope="col" class="px-4 py-3"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border">
+        @for (r of pagedRequests(); track r.id) {
+          <tr class="h-14 hover:bg-background">
+            <td class="px-4 font-medium text-primary">{{ r.reference }}</td>
+            <td class="px-4">{{ r.procedureTitle }}</td>
+            <td class="px-4 text-muted" [attr.title]="r.subject">
+              {{ r.subject | truncate: 40 }}
+            </td>
+            <td class="whitespace-nowrap px-4 text-muted">
+              {{ r.createdAt | appDate }}
+            </td>
+            <td class="px-4">
+              <app-status-badge [label]="r.status" [tone]="r.status | statusTone" />
+            </td>
+            <td class="px-4 text-right">
+              <a
+                appButton
+                variant="secondary"
+                [routerLink]="['/requests', r.id]"
+                class="transition"
+              >
+                View
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <app-pagination
+    [total]="filtered().length"
+    [page]="currentPage()"
+    [pageSize]="pageSize"
+    label="Requests pagination"
+    (pageChange)="page.set($event)"
+  />
+}

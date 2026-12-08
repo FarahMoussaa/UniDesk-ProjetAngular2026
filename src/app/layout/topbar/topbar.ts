@@ -1,6 +1,7 @@
+import { ButtonComponent } from '../../shared/components/button/button.component';
+import { IconComponent } from '../../shared/components/icon.component';
 import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Bell, LucideAngularModule, Menu } from 'lucide-angular';
 import { CurrentUserService } from '../../core/services/current-user.service';
 import { studentFullName } from '../../core/models/student.model';
 import { NotificationService } from '../../core/services/notification.service';
@@ -9,21 +10,24 @@ import { NotificationService } from '../../core/services/notification.service';
 @Component({
   selector: 'app-topbar',
   host: { class: 'sticky top-0 z-20 block' },
-  imports: [RouterLink, LucideAngularModule],
+  imports: [RouterLink, IconComponent, ButtonComponent],
   template: `
     <header
       class="sticky top-0 z-20 flex h-[68px] items-center justify-between border-b border-line bg-white px-4 sm:px-6"
     >
       <button
+        appButton
+        variant="ghost"
+        size="icon"
         type="button"
         class="rounded-lg p-2 text-navy hover:bg-page md:hidden cursor-pointer"
         (click)="menuClick.emit()"
         aria-label="Open menu"
       >
-        <lucide-icon [img]="icons.Menu" [size]="22" />
+        <app-icon name="Menu" [size]="22" />
       </button>
       <p class="hidden text-sm text-slate-blue sm:block">
-        Hello, <span class="font-semibold text-ink">{{ user()?.firstName || 'student' }}</span> 
+        Hello, <span class="font-semibold text-ink">{{ user()?.firstName || 'student' }}</span>
       </p>
 
       <div class="flex items-center gap-3">
@@ -32,7 +36,7 @@ import { NotificationService } from '../../core/services/notification.service';
           class="relative rounded-lg p-2 text-navy hover:bg-page"
           aria-label="Notifications"
         >
-          <lucide-icon [img]="icons.Bell" [size]="20" />
+          <app-icon name="Bell" [size]="20" />
           <!-- Le compteur vient du service partagé NotificationService -->
           @if (notificationService.unreadCount() > 0) {
             <span
@@ -69,7 +73,6 @@ export class Topbar {
   readonly notificationService = inject(NotificationService);
   private readonly users = inject(CurrentUserService);
   readonly user = this.users.student;
-  readonly icons = { Bell, Menu };
   fullName(): string {
     const student = this.user();
     return student ? studentFullName(student) : 'Student';

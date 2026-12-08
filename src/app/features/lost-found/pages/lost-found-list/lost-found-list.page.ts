@@ -1,4 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { FeedbackMessageComponent } from '../../../../shared/components/feedback/feedback-message.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { FormLinkDirective } from '../../../../shared/directives/form-link.directive';
+import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -8,12 +11,13 @@ import { LostFoundCardComponent } from '../../components/lost-found-card/lost-fo
 import { ItemFiltersComponent } from '../../components/item-filters/item-filters.component';
 import { EmptyStateComponent } from '../../../../shared/components/ui/empty-state/empty-state.component';
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
-import { PageHeaderComponent } from '../../../../shared/components/ui/page-header/page-header.component';
+import { PageHeaderComponent } from '../../../../shared/components/page-header.component';
 
 @Component({
   selector: 'app-lost-found-list',
   standalone: true,
   imports: [
+    FormLinkDirective,
     CommonModule,
     RouterLink,
     LostFoundCardComponent,
@@ -21,18 +25,20 @@ import { PageHeaderComponent } from '../../../../shared/components/ui/page-heade
     EmptyStateComponent,
     LoadingSpinnerComponent,
     PageHeaderComponent,
+    ButtonComponent,
+    FeedbackMessageComponent,
   ],
   styleUrl: './lost-found-list.page.css',
   templateUrl: './lost-found-list.page.html',
 })
-export class LostFoundListPage {
+export class LostFoundListPage implements OnInit, OnDestroy {
   private readonly service = inject(LostFoundService);
   private readonly router = inject(Router);
 
-  filters = signal<LostFoundFilters>({});
-  items = signal<LostFoundItem[]>([]);
-  loading = signal(false);
-  error = signal<string | null>(null);
+  readonly filters = signal<LostFoundFilters>({});
+  readonly items = signal<LostFoundItem[]>([]);
+  readonly loading = signal(false);
+  readonly error = signal<string | null>(null);
 
   private request?: Subscription;
 

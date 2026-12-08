@@ -31,11 +31,11 @@ Restart an existing Angular dev server after switching from the Angular 22 branc
 
 ## Integration sources and sequence
 
-| Source | Commit reviewed | Integrated scope |
-| --- | --- | --- |
-| Anja | `c40d49c` | Lost & Found, profile, shared foundation |
-| Farah | `3569800` | Services Hub, checklists, administrative requests, sidebar |
-| Islem | `86d040c` | Campus Life, announcements, notifications, topbar |
+| Source | Commit reviewed | Integrated scope                                           |
+| ------ | --------------- | ---------------------------------------------------------- |
+| Anja   | `c40d49c`       | Lost & Found, profile, shared foundation                   |
+| Farah  | `3569800`       | Services Hub, checklists, administrative requests, sidebar |
+| Islem  | `86d040c`       | Campus Life, announcements, notifications, topbar          |
 
 Integration was performed progressively in the dedicated branch; source branches were not modified.
 The Services/Checklist/Request stage and the Campus Life stage were compiled separately before the dashboard was connected.
@@ -44,8 +44,8 @@ The Services/Checklist/Request stage and the Campus Life stage were compiled sep
 
 Every route uses the sidebar extracted from Farah's shell and the topbar from Islem.
 There are no nested feature layouts. The topbar reads the shared profile and notification service.
-Shared headers, badges, empty states, loading states, confirmation dialogs and search bars have one implementation; compatibility re-exports keep existing feature imports working.
-The two Lucide Angular component APIs used by the source modules are retained; both render the same Lucide icon family.
+Shared headers, badges, empty states, loading states, confirmation dialogs and search bars have one canonical implementation.
+All modules use the shared IconComponent and one Lucide registry.
 
 ## Shared data contracts
 
@@ -58,7 +58,7 @@ The two Lucide Angular component APIs used by the source modules are retained; b
 - Notifications: separate HTTP `NotificationService`, scoped by student. Farah's transient messages use `ToastService`.
 - Announcements: one `AnnouncementService`; the announcement list and dashboard use its canonical `isRead` state.
 - Lost & Found: existing CRUD and local illustrations are preserved. Free-text search is restricted to title/description; structured filters execute through JSON Server.
-- All visible sample content is in English. Existing community records and summary requests/events/announcements were migrated rather than discarded.
+- All visible sample content is in English. The realistic demo dataset covers every supported status and preserves relationships across modules.
 
 The event registration form uses the shared profile, accepts the existing alphanumeric student number and validates university email addresses ending in `@etu.univ.tn`.
 The app remains a frontend academic demo with a mock connected account; JSON Server is not an authentication system. Announcement reads and event favorites retain the source modules' single-account demo behavior.
@@ -94,5 +94,33 @@ npm run check:integration
 The test suite covers existing community features, the unified shell, shared identity, request ownership, event registration and notification chaining, checklist upsert, dashboard aggregation, and rendered navigation through 20 real routes against the merged data.
 `check:integration` validates all 11 collections, ids and relationships, then exercises JSON Server reads, request/publication CRUD and local images against an in-memory copy. It does not alter `db.json`.
 
-`db.seed.json` is the merged reference dataset. `db.json` remains the live editable data; no automatic reset runs at startup.
+`db.seed.json` is the realistic reference dataset. `db.json` remains the live editable data; no automatic reset runs at startup. See [demo scenarios and reset instructions](docs/demo-data-scenarios.md).
 Inter is linked from Google Fonts with a system-font fallback. Build-time font downloading is disabled so production builds work offline.
+
+## UI updates
+
+Displayed dates use the shared AppDatePipe (`DD/MM/YYYY`). Date fields use DateInputComponent with the same display format while keeping ISO values for JSON Server. Event schedule times remain in 24-hour format.
+
+The dashboard places Quick Actions immediately below the header, uses consistent section gaps, and shows Recent Requests and Upcoming Events instead of the former activity/announcement sections.
+
+Requests and announcements share PaginationComponent (6 requests or 5 announcements per page). Search/filter changes reset pagination, and result-count changes clamp the active page.
+
+Service, event and Lost & Found cards use the same extracted `article[appCard]` component. Its compact/media variants extend the existing card styles; feature components retain their content and business actions.
+
+Creation/editing/registration forms use the shared native ModalDialogComponent, with focus containment, Escape/backdrop close, scroll locking and disabled close while saving. A secondary `modal` router outlet keeps the current page visible. Existing standalone form URLs redirect to the correct background page plus modal, so bookmarks remain valid. Closing a dialog preserves the background route; successful saves navigate to the relevant result. Profile editing opens an inline dialog from Edit profile. Search/filter controls remain inline.
+
+The sidebar includes Notifications. My Profile no longer includes a publications shortcut.
+
+## Component reuse
+
+See [the shared UI catalog and extension rules](docs/component-reuse.md). Run `npm run check:ui` to enforce shared buttons, inputs, cards and icon usage across feature templates.
+
+## Clean code
+
+Run `npm run check:clean` for strict TypeScript, unused symbols and targeted Angular/RxJS checks. See [the audit and corrections](docs/clean-code-audit.md) for the affected modules, files and regression coverage.
+
+## Demo data
+
+The refreshed dataset contains 12 students, 30 requests, 16 events, 41 registrations, 18 announcements, 33 notifications and 20 Lost & Found publications. Amine (`s1`) can see every request status, three request pages, four announcement pages and mixed publication states.
+
+Use `npm run check:data` to validate records and relationships, `npm run test:data` for generator regression tests, and `npm run seed:refresh` to explicitly rebuild the live/reference data around today. A backup is created before each reset. See [the scenario guide](docs/demo-data-scenarios.md) for concrete URLs and cases.

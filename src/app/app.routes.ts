@@ -1,9 +1,32 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
+const requestForm = () =>
+  import('./features/request-tracking/request-create-page.component').then(
+    (m) => m.RequestCreatePageComponent,
+  );
+const publicationForm = () =>
+  import('./features/lost-found/pages/publication-form/publication-form.page').then(
+    (m) => m.PublicationFormPage,
+  );
+const registrationForm = () =>
+  import('./features/campus-life/event-registration/event-registration').then(
+    (m) => m.EventRegistration,
+  );
+function formUrl(background: string[], modal: string[], queryParams: Record<string, unknown>) {
+  return inject(Router).createUrlTree([{ outlets: { primary: background, modal } }], {
+    queryParams,
+  });
+}
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   {
+    path: 'dashboard',
+    title: 'UniDesk',
+    loadComponent: () => import('./features/dashboard/dashboard.page').then((m) => m.DashboardPage),
+  },
+  {
     path: 'services',
-    title: 'Services | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/services-hub/services-hub-page.component').then(
         (m) => m.ServicesHubPageComponent,
@@ -11,7 +34,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/:id',
-    title: 'Service details | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/services-hub/service-detail-page.component').then(
         (m) => m.ServiceDetailPageComponent,
@@ -19,7 +42,7 @@ export const routes: Routes = [
   },
   {
     path: 'checklist',
-    title: 'Document Checklist | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/document-checklist/checklist-hub-page.component').then(
         (m) => m.ChecklistHubPageComponent,
@@ -27,7 +50,7 @@ export const routes: Routes = [
   },
   {
     path: 'checklist/:procedureId',
-    title: 'Checklist | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/document-checklist/checklist-page.component').then(
         (m) => m.ChecklistPageComponent,
@@ -35,7 +58,7 @@ export const routes: Routes = [
   },
   {
     path: 'requests',
-    title: 'My Requests | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/request-tracking/requests-list-page.component').then(
         (m) => m.RequestsListPageComponent,
@@ -43,26 +66,20 @@ export const routes: Routes = [
   },
   {
     path: 'requests/new',
-    title: 'New request | UniDesk',
-    loadComponent: () =>
-      import('./features/request-tracking/request-create-page.component').then(
-        (m) => m.RequestCreatePageComponent,
-      ),
+    pathMatch: 'full',
+    redirectTo: ({ queryParams }) => formUrl(['requests'], ['requests', 'new'], queryParams),
   },
   {
     path: 'requests/:id',
-    title: 'Request details | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/request-tracking/request-detail-page.component').then(
         (m) => m.RequestDetailPageComponent,
       ),
   },
   {
-    path: 'dashboard',
-    loadComponent: () => import('./features/dashboard/dashboard.page').then((m) => m.DashboardPage),
-  },
-  {
     path: 'lost-found',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/lost-found/pages/lost-found-list/lost-found-list.page').then(
         (m) => m.LostFoundListPage,
@@ -70,13 +87,12 @@ export const routes: Routes = [
   },
   {
     path: 'lost-found/new',
-    loadComponent: () =>
-      import('./features/lost-found/pages/publication-form/publication-form.page').then(
-        (m) => m.PublicationFormPage,
-      ),
+    pathMatch: 'full',
+    redirectTo: ({ queryParams }) => formUrl(['lost-found'], ['lost-found', 'new'], queryParams),
   },
   {
     path: 'lost-found/mine',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/lost-found/pages/my-publications/my-publications.page').then(
         (m) => m.MyPublicationsPage,
@@ -84,13 +100,13 @@ export const routes: Routes = [
   },
   {
     path: 'lost-found/:id/edit',
-    loadComponent: () =>
-      import('./features/lost-found/pages/publication-form/publication-form.page').then(
-        (m) => m.PublicationFormPage,
-      ),
+    pathMatch: 'full',
+    redirectTo: ({ params, queryParams }) =>
+      formUrl(['lost-found', 'mine'], ['lost-found', params['id'], 'edit'], queryParams),
   },
   {
     path: 'lost-found/:id',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/lost-found/pages/item-detail/item-detail.page').then(
         (m) => m.ItemDetailPage,
@@ -98,11 +114,12 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
+    title: 'UniDesk',
     loadComponent: () => import('./features/profile/profile.page').then((m) => m.ProfilePage),
   },
   {
     path: 'campus-life',
-    title: 'Campus Life | UniDesk',
+    title: 'UniDesk',
     children: [
       { path: '', redirectTo: 'events', pathMatch: 'full' },
       {
@@ -112,28 +129,29 @@ export const routes: Routes = [
       },
       {
         path: 'my-events',
-        title: 'My Events | UniDesk',
         loadComponent: () =>
           import('./features/campus-life/my-events/my-events').then((m) => m.MyEvents),
       },
       {
-        path: 'events/:id', // :id est un paramètre de route
-        loadComponent: () =>
-          import('./features/campus-life/event-details/event-details').then((m) => m.EventDetails),
+        path: 'events/:id/register',
+        pathMatch: 'full',
+        redirectTo: ({ params, queryParams }) =>
+          formUrl(
+            ['campus-life', 'events', params['id']],
+            ['campus-life', 'events', params['id'], 'register'],
+            queryParams,
+          ),
       },
       {
-        path: 'events/:id/register',
-        title: 'Registration | UniDesk',
+        path: 'events/:id',
         loadComponent: () =>
-          import('./features/campus-life/event-registration/event-registration').then(
-            (m) => m.EventRegistration,
-          ),
+          import('./features/campus-life/event-details/event-details').then((m) => m.EventDetails),
       },
     ],
   },
   {
     path: 'announcements',
-    title: 'Announcements | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/announcements/announcement-list/announcement-list').then(
         (m) => m.AnnouncementList,
@@ -141,15 +159,19 @@ export const routes: Routes = [
   },
   {
     path: 'notifications',
-    title: 'Notifications | UniDesk',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./features/notifications/notification-center/notification-center').then(
         (m) => m.NotificationCenter,
       ),
   },
-
+  { path: 'requests/new', outlet: 'modal', loadComponent: requestForm },
+  { path: 'lost-found/new', outlet: 'modal', loadComponent: publicationForm },
+  { path: 'lost-found/:id/edit', outlet: 'modal', loadComponent: publicationForm },
+  { path: 'campus-life/events/:id/register', outlet: 'modal', loadComponent: registrationForm },
   {
     path: '**',
+    title: 'UniDesk',
     loadComponent: () =>
       import('./shared/components/pages/not-found/not-found-page.component').then(
         (m) => m.NotFoundPageComponent,

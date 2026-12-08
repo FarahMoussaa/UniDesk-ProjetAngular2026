@@ -1,18 +1,20 @@
-import { DatePipe, NgClass, NgStyle } from '@angular/common';
+import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
+import { StatusTonePipe } from '../../../shared/pipes/status-tone.pipe';
+import { CardHeaderComponent } from '../../../shared/components/card/card-header.component';
+import { CardActionsComponent } from '../../../shared/components/card/card-actions.component';
+import { ProgressBarComponent } from '../../../shared/components/progress-bar.component';
+import { FavoriteButtonComponent } from '../../../shared/components/favorite-button/favorite-button.component';
+import { MetadataItemComponent } from '../../../shared/components/metadata/metadata-item.component';
+import { CardBodyComponent } from '../../../shared/components/card/card-body.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { IconComponent } from '../../../shared/components/icon.component';
+import { CardComponent } from '../../../shared/components/card/card.component';
+import { AppDatePipe } from '../../../shared/pipes/app-date.pipe';
+
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  CalendarDays,
-  CircleCheck,
-  Heart,
-  LucideAngularModule,
-  MapPin,
-  Users,
-} from 'lucide-angular';
 import { CampusEvent, remainingSeats } from '../../../core/models/event.model';
-import { EventStatusDirective } from '../../../shared/directives/event-status.directive';
 import { EventStatusPipe } from '../../../shared/pipes/event-status.pipe';
-import { CATEGORY_STYLES } from '../category-style';
 
 /**
  * Carte d'un événement : composant ENFANT de EventList.
@@ -23,13 +25,20 @@ import { CATEGORY_STYLES } from '../category-style';
 @Component({
   selector: 'app-event-card',
   imports: [
+    CardComponent,
+    AppDatePipe,
     RouterLink,
-    DatePipe,
-    NgClass,
-    NgStyle,
-    LucideAngularModule,
     EventStatusPipe,
-    EventStatusDirective,
+    IconComponent,
+    ButtonComponent,
+    CardBodyComponent,
+    MetadataItemComponent,
+    FavoriteButtonComponent,
+    ProgressBarComponent,
+    CardActionsComponent,
+    CardHeaderComponent,
+    StatusTonePipe,
+    StatusBadgeComponent,
   ],
   templateUrl: './event-card.html',
 })
@@ -37,9 +46,6 @@ export class EventCard {
   @Input({ required: true }) event!: CampusEvent;
   @Input() registered = false;
   @Output() favoriteToggle = new EventEmitter<CampusEvent>();
-
-  readonly icons = { CalendarDays, MapPin, Users, Heart, CircleCheck };
-  readonly categoryStyles = CATEGORY_STYLES;
 
   get seatsLeft(): number {
     return remainingSeats(this.event);

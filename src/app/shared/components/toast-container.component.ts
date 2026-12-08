@@ -1,3 +1,4 @@
+import { ButtonComponent } from './button/button.component';
 import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
@@ -6,7 +7,7 @@ import { IconComponent } from './icon.component';
 
 @Component({
   selector: 'app-toast-container',
-  imports: [NgClass, IconComponent],
+  imports: [NgClass, IconComponent, ButtonComponent],
   template: `
     <div
       class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2"
@@ -23,6 +24,8 @@ import { IconComponent } from './icon.component';
           </span>
           <p class="flex-1 text-sm">{{ toast.message }}</p>
           <button
+            appButton
+            variant="content"
             type="button"
             class="rounded p-0.5 text-muted hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Dismiss"

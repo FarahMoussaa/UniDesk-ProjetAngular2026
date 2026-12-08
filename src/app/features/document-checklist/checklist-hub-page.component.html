@@ -1,0 +1,53 @@
+<app-page-header
+  title="Document Checklist"
+  description="Check which documents you need for each procedure and track your preparation."
+/>
+
+@switch (status()) {
+  @case ('loading') {
+    <app-loading-spinner />
+  }
+  @case ('error') {
+    <app-empty-state
+      title="Something went wrong"
+      message="We could not load the checklists. Make sure the API is running (npm run api)."
+    />
+  }
+  @case ('ready') {
+    @if (rows().length === 0) {
+      <app-empty-state
+        title="No procedures available"
+        message="There is no procedure to prepare for the moment."
+      />
+    } @else {
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        @for (row of rows(); track row.procedure.id) {
+          <article appCard class="flex h-full flex-col p-5" layout="column">
+            <p class="text-xs font-medium tracking-wide text-secondary">
+              {{ row.procedure.service?.name }}
+            </p>
+            <h2 class="mt-1 text-base font-semibold text-primary">{{ row.procedure.title }}</h2>
+            <p class="mt-2 flex-1 text-sm text-muted">{{ row.procedure.description }}</p>
+
+            <div class="mt-4">
+              <app-progress-bar label="Preparation" [value]="row.summary.percent" />
+              <p class="mt-2 text-xs text-muted">
+                {{ row.summary.done }}/{{ row.summary.total }} required documents &middot;
+                {{ row.summary.percent | progressStatus }}
+              </p>
+            </div>
+
+            <a
+              appButton
+              variant="primary"
+              [routerLink]="['/checklist', row.procedure.id]"
+              class="mt-4 transition"
+            >
+              Open checklist
+            </a>
+          </article>
+        }
+      </div>
+    }
+  }
+}

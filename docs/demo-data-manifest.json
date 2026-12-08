@@ -1,0 +1,17 @@
+{
+  "referenceDate": "2026-12-06",
+  "currentStudentId": "s1",
+  "counts": {
+    "students": 12,
+    "services": 8,
+    "procedures": 11,
+    "requiredDocuments": 28,
+    "documentProgress": 13,
+    "requests": 30,
+    "events": 16,
+    "registrations": 41,
+    "announcements": 18,
+    "notifications": 33,
+    "lostFoundItems": 20
+  }
+}

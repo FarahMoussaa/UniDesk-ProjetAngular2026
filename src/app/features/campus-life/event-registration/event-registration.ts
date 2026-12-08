@@ -1,15 +1,17 @@
-import { DatePipe } from '@angular/common';
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { notBlank } from '../../../shared/utils/validators';
+import { CardComponent } from '../../../shared/components/card/card.component';
+import { MetadataItemComponent } from '../../../shared/components/metadata/metadata-item.component';
+import { FeedbackMessageComponent } from '../../../shared/components/feedback/feedback-message.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { InputDirective } from '../../../shared/directives/input.directive';
+import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
+import { ModalDialogComponent } from '../../../shared/components/modal-dialog/modal-dialog.component';
+import { FormModalService } from '../../../core/services/form-modal.service';
+import { AppDatePipe } from '../../../shared/pipes/app-date.pipe';
+import { DestroyRef, Component, Input, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import {
-  ArrowLeft,
-  CalendarDays,
-  CircleCheck,
-  LoaderCircle,
-  LucideAngularModule,
-  MapPin,
-} from 'lucide-angular';
+
 import { CampusEvent, getEventStatus, remainingSeats } from '../../../core/models/event.model';
 import {
   RegistrationFormValue,
@@ -19,11 +21,10 @@ import {
 import { CurrentUserService } from '../../../core/services/current-user.service';
 import { studentFullName } from '../../../core/models/student.model';
 import { EventService } from '../../../core/services/event.service';
-import { EmptyState } from '../../../shared/components/empty-state/empty-state';
-import { LoadingSpinner } from '../../../shared/components/loading-spinner/loading-spinner';
+import { EmptyStateComponent } from '../../../shared/components/ui/empty-state/empty-state.component';
+import { LoadingSpinnerComponent } from '../../../shared/components/ui/loading-spinner/loading-spinner.component';
 import {
   alreadyRegisteredValidator,
-  noWhitespaceValidator,
   universityEmailValidator,
 } from '../../../shared/validators/registration.validators';
 
@@ -39,24 +40,28 @@ export const UNIVERSITY_DOMAIN = 'etu.univ.tn';
 @Component({
   selector: 'app-event-registration',
   imports: [
+    FormFieldComponent,
+    InputDirective,
+    ButtonComponent,
+    FeedbackMessageComponent,
+    MetadataItemComponent,
+    CardComponent,
+    ModalDialogComponent,
+    AppDatePipe,
     ReactiveFormsModule,
-    RouterLink,
-    DatePipe,
-    LucideAngularModule,
-    LoadingSpinner,
-    EmptyState,
+    LoadingSpinnerComponent,
+    EmptyStateComponent,
   ],
   templateUrl: './event-registration.html',
 })
 export class EventRegistration implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  readonly modals = inject(FormModalService);
   @Input() id!: string; // paramètre :id de la route
 
   private readonly fb = inject(FormBuilder);
   private readonly users = inject(CurrentUserService);
   readonly eventService = inject(EventService);
-  private readonly router = inject(Router);
-
-  readonly icons = { ArrowLeft, CalendarDays, CircleCheck, LoaderCircle, MapPin };
   readonly levels = STUDY_LEVELS;
   readonly domain = UNIVERSITY_DOMAIN;
   readonly motivationMax = 300;
@@ -73,7 +78,7 @@ export class EventRegistration implements OnInit {
    * nonNullable : reset() remet la valeur initiale au lieu de null.
    */
   readonly form = this.fb.nonNullable.group({
-    fullName: ['', [Validators.required, Validators.minLength(3), noWhitespaceValidator]],
+    fullName: ['', [Validators.required, Validators.minLength(3), notBlank]],
     email: [
       '',
       {
@@ -103,25 +108,31 @@ export class EventRegistration implements OnInit {
   }
 
   ngOnInit(): void {
-    this.users.getCurrentStudent().subscribe({
-      next: (student) => {
-        this.form.patchValue({
-          fullName: studentFullName(student),
-          email: student.email,
-          studentNumber: student.studentId,
-          level: student.studyLevel ?? 'L2',
-        });
-      },
-      error: () => this.serverError.set('Unable to load your profile. Please retry.'),
-    });
-    this.eventService.getEventById(Number(this.id)).subscribe({
-      next: (event) => {
-        this.event.set(event);
-        this.loading.set(false);
-        this.form.controls.email.updateValueAndValidity(); // lance la vérification "déjà inscrit"
-      },
-      error: () => this.loading.set(false),
-    });
+    this.users
+      .getCurrentStudent()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (student) => {
+          this.form.patchValue({
+            fullName: studentFullName(student),
+            email: student.email,
+            studentNumber: student.studentId,
+            level: student.studyLevel ?? 'L2',
+          });
+        },
+        error: () => this.serverError.set('Unable to load your profile. Please retry.'),
+      });
+    this.eventService
+      .getEventById(Number(this.id))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (event) => {
+          this.event.set(event);
+          this.loading.set(false);
+          this.form.controls.email.updateValueAndValidity(); // lance la vérification "déjà inscrit"
+        },
+        error: () => this.loading.set(false),
+      });
   }
 
   /** Les inscriptions ne sont ouvertes que pour un événement "à venir". */
@@ -129,15 +140,9 @@ export class EventRegistration implements OnInit {
     return getEventStatus(event) === 'upcoming' && remainingSeats(event) > 0;
   }
 
-  /** Un champ est affiché en rouge seulement après que l'utilisateur l'a touché. */
-  isInvalid(name: keyof typeof this.form.controls): boolean {
-    const control = this.form.controls[name];
-    return control.invalid && (control.touched || control.dirty);
-  }
-
   onSubmit(): void {
     const event = this.event();
-    if (!event) return;
+    if (!event || this.submitting()) return;
 
     if (this.form.invalid || this.form.pending) {
       this.form.markAllAsTouched(); // affiche toutes les erreurs d'un coup
@@ -151,19 +156,22 @@ export class EventRegistration implements OnInit {
     const { acceptRules, ...value } = this.form.getRawValue();
     const payload: RegistrationFormValue = value;
 
-    this.eventService.register(event, payload).subscribe({
-      next: () => {
-        this.submitting.set(false);
-        this.submitted.set(true);
-      },
-      error: () => {
-        this.submitting.set(false);
-        this.serverError.set('Registration failed. Please try again in a moment.');
-      },
-    });
+    this.eventService
+      .register(event, payload)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.submitting.set(false);
+          this.submitted.set(true);
+        },
+        error: () => {
+          this.submitting.set(false);
+          this.serverError.set('Registration failed. Please try again in a moment.');
+        },
+      });
   }
 
   goToMyEvents(): void {
-    this.router.navigate(['/campus-life/my-events']);
+    this.modals.complete('/campus-life/my-events');
   }
 }

@@ -45,3 +45,9 @@ Thumbs.db
 
 # Local integration verification logs
 /.angular/*.log
+
+# Angular build cache and local analysis artifacts
+/.angular/
+
+# Local database snapshots before explicit demo resets
+/.local-backups/

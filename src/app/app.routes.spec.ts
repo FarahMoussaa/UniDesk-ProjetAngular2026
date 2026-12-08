@@ -11,6 +11,8 @@ describe('feature routes', () => {
       'lost-found/mine',
       'lost-found/:id/edit',
     ])
-      expect(routes.find((r) => r.path === path)?.loadComponent).toBeDefined();
+      expect(routes.some((r) => r.path === path && (!!r.loadComponent || !!r.redirectTo))).toBe(
+        true,
+      );
   });
 });

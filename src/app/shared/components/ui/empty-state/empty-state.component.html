@@ -4,9 +4,9 @@
   [attr.role]="variant === 'error' ? 'alert' : null"
 >
   @if (icon) {
-    <lucide-icon [img]="icon" [size]="40" class="empty-icon" />
+    <app-icon [name]="icon" [size]="40" class="empty-icon" />
   } @else {
-    <svg lucideSearch [size]="40" class="empty-icon"></svg>
+    <app-icon name="Search" [size]="40" class="empty-icon"></app-icon>
   }
   <h3 class="empty-title">{{ title }}</h3>
   @if (message) {

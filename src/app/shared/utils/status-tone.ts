@@ -4,19 +4,26 @@ export type StatusTone = 'info' | 'warning' | 'success' | 'error' | 'neutral';
 export function statusTone(status: string): StatusTone {
   switch (status.toLowerCase()) {
     case 'submitted':
+    case 'ongoing':
+    case 'upcoming':
+    case 'normal':
     case 'info':
       return 'info';
     case 'pending':
+    case 'full':
     case 'lost':
     case 'in review':
       return 'warning';
     case 'approved':
+    case 'open now':
+    case 'returned':
     case 'active':
     case 'recovered':
     case 'found':
     case 'completed':
       return 'success';
     case 'rejected':
+    case 'important':
     case 'failed':
       return 'error';
     default:

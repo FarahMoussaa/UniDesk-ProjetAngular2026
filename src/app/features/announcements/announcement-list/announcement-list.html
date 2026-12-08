@@ -1,15 +1,24 @@
-<app-page-header title="Announcements" subtitle="Official information from the university.">
+<app-page-header title="Announcements" description="Official information from the university.">
   <span class="rounded-full bg-navy/10 px-3 py-1.5 text-sm font-medium text-navy">
     {{ service.unreadCount() }} unread
   </span>
 </app-page-header>
 
-<section class="card mb-6 grid gap-3 p-4 md:grid-cols-[1fr_auto_auto_auto] md:items-center">
-  <app-search-bar placeholder="Search announcements..." (search)="search.set($event)" />
+<section
+  appCard
+  class="card mb-6 grid gap-3 p-4 md:grid-cols-[1fr_auto_auto_auto] md:items-center"
+  layout="grid"
+>
+  <app-search-bar
+    [value]="search()"
+    placeholder="Search announcements..."
+    (searchChange)="search.set($event)"
+  />
 
   <!-- ngModel (FormsModule) : [ngModel] lit la valeur, (ngModelChange) reçoit la nouvelle -->
   <select
-    class="form-input md:w-44"
+    appInput
+    class="md:w-44"
     [ngModel]="category()"
     (ngModelChange)="category.set($event)"
     aria-label="Category"
@@ -20,7 +29,8 @@
     }
   </select>
   <select
-    class="form-input md:w-40"
+    appInput
+    class="md:w-40"
     [ngModel]="priority()"
     (ngModelChange)="priority.set($event)"
     aria-label="Priority"
@@ -32,8 +42,9 @@
   </select>
   <label class="flex cursor-pointer items-center gap-2 text-sm whitespace-nowrap">
     <input
+      appInput
       type="checkbox"
-      class="h-4 w-4 accent-navy"
+      class="h-4 w-4"
       [checked]="unreadOnly()"
       (change)="unreadOnly.set(!unreadOnly())"
     />
@@ -49,11 +60,11 @@
     title="Unable to load announcements"
     message="Make sure JSON Server is running."
   >
-    <button type="button" class="btn-primary" (click)="reload()">Try again</button>
+    <button appButton variant="primary" type="button" (click)="reload()">Try again</button>
   </app-empty-state>
 } @else {
   <div class="space-y-4">
-    @for (a of filtered(); track a.id) {
+    @for (a of pagedAnnouncements(); track a.id) {
       <app-announcement-card
         [announcement]="a"
         [expanded]="expandedId() === a.id"
@@ -61,8 +72,17 @@
       />
     } @empty {
       <app-empty-state title="No announcements" message="No announcement matches your criteria.">
-        <button type="button" class="btn-secondary" (click)="resetFilters()">Reset filters</button>
+        <button appButton variant="secondary" type="button" (click)="resetFilters()">
+          Reset filters
+        </button>
       </app-empty-state>
     }
   </div>
+  <app-pagination
+    [total]="filtered().length"
+    [page]="currentPage()"
+    [pageSize]="pageSize"
+    label="Announcements pagination"
+    (pageChange)="page.set($event)"
+  />
 }

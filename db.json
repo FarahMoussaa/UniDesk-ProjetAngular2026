@@ -5,563 +5,132 @@
       "firstName": "Amine",
       "lastName": "Belhassen",
       "email": "amine.belhassen@etu.univ.tn",
-      "studentId": "ETU-2023-045",
-      "academicLevel": "Bachelor’s — Year 2",
+      "studentId": "ETU-2025-045",
+      "academicLevel": "Bachelor's - Year 2",
       "specialization": "Software Engineering",
-      "avatarUrl": "",
-      "studyLevel": "L2"
+      "studyLevel": "L2",
+      "avatarUrl": "/images/avatars/amine-belhassen.svg"
     },
     {
       "id": "s2",
       "firstName": "Sarah",
       "lastName": "Cherif",
       "email": "sarah.cherif@etu.univ.tn",
-      "studentId": "ETU-2023-112",
-      "academicLevel": "Master’s — Year 1",
-      "specialization": "Networks & Telecommunications",
-      "avatarUrl": null,
-      "studyLevel": "M1"
-    }
-  ],
-  "lostFoundItems": [
-    {
-      "id": "lf1",
-      "studentId": "s1",
-      "type": "lost",
-      "title": "Scientific calculator",
-      "description": "Casio fx-92 calculator lost near the cafeteria.",
-      "category": "electronics",
-      "location": "Cafeteria",
-      "date": "2026-11-25T10:00:00Z",
-      "imageUrl": "/images/lost-found/calculator.svg",
-      "contactInfo": "amine.belhassen@etu.univ.tn",
-      "status": "active",
-      "createdAt": "2026-11-25T10:05:00Z",
-      "updatedAt": "2026-11-25T10:05:00Z"
+      "studentId": "ETU-2023-046",
+      "academicLevel": "Master's - Year 1",
+      "specialization": "Networks and Telecommunications",
+      "studyLevel": "M1",
+      "avatarUrl": null
     },
     {
-      "id": "lf2",
-      "studentId": "s1",
-      "type": "found",
-      "title": "USB flash drives",
-      "description": "Two USB flash drives found in Lecture Hall B.",
-      "category": "accessories",
-      "location": "Lecture Hall B",
-      "date": "2026-11-24T14:30:00Z",
-      "imageUrl": "/images/lost-found/usb-drives.svg",
-      "contactInfo": null,
-      "status": "active",
-      "createdAt": "2026-11-24T15:00:00Z",
-      "updatedAt": "2026-11-24T15:00:00Z"
+      "id": "s3",
+      "firstName": "Youssef",
+      "lastName": "Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentId": "ETU-2024-047",
+      "academicLevel": "Bachelor's - Year 3",
+      "specialization": "Business Analytics",
+      "studyLevel": "L3",
+      "avatarUrl": null
     },
     {
-      "id": "lf3",
-      "studentId": "s2",
-      "type": "lost",
-      "title": "Course notebook",
-      "description": "Spiral notebook containing information systems notes lost in the library.",
-      "category": "books",
-      "location": "Library",
-      "date": "2026-11-20T09:15:00Z",
-      "imageUrl": "/images/lost-found/notebook.svg",
-      "contactInfo": "sarah.cherif@etu.univ.tn",
-      "status": "recovered",
-      "createdAt": "2026-11-20T09:30:00Z",
-      "updatedAt": "2026-11-22T11:00:00Z"
+      "id": "s4",
+      "firstName": "Lina",
+      "lastName": "Ben Salem",
+      "email": "lina.bensalem@etu.univ.tn",
+      "studentId": "ETU-2026-048",
+      "academicLevel": "Bachelor's - Year 1",
+      "specialization": "Computer Science",
+      "studyLevel": "L1",
+      "avatarUrl": null
     },
     {
-      "id": "lf4",
-      "studentId": "s1",
-      "type": "found",
-      "title": "Scarf",
-      "description": "Red scarf found outside the administration building.",
-      "category": "clothing",
-      "location": "Administration building",
-      "date": "2026-11-18T16:45:00Z",
-      "imageUrl": "/images/lost-found/scarf.svg",
-      "contactInfo": null,
-      "status": "closed",
-      "createdAt": "2026-11-18T17:00:00Z",
-      "updatedAt": "2026-11-21T10:30:00Z"
+      "id": "s5",
+      "firstName": "Aziz",
+      "lastName": "Trabelsi",
+      "email": "aziz.trabelsi@etu.univ.tn",
+      "studentId": "ETU-2023-049",
+      "academicLevel": "Master's - Year 2",
+      "specialization": "Cybersecurity",
+      "studyLevel": "M2",
+      "avatarUrl": null
     },
     {
-      "id": "lf5",
-      "studentId": "s2",
-      "type": "lost",
-      "title": "Wristwatch",
-      "description": "Leather-strap watch lost near the student parking lot.",
-      "category": "accessories",
-      "location": "Student parking lot",
-      "date": "2026-11-26T08:00:00Z",
-      "imageUrl": "/images/lost-found/watch.svg",
-      "contactInfo": "sarah.cherif@etu.univ.tn",
-      "status": "active",
-      "createdAt": "2026-11-26T08:15:00Z",
-      "updatedAt": "2026-11-26T08:15:00Z"
+      "id": "s6",
+      "firstName": "Mariam",
+      "lastName": "Haddad",
+      "email": "mariam.haddad@etu.univ.tn",
+      "studentId": "ETU-2025-050",
+      "academicLevel": "Bachelor's - Year 2",
+      "specialization": "Civil Engineering",
+      "studyLevel": "L2",
+      "avatarUrl": null
     },
     {
-      "id": "lf6",
-      "studentId": "s1",
-      "type": "found",
-      "title": "Eyeglasses",
-      "description": "Black-framed eyeglasses found in the main hall.",
-      "category": "accessories",
-      "location": "Main hall",
-      "date": "2026-11-10T11:20:00Z",
-      "imageUrl": "/images/lost-found/glasses.svg",
-      "contactInfo": null,
-      "status": "closed",
-      "createdAt": "2026-11-10T11:30:00Z",
-      "updatedAt": "2026-11-15T09:00:00Z"
-    }
-  ],
-  "requests": [
-    {
-      "id": 1,
-      "reference": "REQ-2026-0001",
-      "procedureId": 1,
-      "procedureTitle": "Enrollment certificate",
-      "serviceName": "Registrar's Office",
-      "subject": "Enrollment certificate for a scholarship file",
-      "description": "I need an official enrollment certificate for the current academic year to complete my scholarship application.",
-      "contactEmail": "student@univ.tn",
-      "contactPhone": "+216 20 123 456",
-      "deliveryMethod": "Pick up at the office",
-      "status": "Completed",
-      "createdAt": "2026-11-03T09:15:00.000Z",
-      "updatedAt": "2026-11-06T14:30:00.000Z",
-      "history": [
-        {
-          "status": "Submitted",
-          "date": "2026-11-03T09:15:00.000Z",
-          "note": "Request submitted by the student."
-        },
-        {
-          "status": "In review",
-          "date": "2026-11-04T10:00:00.000Z",
-          "note": "Your request is being reviewed by the Registrar's Office."
-        },
-        {
-          "status": "Approved",
-          "date": "2026-11-05T11:20:00.000Z",
-          "note": "Your documents have been validated."
-        },
-        {
-          "status": "Completed",
-          "date": "2026-11-06T14:30:00.000Z",
-          "note": "The certificate is ready for pick-up."
-        }
-      ],
-      "comments": [
-        {
-          "id": 1,
-          "author": "Registrar's Office",
-          "date": "2026-11-05T11:20:00.000Z",
-          "message": "All your documents are valid. The certificate is being printed."
-        },
-        {
-          "id": 2,
-          "author": "Registrar's Office",
-          "date": "2026-11-06T14:30:00.000Z",
-          "message": "Your certificate is ready. Please bring your student card to Building A, ground floor."
-        }
-      ],
-      "studentId": "s1"
+      "id": "s7",
+      "firstName": "Omar",
+      "lastName": "Saidi",
+      "email": "omar.saidi@etu.univ.tn",
+      "studentId": "ETU-2023-051",
+      "academicLevel": "Doctoral programme",
+      "specialization": "Renewable Energy",
+      "studyLevel": "PhD",
+      "avatarUrl": null
     },
     {
-      "id": 2,
-      "reference": "REQ-2026-0002",
-      "procedureId": 2,
-      "procedureTitle": "Transcript of records",
-      "serviceName": "Registrar's Office",
-      "subject": "Transcript for my master application",
-      "description": "I need an official transcript covering my last four semesters to apply to a master's program abroad.",
-      "contactEmail": "student@univ.tn",
-      "deliveryMethod": "Email (PDF)",
-      "status": "In review",
-      "createdAt": "2026-11-20T08:40:00.000Z",
-      "updatedAt": "2026-11-22T09:00:00.000Z",
-      "history": [
-        {
-          "status": "Submitted",
-          "date": "2026-11-20T08:40:00.000Z",
-          "note": "Request submitted by the student."
-        },
-        {
-          "status": "In review",
-          "date": "2026-11-22T09:00:00.000Z",
-          "note": "Your request is being reviewed by the Registrar's Office."
-        }
-      ],
-      "comments": [
-        {
-          "id": 1,
-          "author": "Registrar's Office",
-          "date": "2026-11-22T09:00:00.000Z",
-          "message": "Your request has been assigned to an officer. We will contact you if a document is missing."
-        }
-      ],
-      "studentId": "s1"
+      "id": "s8",
+      "firstName": "Nour",
+      "lastName": "Bouazizi",
+      "email": "nour.bouazizi@etu.univ.tn",
+      "studentId": "ETU-2024-052",
+      "academicLevel": "Bachelor's - Year 3",
+      "specialization": "Graphic Design",
+      "studyLevel": "L3",
+      "avatarUrl": null
     },
     {
-      "id": 3,
-      "reference": "REQ-2026-0003",
-      "procedureId": 4,
-      "procedureTitle": "Scholarship application",
-      "serviceName": "Scholarships Office",
-      "subject": "Need-based scholarship, academic year 2026-2027",
-      "description": "I would like to apply for the need-based scholarship. My family income certificate and application form are attached to my file.",
-      "contactEmail": "student@univ.tn",
-      "deliveryMethod": "Pick up at the office",
-      "status": "Rejected",
-      "rejectionReason": "The family income certificate is older than three months. Please provide a recent certificate and submit a new request.",
-      "createdAt": "2026-11-10T13:00:00.000Z",
-      "updatedAt": "2026-11-14T10:45:00.000Z",
-      "history": [
-        {
-          "status": "Submitted",
-          "date": "2026-11-10T13:00:00.000Z",
-          "note": "Request submitted by the student."
-        },
-        {
-          "status": "In review",
-          "date": "2026-11-12T09:30:00.000Z",
-          "note": "Your request is being reviewed by the Scholarships Office."
-        },
-        {
-          "status": "Rejected",
-          "date": "2026-11-14T10:45:00.000Z",
-          "note": "Your request has been rejected."
-        }
-      ],
-      "comments": [
-        {
-          "id": 1,
-          "author": "Scholarships Office",
-          "date": "2026-11-14T10:45:00.000Z",
-          "message": "Your file cannot be accepted: the income certificate is outdated. You can submit a new request with a recent certificate."
-        }
-      ],
-      "studentId": "s1"
+      "id": "s9",
+      "firstName": "Adam",
+      "lastName": "Khalil",
+      "email": "adam.khalil@etu.univ.tn",
+      "studentId": "ETU-2023-053",
+      "academicLevel": "Master's - Year 1",
+      "specialization": "Applied Mathematics",
+      "studyLevel": "M1",
+      "avatarUrl": null
     },
     {
-      "id": 4,
-      "reference": "REQ-2026-0004",
-      "procedureId": 3,
-      "procedureTitle": "Library card",
-      "serviceName": "University Library",
-      "subject": "First library card",
-      "description": "I would like to register to borrow books from the university library for this academic year.",
-      "contactEmail": "student@univ.tn",
-      "deliveryMethod": "Pick up at the office",
-      "status": "Submitted",
-      "createdAt": "2026-11-26T15:10:00.000Z",
-      "updatedAt": "2026-11-26T15:10:00.000Z",
-      "history": [
-        {
-          "status": "Submitted",
-          "date": "2026-11-26T15:10:00.000Z",
-          "note": "Request submitted by the student."
-        }
-      ],
-      "comments": [],
-      "studentId": "s1"
+      "id": "s10",
+      "firstName": "Salma",
+      "lastName": "Hamdi",
+      "email": "salma.hamdi@etu.univ.tn",
+      "studentId": "ETU-2026-054",
+      "academicLevel": "Bachelor's - Year 1",
+      "specialization": "Economics",
+      "studyLevel": "L1",
+      "avatarUrl": null
     },
     {
-      "id": 10,
-      "reference": "REQ-2026-0010",
-      "procedureId": 1,
-      "procedureTitle": "Enrollment certificate",
-      "serviceName": "Registrar's Office",
-      "subject": "Enrollment certificate request",
-      "description": "Enrollment certificate request",
-      "contactEmail": "student@univ.tn",
-      "contactPhone": "+216 20 123 456",
-      "deliveryMethod": "Pick up at the office",
-      "status": "Submitted",
-      "createdAt": "2026-11-20T08:30:00Z",
-      "updatedAt": "2026-11-20T08:30:00Z",
-      "history": [
-        {
-          "status": "Submitted",
-          "date": "2026-11-20T08:30:00Z",
-          "note": "Request submitted by the student."
-        }
-      ],
-      "comments": [],
-      "studentId": "s1"
+      "id": "s11",
+      "firstName": "Rayan",
+      "lastName": "Gharbi",
+      "email": "rayan.gharbi@etu.univ.tn",
+      "studentId": "ETU-2025-055",
+      "academicLevel": "Bachelor's - Year 2",
+      "specialization": "Mechanical Engineering",
+      "studyLevel": "L2",
+      "avatarUrl": null
     },
     {
-      "id": 11,
-      "reference": "REQ-2026-0011",
-      "procedureId": 1,
-      "procedureTitle": "Enrollment certificate",
-      "serviceName": "Registrar's Office",
-      "subject": "Credit transfer request",
-      "description": "Credit transfer request",
-      "contactEmail": "student@univ.tn",
-      "contactPhone": "+216 20 123 456",
-      "deliveryMethod": "Pick up at the office",
-      "status": "In review",
-      "createdAt": "2026-11-18T14:15:00Z",
-      "updatedAt": "2026-11-18T14:15:00Z",
-      "history": [
-        {
-          "status": "Submitted",
-          "date": "2026-11-18T14:15:00Z",
-          "note": "Request submitted by the student."
-        }
-      ],
-      "comments": [],
-      "studentId": "s1"
-    }
-  ],
-  "events": [
-    {
-      "id": 1,
-      "title": "UniDesk Hackathon 2026",
-      "description": "24 hours to design an app that helps students. Teams of 3 to 5, mentors on site all night, prizes for the three best projects.",
-      "category": "Technology",
-      "startDate": "2026-12-12T09:00:00",
-      "endDate": "2026-12-13T09:00:00",
-      "location": "Building A – Multipurpose Hall",
-      "organizer": "Computer Science Club",
-      "capacity": 60,
-      "registeredCount": 42,
-      "isFavorite": true,
-      "tags": [
-        "coding",
-        "teamwork",
-        "prizes"
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Inter-faculty Football Tournament",
-      "description": "Group stage of the annual tournament. Each faculty fields a team of 10 players. Come and support your faculty!",
-      "category": "Sport",
-      "startDate": "2026-12-05T14:00:00",
-      "endDate": "2026-12-05T18:00:00",
-      "location": "University Stadium",
-      "organizer": "Sports Association",
-      "capacity": 40,
-      "registeredCount": 40,
-      "isFavorite": false,
-      "tags": [
-        "football",
-        "competition"
-      ]
-    },
-    {
-      "id": 3,
-      "title": "Movie Night: Student Short Films",
-      "description": "Screening of the best short films made by Arts & Media students, followed by a discussion with the directors.",
-      "category": "Culture",
-      "startDate": "2026-12-18T19:00:00",
-      "endDate": "2026-12-18T22:00:00",
-      "location": "Lecture Hall B",
-      "organizer": "Film Club",
-      "capacity": 150,
-      "registeredCount": 63,
-      "isFavorite": false,
-      "tags": [
-        "cinema",
-        "discussion"
-      ]
-    },
-    {
-      "id": 4,
-      "title": "Talk: AI in Education",
-      "description": "A guest researcher presents real-world uses of artificial intelligence in higher education. Q&A session at the end.",
-      "category": "Conference",
-      "startDate": "2026-11-20T10:00:00",
-      "endDate": "2026-11-20T12:00:00",
-      "location": "Main Lecture Hall",
-      "organizer": "Computer Science Department",
-      "capacity": 200,
-      "registeredCount": 180,
-      "isFavorite": false,
-      "tags": [
-        "AI",
-        "research"
-      ]
-    },
-    {
-      "id": 5,
-      "title": "CV and Job Interview Workshop",
-      "description": "Learn how to write a strong CV and prepare for a job interview. Bring your CV: partner recruiters will review it.",
-      "category": "Workshop",
-      "startDate": "2026-12-09T13:30:00",
-      "endDate": "2026-12-09T16:00:00",
-      "location": "Career Center – Room 3",
-      "organizer": "Internship Office",
-      "capacity": 25,
-      "registeredCount": 19,
-      "isFavorite": true,
-      "tags": [
-        "career",
-        "internship"
-      ]
-    },
-    {
-      "id": 6,
-      "title": "Clubs Open Day",
-      "description": "Every university club presents its activities. The perfect chance to join a club and meet new students.",
-      "category": "Club",
-      "startDate": "2026-12-02T10:00:00",
-      "endDate": "2026-12-02T17:00:00",
-      "location": "Central Plaza",
-      "organizer": "Student Life Office",
-      "capacity": 500,
-      "registeredCount": 212,
-      "isFavorite": false,
-      "tags": [
-        "clubs",
-        "networking"
-      ]
-    },
-    {
-      "id": 7,
-      "title": "Blood Donation Drive",
-      "description": "In partnership with the National Blood Transfusion Center. Each donation can save up to three lives.",
-      "category": "Charity",
-      "startDate": "2026-11-15T09:00:00",
-      "endDate": "2026-11-15T15:00:00",
-      "location": "University Health Center",
-      "organizer": "Red Crescent Club",
-      "capacity": 80,
-      "registeredCount": 71,
-      "isFavorite": false,
-      "tags": [
-        "health",
-        "volunteering"
-      ]
-    },
-    {
-      "id": 8,
-      "title": "University open day",
-      "description": "Join your campus community for this university event.",
-      "category": "Conference",
-      "startDate": "2026-12-05T10:00:00Z",
-      "endDate": "2026-12-05T10:00:00Z",
-      "location": "Lecture Hall A",
-      "organizer": "University",
-      "capacity": 100,
-      "registeredCount": 0,
-      "isFavorite": false,
-      "tags": []
-    },
-    {
-      "id": 9,
-      "title": "Internship fair 2026",
-      "description": "Join your campus community for this university event.",
-      "category": "Conference",
-      "startDate": "2026-12-12T09:00:00Z",
-      "endDate": "2026-12-12T09:00:00Z",
-      "location": "Main hall",
-      "organizer": "University",
-      "capacity": 100,
-      "registeredCount": 0,
-      "isFavorite": false,
-      "tags": []
-    }
-  ],
-  "announcements": [
-    {
-      "id": 1,
-      "title": "First Semester Exam Schedule",
-      "summary": "The official January exam schedule is now available.",
-      "content": "First semester exams will take place from January 5 to 17, 2027. The detailed schedule for each program is posted in every department and available in the Registrar's space. Any accommodation request must be submitted before December 15.",
-      "category": "Academic",
-      "priority": "high",
-      "author": "Academic Affairs Office",
-      "publishedAt": "2026-11-27T09:00:00",
-      "isPinned": true,
-      "isRead": true
-    },
-    {
-      "id": 2,
-      "title": "Library Closed During the Holidays",
-      "summary": "The library will be closed from December 24 to January 2.",
-      "content": "The main library will be closed from December 24 to January 2 inclusive. Current loans are automatically extended until January 9. The digital reading room remains accessible online.",
-      "category": "Administration",
-      "priority": "medium",
-      "author": "Main Library",
-      "publishedAt": "2026-11-26T14:30:00",
-      "isPinned": false,
-      "isRead": true
-    },
-    {
-      "id": 3,
-      "title": "Mobility Scholarship Applications Now Open",
-      "summary": "Applications are open for 2027-2028 Erasmus+ exchanges.",
-      "content": "The International Relations Office is opening applications for Erasmus+ mobility scholarships. Complete files (transcript, cover letter, language certificate) must be submitted before January 31, 2027.",
-      "category": "International",
-      "priority": "high",
-      "author": "International Relations Office",
-      "publishedAt": "2026-11-24T11:00:00",
-      "isPinned": true,
-      "isRead": true
-    },
-    {
-      "id": 4,
-      "title": "New Menu at the University Restaurant",
-      "summary": "Vegetarian options are now offered every day.",
-      "content": "Following the student survey, the university restaurant now offers a vegetarian option at every meal, as well as a low-price menu on Fridays.",
-      "category": "Campus Life",
-      "priority": "low",
-      "author": "University Restaurant",
-      "publishedAt": "2026-11-22T12:00:00",
-      "isPinned": false,
-      "isRead": true
-    },
-    {
-      "id": 5,
-      "title": "E-learning Platform Maintenance",
-      "summary": "Service interruption on Saturday from 8 AM to 12 PM.",
-      "content": "Maintenance is scheduled for Saturday, December 5, from 8 AM to 12 PM. The e-learning platform will be unavailable during this time. Remember to download your course materials in advance.",
-      "category": "Technical",
-      "priority": "medium",
-      "author": "IT Department",
-      "publishedAt": "2026-11-28T16:45:00",
-      "isPinned": false,
-      "isRead": true
-    },
-    {
-      "id": 6,
-      "title": "Student Representative Election Results",
-      "summary": "Meet your new representatives on the university council.",
-      "content": "The elections took place with a turnout of 48%. The full list of elected representatives is posted on the notice board of the administration building.",
-      "category": "Campus Life",
-      "priority": "low",
-      "author": "Student Life Office",
-      "publishedAt": "2026-11-18T10:00:00",
-      "isPinned": false,
-      "isRead": true
-    },
-    {
-      "id": 7,
-      "title": "Start of the academic year postponed",
-      "summary": "Start of the academic year postponed",
-      "content": "Start of the academic year postponed",
-      "category": "General",
-      "priority": "medium",
-      "author": "University",
-      "publishedAt": "2026-11-25T09:00:00Z",
-      "isPinned": false,
-      "isRead": false
-    },
-    {
-      "id": 8,
-      "title": "New digital library now available",
-      "summary": "New digital library now available",
-      "content": "New digital library now available",
-      "category": "General",
-      "priority": "medium",
-      "author": "University",
-      "publishedAt": "2026-11-10T10:00:00Z",
-      "isPinned": false,
-      "isRead": true
+      "id": "s12",
+      "firstName": "Ines",
+      "lastName": "Jaziri",
+      "email": "ines.jaziri@etu.univ.tn",
+      "studentId": "ETU-2023-056",
+      "academicLevel": "Master's - Year 2",
+      "specialization": "Environmental Science",
+      "studyLevel": "M2",
+      "avatarUrl": null
     }
   ],
   "services": [
@@ -569,35 +138,39 @@
       "id": 1,
       "name": "Registrar's Office",
       "category": "Registrar",
-      "shortDescription": "Enrollment certificates, transcripts and registrations.",
-      "description": "The Registrar's Office manages your academic and administrative record throughout your studies.",
       "icon": "GraduationCap",
-      "location": "Building A, Ground floor",
+      "location": "Building A, ground floor",
+      "shortDescription": "Enrollment certificates, transcripts and academic records.",
+      "description": "Request official academic documents and receive help with enrollment records. Bring your student card when collecting a printed document.",
       "contactEmail": "registrar@univ.tn",
       "openingHours": [
         {
           "day": "Monday - Friday",
-          "hours": "08:30 - 16:30"
+          "hours": "08:30 - 12:30"
         },
         {
-          "day": "Saturday",
-          "hours": "08:30 - 12:00"
+          "day": "Monday - Friday",
+          "hours": "13:30 - 16:30"
         }
       ]
     },
     {
       "id": 2,
-      "name": "University Library",
+      "name": "Main Library",
       "category": "Library",
-      "shortDescription": "Book loans, study rooms and digital resources.",
-      "description": "Access to books, online databases and quiet study spaces.",
       "icon": "Library",
-      "location": "Building C",
+      "location": "Learning Centre, first floor",
+      "shortDescription": "Library membership, book loans and study resources.",
+      "description": "Join the university library, reserve accessible learning resources and ask a librarian for research guidance.",
       "contactEmail": "library@univ.tn",
       "openingHours": [
         {
           "day": "Monday - Friday",
-          "hours": "08:00 - 18:00"
+          "hours": "08:00 - 22:00"
+        },
+        {
+          "day": "Saturday - Sunday",
+          "hours": "10:00 - 20:00"
         }
       ]
     },
@@ -605,47 +178,111 @@
       "id": 3,
       "name": "Scholarships Office",
       "category": "Scholarships",
-      "shortDescription": "Merit and need-based financial aid.",
-      "description": "Information and applications for scholarships and financial support.",
       "icon": "Award",
-      "location": "Building B, 1st floor",
+      "location": "Student Services, room 104",
+      "shortDescription": "Merit scholarships, financial aid and application appeals.",
+      "description": "Check your scholarship eligibility and submit a complete application. Income documents are reviewed confidentially by the financial aid team.",
       "contactEmail": "scholarships@univ.tn",
       "openingHours": [
         {
-          "day": "Monday - Thursday",
-          "hours": "09:00 - 15:00"
+          "day": "Monday - Friday",
+          "hours": "08:30 - 12:30"
+        },
+        {
+          "day": "Monday - Friday",
+          "hours": "13:30 - 16:30"
         }
       ]
     },
     {
       "id": 4,
-      "name": "Internships & Career Center",
+      "name": "Careers and Internships",
       "category": "Internships",
-      "shortDescription": "Internship agreements and career guidance.",
-      "description": "Support for finding internships, signing agreements and preparing your career.",
       "icon": "Briefcase",
-      "location": "Building D, Room 12",
+      "location": "Innovation Centre, room 203",
+      "shortDescription": "Internship agreements and placement support.",
+      "description": "Prepare the agreement between your host company, academic supervisor and the university before starting your placement.",
       "contactEmail": "careers@univ.tn",
       "openingHours": [
         {
           "day": "Monday - Friday",
-          "hours": "09:00 - 16:00"
+          "hours": "08:30 - 12:30"
+        },
+        {
+          "day": "Monday - Friday",
+          "hours": "13:30 - 16:30"
         }
       ]
     },
     {
       "id": 5,
-      "name": "Student Affairs",
+      "name": "Student Life Office",
       "category": "Student Life",
-      "shortDescription": "Student cards, clubs and campus support.",
-      "description": "Everything related to your student life: ID cards, clubs, housing and general support.",
       "icon": "Users",
-      "location": "Building A, 1st floor",
-      "contactEmail": "affairs@univ.tn",
+      "location": "Student Centre, reception",
+      "shortDescription": "Student cards, club activities and room reservations.",
+      "description": "Replace a lost student card or reserve a campus room for an approved club activity. The team also helps new students find campus associations.",
+      "contactEmail": "studentlife@univ.tn",
       "openingHours": [
         {
           "day": "Monday - Friday",
-          "hours": "08:30 - 16:00"
+          "hours": "08:30 - 12:30"
+        },
+        {
+          "day": "Monday - Friday",
+          "hours": "13:30 - 16:30"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Digital Library Helpdesk",
+      "category": "Library",
+      "icon": "Library",
+      "location": "Online student portal",
+      "shortDescription": "Online access to journals, e-books and research databases.",
+      "description": "Restore access to licensed learning resources using your university email. The self-service portal is available throughout the week.",
+      "contactEmail": "digital.library@univ.tn",
+      "openingHours": [
+        {
+          "day": "Monday - Sunday",
+          "hours": "00:00 - 23:59"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Student Hardship Support",
+      "category": "Scholarships",
+      "icon": "Heart",
+      "location": "Student Services, room 108",
+      "shortDescription": "Confidential support for unexpected living costs.",
+      "description": "Request short-term financial assistance after an unexpected change in housing or family circumstances. Supporting documents are handled confidentially.",
+      "contactEmail": "support@univ.tn",
+      "openingHours": [
+        {
+          "day": "Monday - Friday",
+          "hours": "08:30 - 12:30"
+        },
+        {
+          "day": "Monday - Friday",
+          "hours": "13:30 - 16:30"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Sports Centre Reception",
+      "category": "Student Life",
+      "icon": "Building",
+      "location": "Sports Centre, main entrance",
+      "shortDescription": "Walk-in advice about facilities and club sessions.",
+      "description": "Ask about training schedules, equipment loans and accessibility. This reception currently handles enquiries in person and has no online procedure.",
+      "contactEmail": "sports@univ.tn",
+      "openingHours": [
+        {
+          "day": "Monday - Saturday",
+          "hours": "09:00 - 19:00"
         }
       ]
     }
@@ -655,43 +292,78 @@
       "id": 1,
       "serviceId": 1,
       "title": "Enrollment certificate",
-      "description": "Official document proving your current enrollment.",
+      "description": "Obtain proof of enrollment for a scholarship, accommodation or visa application.",
       "estimatedDays": 2
     },
     {
       "id": 2,
       "serviceId": 1,
       "title": "Transcript of records",
-      "description": "Official statement of your grades.",
+      "description": "Request a certified record of completed courses and grades.",
       "estimatedDays": 5
     },
     {
       "id": 3,
       "serviceId": 2,
       "title": "Library card",
-      "description": "Registration to borrow books.",
+      "description": "Apply for a first library card or replace a damaged borrowing card.",
       "estimatedDays": 1
     },
     {
       "id": 4,
       "serviceId": 3,
       "title": "Scholarship application",
-      "description": "Apply for merit or need-based financial aid.",
+      "description": "Submit a merit or needs-based scholarship application with supporting evidence.",
       "estimatedDays": 15
     },
     {
       "id": 5,
       "serviceId": 4,
       "title": "Internship agreement",
-      "description": "Signed agreement between you, the company and the university.",
+      "description": "Have your university internship agreement reviewed and signed.",
       "estimatedDays": 7
     },
     {
       "id": 6,
       "serviceId": 5,
       "title": "Student ID card",
-      "description": "Issue or replacement of your student card.",
+      "description": "Request a new student card after loss, damage or a change in personal details.",
       "estimatedDays": 3
+    },
+    {
+      "id": 7,
+      "serviceId": 6,
+      "title": "Digital library access",
+      "description": "Restore journal and e-book access. Your university account is sufficient; no document upload is required.",
+      "estimatedDays": 0
+    },
+    {
+      "id": 8,
+      "serviceId": 7,
+      "title": "Emergency living-cost grant",
+      "description": "Apply for short-term help with essential housing or transport costs.",
+      "estimatedDays": 5
+    },
+    {
+      "id": 9,
+      "serviceId": 5,
+      "title": "Club room reservation",
+      "description": "Reserve a teaching room for a supervised student club activity.",
+      "estimatedDays": 3
+    },
+    {
+      "id": 10,
+      "serviceId": 2,
+      "title": "Accessible learning resources",
+      "description": "Request an accessible edition of a required course resource.",
+      "estimatedDays": 5
+    },
+    {
+      "id": 11,
+      "serviceId": 3,
+      "title": "Scholarship decision appeal",
+      "description": "Ask for a scholarship decision to be reviewed using new supporting evidence.",
+      "estimatedDays": 10
     }
   ],
   "requiredDocuments": [
@@ -699,157 +371,269 @@
       "id": 1,
       "procedureId": 1,
       "name": "National ID card copy",
-      "description": "Photocopy of your national ID card.",
       "required": true,
-      "instructions": "Provide a clear photocopy showing both sides. The photo and the ID number must be readable."
+      "instructions": "Provide a clear copy of both sides. Keep the ID number and expiry date readable.",
+      "description": "National ID card copy for the enrollment certificate procedure."
     },
     {
       "id": 2,
       "procedureId": 1,
       "name": "Student card",
-      "description": "Your valid student card for the current academic year.",
       "required": true,
-      "instructions": "Bring the original card. A photocopy is not accepted at the counter."
+      "instructions": "Provide a scan of your current student card.",
+      "description": "Student card for the enrollment certificate procedure."
     },
     {
       "id": 3,
       "procedureId": 1,
-      "name": "Request form",
-      "description": "Completed enrollment certificate request form.",
+      "name": "Certificate request form",
       "required": true,
-      "instructions": "Fill in every field in block letters and sign at the bottom. Download the template, complete it and print it.",
+      "instructions": "State the recipient and number of copies required.",
+      "description": "Certificate request form for the enrollment certificate procedure.",
       "template": {
         "fileName": "enrollment-certificate-request.txt",
-        "content": "ENROLLMENT CERTIFICATE REQUEST\n\nFull name: ____________________\nStudent ID: ____________________\nProgram / Level: ____________________\nAcademic year: ____________________\nPurpose of request: ____________________\n\nDate: ____________    Signature: ____________"
+        "content": "UNIDESK - CERTIFICATE REQUEST FORM\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nState the recipient and number of copies required.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
     },
     {
       "id": 4,
       "procedureId": 2,
-      "name": "Request form",
-      "description": "Transcript of records request form.",
+      "name": "Transcript request form",
       "required": true,
-      "instructions": "Indicate the semesters you need. Download the template, complete it and sign it.",
+      "instructions": "List the academic years and the language requested.",
+      "description": "Transcript request form for the transcript of records procedure.",
       "template": {
         "fileName": "transcript-request.txt",
-        "content": "TRANSCRIPT OF RECORDS REQUEST\n\nFull name: ____________________\nStudent ID: ____________________\nSemesters requested: ____________________\nNumber of copies: ____________________\n\nDate: ____________    Signature: ____________"
+        "content": "UNIDESK - TRANSCRIPT REQUEST FORM\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nList the academic years and the language requested.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
     },
     {
       "id": 5,
       "procedureId": 2,
       "name": "Proof of fee payment",
-      "description": "Receipt showing your tuition fees are paid.",
       "required": true,
-      "instructions": "Attach the official receipt issued by the accounting office. Unpaid fees block the request."
+      "instructions": "Attach the receipt issued by the university cashier.",
+      "description": "Proof of fee payment for the transcript of records procedure."
     },
     {
       "id": 6,
       "procedureId": 2,
       "name": "National ID card copy",
-      "description": "Photocopy of your national ID card.",
       "required": true,
-      "instructions": "Provide a clear photocopy showing both sides."
+      "instructions": "Provide a legible scan of the document used for enrollment.",
+      "description": "National ID card copy for the transcript of records procedure."
     },
     {
       "id": 7,
       "procedureId": 3,
       "name": "Passport-size photo",
-      "description": "One recent identity photo.",
       "required": true,
-      "instructions": "Color photo, plain light background, taken within the last six months."
+      "instructions": "Use a recent colour photograph with a plain background.",
+      "description": "Passport-size photo for the library card procedure."
     },
     {
       "id": 8,
       "procedureId": 3,
-      "name": "Library registration form",
-      "description": "Membership form of the university library.",
+      "name": "Library membership form",
       "required": true,
-      "instructions": "Complete your personal details and accept the loan rules. Download the template and sign it.",
+      "instructions": "Read the borrowing rules and sign the declaration.",
+      "description": "Library membership form for the library card procedure.",
       "template": {
-        "fileName": "library-registration.txt",
-        "content": "LIBRARY REGISTRATION FORM\n\nFull name: ____________________\nStudent ID: ____________________\nFaculty / Department: ____________________\nEmail: ____________________\n\nI have read and accept the library loan rules.\n\nDate: ____________    Signature: ____________"
+        "fileName": "library-membership.txt",
+        "content": "UNIDESK - LIBRARY MEMBERSHIP FORM\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nRead the borrowing rules and sign the declaration.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
     },
     {
       "id": 9,
       "procedureId": 4,
       "name": "Scholarship application form",
-      "description": "Official application form for financial aid.",
       "required": true,
-      "instructions": "Answer all sections. Incomplete forms are rejected. Download the template and complete it.",
+      "instructions": "Complete the academic record and financial circumstances sections.",
+      "description": "Scholarship application form for the scholarship application procedure.",
       "template": {
         "fileName": "scholarship-application.txt",
-        "content": "SCHOLARSHIP APPLICATION\n\nFull name: ____________________\nStudent ID: ____________________\nProgram / Level: ____________________\nType of aid requested (merit / need-based): ____________________\nMonthly household income: ____________________\n\nDate: ____________    Signature: ____________"
+        "content": "UNIDESK - SCHOLARSHIP APPLICATION FORM\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nComplete the academic record and financial circumstances sections.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
     },
     {
       "id": 10,
       "procedureId": 4,
-      "name": "Family income certificate",
-      "description": "Official proof of your household income.",
+      "name": "Household income certificate",
       "required": true,
-      "instructions": "Issued by the tax office or your parents' employer. It must be dated within the last three months."
+      "instructions": "Attach the most recent official income certificate for your household.",
+      "description": "Household income certificate for the scholarship application procedure."
     },
     {
       "id": 11,
       "procedureId": 4,
       "name": "Motivation letter",
-      "description": "Short letter explaining your situation.",
       "required": false,
-      "instructions": "One page maximum. Explain why you need the scholarship and your academic goals.",
+      "instructions": "Explain any circumstances that are not covered by the application form.",
+      "description": "Motivation letter for the scholarship application procedure.",
       "template": {
-        "fileName": "motivation-letter.txt",
-        "content": "MOTIVATION LETTER\n\nTo the Scholarships Committee,\n\n[Introduce yourself and your program.]\n\n[Explain your situation and why you are applying.]\n\n[Describe your academic goals.]\n\nSincerely,\n[Your name]"
+        "fileName": "scholarship-motivation.txt",
+        "content": "UNIDESK - MOTIVATION LETTER\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nExplain any circumstances that are not covered by the application form.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
     },
     {
       "id": 12,
       "procedureId": 5,
       "name": "Internship agreement form",
-      "description": "Three-party agreement (student, company, university).",
       "required": true,
-      "instructions": "Print three copies. The company and the university must both sign and stamp. Download the template.",
+      "instructions": "Enter the host organisation, supervisor, dates and learning objectives.",
+      "description": "Internship agreement form for the internship agreement procedure.",
       "template": {
         "fileName": "internship-agreement.txt",
-        "content": "INTERNSHIP AGREEMENT\n\nStudent: ____________________\nCompany: ____________________\nSupervisor: ____________________\nStart date: ____________   End date: ____________\nMission: ____________________\n\nStudent signature: ____________\nCompany signature and stamp: ____________\nUniversity signature and stamp: ____________"
+        "content": "UNIDESK - INTERNSHIP AGREEMENT FORM\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nEnter the host organisation, supervisor, dates and learning objectives.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
     },
     {
       "id": 13,
       "procedureId": 5,
       "name": "Company acceptance letter",
-      "description": "Letter from the company confirming the internship.",
       "required": true,
-      "instructions": "On company letterhead, with the dates and the name of your supervisor."
+      "instructions": "The letter must state your name, placement dates and host supervisor.",
+      "description": "Company acceptance letter for the internship agreement procedure."
     },
     {
       "id": 14,
       "procedureId": 5,
       "name": "Insurance certificate",
-      "description": "Proof of civil liability insurance.",
       "required": true,
-      "instructions": "Valid for the whole internship period."
+      "instructions": "The certificate must cover the entire placement period.",
+      "description": "Insurance certificate for the internship agreement procedure."
     },
     {
       "id": 15,
       "procedureId": 6,
       "name": "Passport-size photo",
-      "description": "One recent identity photo.",
       "required": true,
-      "instructions": "Color photo, plain light background, taken within the last six months."
+      "instructions": "Provide a recent photograph that clearly shows your face.",
+      "description": "Passport-size photo for the student id card procedure."
     },
     {
       "id": 16,
       "procedureId": 6,
       "name": "Loss declaration",
-      "description": "Only needed to replace a lost card.",
       "required": false,
-      "instructions": "Explain when and where you lost your card. Download the template and sign it.",
+      "instructions": "Complete this declaration only if your previous student card was lost.",
+      "description": "Loss declaration for the student id card procedure.",
       "template": {
-        "fileName": "card-loss-declaration.txt",
-        "content": "STUDENT CARD LOSS DECLARATION\n\nFull name: ____________________\nStudent ID: ____________________\nDate of loss: ____________________\nCircumstances: ____________________\n\nDate: ____________    Signature: ____________"
+        "fileName": "student-card-loss-declaration.txt",
+        "content": "UNIDESK - LOSS DECLARATION\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nComplete this declaration only if your previous student card was lost.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
       }
+    },
+    {
+      "id": 17,
+      "procedureId": 8,
+      "name": "Emergency grant application",
+      "required": true,
+      "instructions": "Explain the unexpected expense and the amount of support requested.",
+      "description": "Emergency grant application for the emergency living-cost grant procedure.",
+      "template": {
+        "fileName": "emergency-grant.txt",
+        "content": "UNIDESK - EMERGENCY GRANT APPLICATION\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nExplain the unexpected expense and the amount of support requested.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
+      }
+    },
+    {
+      "id": 18,
+      "procedureId": 8,
+      "name": "Current housing or transport receipt",
+      "required": true,
+      "instructions": "Attach a recent receipt or an invoice for the essential expense.",
+      "description": "Current housing or transport receipt for the emergency living-cost grant procedure."
+    },
+    {
+      "id": 19,
+      "procedureId": 8,
+      "name": "Household income statement",
+      "required": true,
+      "instructions": "Summarise current household income and any recent changes.",
+      "description": "Household income statement for the emergency living-cost grant procedure."
+    },
+    {
+      "id": 20,
+      "procedureId": 8,
+      "name": "Support letter",
+      "required": false,
+      "instructions": "You may attach a letter from a student adviser explaining your circumstances.",
+      "description": "Support letter for the emergency living-cost grant procedure."
+    },
+    {
+      "id": 21,
+      "procedureId": 9,
+      "name": "Club activity proposal",
+      "required": true,
+      "instructions": "Include the purpose, expected attendance and preferred room.",
+      "description": "Club activity proposal for the club room reservation procedure.",
+      "template": {
+        "fileName": "club-activity-proposal.txt",
+        "content": "UNIDESK - CLUB ACTIVITY PROPOSAL\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nInclude the purpose, expected attendance and preferred room.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
+      }
+    },
+    {
+      "id": 22,
+      "procedureId": 9,
+      "name": "Academic supervisor approval",
+      "required": true,
+      "instructions": "Attach written approval from the staff member supervising the activity.",
+      "description": "Academic supervisor approval for the club room reservation procedure."
+    },
+    {
+      "id": 23,
+      "procedureId": 9,
+      "name": "Equipment request",
+      "required": false,
+      "instructions": "List any projector, microphone or accessible seating requirements.",
+      "description": "Equipment request for the club room reservation procedure."
+    },
+    {
+      "id": 24,
+      "procedureId": 10,
+      "name": "Accessible resource request",
+      "required": true,
+      "instructions": "Identify the course, resource title and preferred accessible format.",
+      "description": "Accessible resource request for the accessible learning resources procedure.",
+      "template": {
+        "fileName": "accessible-resource-request.txt",
+        "content": "UNIDESK - ACCESSIBLE RESOURCE REQUEST\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nIdentify the course, resource title and preferred accessible format.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
+      }
+    },
+    {
+      "id": 25,
+      "procedureId": 10,
+      "name": "Learning support recommendation",
+      "required": false,
+      "instructions": "You may attach a recommendation from the learning support adviser.",
+      "description": "Learning support recommendation for the accessible learning resources procedure."
+    },
+    {
+      "id": 26,
+      "procedureId": 11,
+      "name": "Appeal statement",
+      "required": true,
+      "instructions": "Explain which part of the scholarship decision should be reconsidered.",
+      "description": "Appeal statement for the scholarship decision appeal procedure.",
+      "template": {
+        "fileName": "scholarship-appeal.txt",
+        "content": "UNIDESK - APPEAL STATEMENT\n\nFull name: ____________________\nStudent number: ____________________\nUniversity email: ____________________\n\nExplain which part of the scholarship decision should be reconsidered.\n\nAdditional details:\n________________________________________________\n\nDate: ____/____/________\nSignature: ____________________\n"
+      }
+    },
+    {
+      "id": 27,
+      "procedureId": 11,
+      "name": "Original scholarship decision",
+      "required": true,
+      "instructions": "Attach the decision email or signed decision letter.",
+      "description": "Original scholarship decision for the scholarship decision appeal procedure."
+    },
+    {
+      "id": 28,
+      "procedureId": 11,
+      "name": "New supporting evidence",
+      "required": false,
+      "instructions": "Attach relevant evidence that was unavailable when you first applied.",
+      "description": "New supporting evidence for the scholarship decision appeal procedure."
     }
   ],
   "documentProgress": [
@@ -857,27 +641,1664 @@
       "id": "s1-1",
       "studentId": "s1",
       "procedureId": 1,
-      "checkedDocumentIds": [
-        2,
-        3,
-        1
-      ]
+      "checkedDocumentIds": []
     },
     {
       "id": "s1-2",
+      "studentId": "s1",
       "procedureId": 2,
       "checkedDocumentIds": [
         4
-      ],
-      "studentId": "s1"
+      ]
+    },
+    {
+      "id": "s1-3",
+      "studentId": "s1",
+      "procedureId": 3,
+      "checkedDocumentIds": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "s1-4",
+      "studentId": "s1",
+      "procedureId": 4,
+      "checkedDocumentIds": [
+        9,
+        10
+      ]
     },
     {
       "id": "s1-5",
+      "studentId": "s1",
       "procedureId": 5,
       "checkedDocumentIds": [
-        12
+        12,
+        13
+      ]
+    },
+    {
+      "id": "s1-8",
+      "studentId": "s1",
+      "procedureId": 8,
+      "checkedDocumentIds": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "s1-9",
+      "studentId": "s1",
+      "procedureId": 9,
+      "checkedDocumentIds": []
+    },
+    {
+      "id": "s1-10",
+      "studentId": "s1",
+      "procedureId": 10,
+      "checkedDocumentIds": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "s1-11",
+      "studentId": "s1",
+      "procedureId": 11,
+      "checkedDocumentIds": [
+        26
+      ]
+    },
+    {
+      "id": "s2-1",
+      "studentId": "s2",
+      "procedureId": 1,
+      "checkedDocumentIds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "s3-2",
+      "studentId": "s3",
+      "procedureId": 2,
+      "checkedDocumentIds": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "s4-6",
+      "studentId": "s4",
+      "procedureId": 6,
+      "checkedDocumentIds": [
+        15
+      ]
+    },
+    {
+      "id": "s5-8",
+      "studentId": "s5",
+      "procedureId": 8,
+      "checkedDocumentIds": [
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "studentId": "s1",
+      "reference": "REQ-2026-0001",
+      "procedureId": 1,
+      "procedureTitle": "Enrollment certificate",
+      "serviceName": "Registrar's Office",
+      "subject": "Enrollment proof for student accommodation",
+      "description": "Please issue one enrollment certificate for my university residence application. The housing office accepts a signed PDF.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Completed",
+      "createdAt": "2026-07-08T09:00:00.000Z",
+      "updatedAt": "2026-07-09T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-07-08T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-07-08T21:00:00.000Z",
+          "note": "The Registrar's Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-07-09T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-07-09T21:00:00.000Z",
+          "note": "The signed document has been sent to amine.belhassen@etu.univ.tn."
+        }
       ],
-      "studentId": "s1"
+      "comments": [
+        {
+          "id": 1,
+          "author": "Registrar's Office",
+          "date": "2026-07-08T21:00:00.000Z",
+          "message": "The Registrar's Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Registrar's Office",
+          "date": "2026-07-09T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Registrar's Office",
+          "date": "2026-07-09T21:00:00.000Z",
+          "message": "The signed document has been sent to amine.belhassen@etu.univ.tn."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "studentId": "s1",
+      "reference": "REQ-2026-0002",
+      "procedureId": 2,
+      "procedureTitle": "Transcript of records",
+      "serviceName": "Registrar's Office",
+      "subject": "Certified transcript for an exchange application",
+      "description": "I need a certified transcript covering my completed semesters for a partner university exchange application.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Pick up at the office",
+      "status": "In review",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "updatedAt": "2026-11-30T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-30T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-30T21:00:00.000Z",
+          "note": "The Registrar's Office team is reviewing the file."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Registrar's Office",
+          "date": "2026-11-30T21:00:00.000Z",
+          "message": "The Registrar's Office team is reviewing the file."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "studentId": "s1",
+      "reference": "REQ-2026-0003",
+      "procedureId": 3,
+      "procedureTitle": "Library card",
+      "serviceName": "Main Library",
+      "subject": "Replace a damaged library card",
+      "description": "My borrowing card is damaged and no longer scans at the library entrance. Please issue a replacement.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Submitted",
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-06T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 4,
+      "studentId": "s1",
+      "reference": "REQ-2026-0004",
+      "procedureId": 4,
+      "procedureTitle": "Scholarship application",
+      "serviceName": "Scholarships Office",
+      "subject": "Needs-based scholarship application",
+      "description": "I would like my application to be considered for the needs-based scholarship. My household income documents are attached.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Rejected",
+      "rejectionReason": "The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application.",
+      "createdAt": "2026-08-15T09:00:00.000Z",
+      "updatedAt": "2026-08-16T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-08-15T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-08-15T21:00:00.000Z",
+          "note": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "status": "Rejected",
+          "date": "2026-08-16T09:00:00.000Z",
+          "note": "The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Scholarships Office",
+          "date": "2026-08-15T21:00:00.000Z",
+          "message": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Scholarships Office",
+          "date": "2026-08-16T09:00:00.000Z",
+          "message": "The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "studentId": "s1",
+      "reference": "REQ-2026-0005",
+      "procedureId": 5,
+      "procedureTitle": "Internship agreement",
+      "serviceName": "Careers and Internships",
+      "subject": "Agreement for a software engineering placement",
+      "description": "Please review the agreement for my supervised placement at Atlas Digital. The host supervisor has signed the attached form.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Approved",
+      "createdAt": "2026-11-28T09:00:00.000Z",
+      "updatedAt": "2026-11-29T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-28T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-28T21:00:00.000Z",
+          "note": "The Careers and Internships team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-11-29T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Careers and Internships",
+          "date": "2026-11-28T21:00:00.000Z",
+          "message": "The Careers and Internships team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Careers and Internships",
+          "date": "2026-11-29T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "studentId": "s1",
+      "reference": "REQ-2026-0006",
+      "procedureId": 6,
+      "procedureTitle": "Student ID card",
+      "serviceName": "Student Life Office",
+      "subject": "Replacement student card after loss",
+      "description": "I lost my student card while travelling to campus. I have attached a recent photo and the loss declaration.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Completed",
+      "createdAt": "2026-09-04T09:00:00.000Z",
+      "updatedAt": "2026-09-05T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-09-04T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-09-04T21:00:00.000Z",
+          "note": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-09-05T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-09-05T21:00:00.000Z",
+          "note": "Your document is ready for collection at Student Centre, reception."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Life Office",
+          "date": "2026-09-04T21:00:00.000Z",
+          "message": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Student Life Office",
+          "date": "2026-09-05T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Student Life Office",
+          "date": "2026-09-05T21:00:00.000Z",
+          "message": "Your document is ready for collection at Student Centre, reception."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "studentId": "s1",
+      "reference": "REQ-2026-0007",
+      "procedureId": 7,
+      "procedureTitle": "Digital library access",
+      "serviceName": "Digital Library Helpdesk",
+      "subject": "Restore access to online journal articles",
+      "description": "My university account can sign in, but journal articles still show a payment screen. Please restore my institutional access.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Submitted",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "updatedAt": "2026-12-05T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-05T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 8,
+      "studentId": "s1",
+      "reference": "REQ-2026-0008",
+      "procedureId": 8,
+      "procedureTitle": "Emergency living-cost grant",
+      "serviceName": "Student Hardship Support",
+      "subject": "Emergency support for a housing deposit",
+      "description": "My accommodation changed unexpectedly and I need temporary assistance with the new housing deposit. Receipts are attached.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Email (PDF)",
+      "status": "In review",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "updatedAt": "2026-12-02T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-02T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-12-02T21:00:00.000Z",
+          "note": "The Student Hardship Support team is reviewing the file."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Hardship Support",
+          "date": "2026-12-02T21:00:00.000Z",
+          "message": "The Student Hardship Support team is reviewing the file."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "studentId": "s1",
+      "reference": "REQ-2026-0009",
+      "procedureId": 9,
+      "procedureTitle": "Club room reservation",
+      "serviceName": "Student Life Office",
+      "subject": "Room reservation for the open-source club",
+      "description": "Our club needs a teaching room for a supervised introductory coding session with fifteen students and a projector.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Completed",
+      "createdAt": "2026-10-04T09:00:00.000Z",
+      "updatedAt": "2026-10-05T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-10-04T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-10-04T21:00:00.000Z",
+          "note": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-10-05T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-10-05T21:00:00.000Z",
+          "note": "The signed document has been sent to amine.belhassen@etu.univ.tn."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Life Office",
+          "date": "2026-10-04T21:00:00.000Z",
+          "message": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Student Life Office",
+          "date": "2026-10-05T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Student Life Office",
+          "date": "2026-10-05T21:00:00.000Z",
+          "message": "The signed document has been sent to amine.belhassen@etu.univ.tn."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "studentId": "s1",
+      "reference": "REQ-2026-0010",
+      "procedureId": 10,
+      "procedureTitle": "Accessible learning resources",
+      "serviceName": "Main Library",
+      "subject": "Accessible edition of a course handbook",
+      "description": "Please provide an accessible digital edition of the handbook used in my engineering mathematics course.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Rejected",
+      "rejectionReason": "The resource title and course reference were not specified clearly enough. Include both identifiers in a new request.",
+      "createdAt": "2026-09-16T09:00:00.000Z",
+      "updatedAt": "2026-09-17T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-09-16T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-09-16T21:00:00.000Z",
+          "note": "The Main Library team is reviewing the file."
+        },
+        {
+          "status": "Rejected",
+          "date": "2026-09-17T09:00:00.000Z",
+          "note": "The resource title and course reference were not specified clearly enough. Include both identifiers in a new request."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Main Library",
+          "date": "2026-09-16T21:00:00.000Z",
+          "message": "The Main Library team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Main Library",
+          "date": "2026-09-17T09:00:00.000Z",
+          "message": "The resource title and course reference were not specified clearly enough. Include both identifiers in a new request."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "studentId": "s1",
+      "reference": "REQ-2026-0011",
+      "procedureId": 11,
+      "procedureTitle": "Scholarship decision appeal",
+      "serviceName": "Scholarships Office",
+      "subject": "Review of scholarship income assessment",
+      "description": "New official income evidence became available after my original application. Please reconsider the household income assessment.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Approved",
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-26T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-26T21:00:00.000Z",
+          "note": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-11-27T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Scholarships Office",
+          "date": "2026-11-26T21:00:00.000Z",
+          "message": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Scholarships Office",
+          "date": "2026-11-27T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "studentId": "s1",
+      "reference": "REQ-2026-0012",
+      "procedureId": 1,
+      "procedureTitle": "Enrollment certificate",
+      "serviceName": "Registrar's Office",
+      "subject": "Enrollment certificate for a study visa",
+      "description": "Please prepare a signed enrollment certificate for the visa appointment associated with my upcoming exchange semester.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Postal mail",
+      "deliveryAddress": "23 University Avenue, Apartment 12, 1002 Tunis, Tunisia",
+      "status": "Submitted",
+      "createdAt": "2026-12-04T09:00:00.000Z",
+      "updatedAt": "2026-12-04T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-04T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 13,
+      "studentId": "s1",
+      "reference": "REQ-2026-0013",
+      "procedureId": 5,
+      "procedureTitle": "Internship agreement",
+      "serviceName": "Careers and Internships",
+      "subject": "Update the host supervisor on an agreement",
+      "description": "The host company appointed a new supervisor before my placement starts. Please review the revised agreement.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "deliveryMethod": "Pick up at the office",
+      "status": "In review",
+      "createdAt": "2026-11-29T09:00:00.000Z",
+      "updatedAt": "2026-11-29T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-29T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-29T21:00:00.000Z",
+          "note": "The Careers and Internships team is reviewing the file."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Careers and Internships",
+          "date": "2026-11-29T21:00:00.000Z",
+          "message": "The Careers and Internships team is reviewing the file."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "studentId": "s1",
+      "reference": "REQ-2026-0014",
+      "procedureId": 2,
+      "procedureTitle": "Transcript of records",
+      "serviceName": "Registrar's Office",
+      "subject": "Transcript for a summer programme application",
+      "description": "Please send a certified copy of my completed course results to support an application to a summer academic programme.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Postal mail",
+      "deliveryAddress": "25 University Avenue, Apartment 14, 1002 Tunis, Tunisia",
+      "status": "Completed",
+      "createdAt": "2026-08-14T09:00:00.000Z",
+      "updatedAt": "2026-08-15T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-08-14T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-08-14T21:00:00.000Z",
+          "note": "The Registrar's Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-08-15T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-08-15T21:00:00.000Z",
+          "note": "The document has been dispatched to the postal address provided."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Registrar's Office",
+          "date": "2026-08-14T21:00:00.000Z",
+          "message": "The Registrar's Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Registrar's Office",
+          "date": "2026-08-15T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Registrar's Office",
+          "date": "2026-08-15T21:00:00.000Z",
+          "message": "The document has been dispatched to the postal address provided."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "studentId": "s1",
+      "reference": "REQ-2026-0015",
+      "procedureId": 6,
+      "procedureTitle": "Student ID card",
+      "serviceName": "Student Life Office",
+      "subject": "Student card with corrected personal details",
+      "description": "Please replace my student card using the corrected spelling already recorded in my student profile.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Rejected",
+      "rejectionReason": "The photograph is too low resolution to print a readable student card. Please provide a new passport-size photo.",
+      "createdAt": "2026-11-05T09:00:00.000Z",
+      "updatedAt": "2026-11-06T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-05T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-05T21:00:00.000Z",
+          "note": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "status": "Rejected",
+          "date": "2026-11-06T09:00:00.000Z",
+          "note": "The photograph is too low resolution to print a readable student card. Please provide a new passport-size photo."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Life Office",
+          "date": "2026-11-05T21:00:00.000Z",
+          "message": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Student Life Office",
+          "date": "2026-11-06T09:00:00.000Z",
+          "message": "The photograph is too low resolution to print a readable student card. Please provide a new passport-size photo."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "studentId": "s1",
+      "reference": "REQ-2026-0016",
+      "procedureId": 3,
+      "procedureTitle": "Library card",
+      "serviceName": "Main Library",
+      "subject": "First borrowing card for the new academic year",
+      "description": "Please activate my library membership and prepare a borrowing card. I have read and signed the borrowing rules.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Approved",
+      "createdAt": "2026-12-03T09:00:00.000Z",
+      "updatedAt": "2026-12-04T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-03T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-12-03T21:00:00.000Z",
+          "note": "The Main Library team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-12-04T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Main Library",
+          "date": "2026-12-03T21:00:00.000Z",
+          "message": "The Main Library team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Main Library",
+          "date": "2026-12-04T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "studentId": "s1",
+      "reference": "REQ-2026-0017",
+      "procedureId": 9,
+      "procedureTitle": "Club room reservation",
+      "serviceName": "Student Life Office",
+      "subject": "Reserve a room for a peer mentoring session",
+      "description": "We are organising a supervised peer mentoring session for first-year students and need an accessible teaching room.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Submitted",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "updatedAt": "2026-12-05T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-05T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 18,
+      "studentId": "s1",
+      "reference": "REQ-2026-0018",
+      "procedureId": 4,
+      "procedureTitle": "Scholarship application",
+      "serviceName": "Scholarships Office",
+      "subject": "Scholarship application with updated household income",
+      "description": "Please assess my current scholarship application using the attached income certificate and academic results.",
+      "contactEmail": "amine.belhassen@etu.univ.tn",
+      "contactPhone": "+21622000001",
+      "deliveryMethod": "Email (PDF)",
+      "status": "In review",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-01T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-12-01T21:00:00.000Z",
+          "note": "The Scholarships Office team is reviewing the file."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Scholarships Office",
+          "date": "2026-12-01T21:00:00.000Z",
+          "message": "The Scholarships Office team is reviewing the file."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "studentId": "s2",
+      "reference": "REQ-2026-0019",
+      "procedureId": 1,
+      "procedureTitle": "Enrollment certificate",
+      "serviceName": "Registrar's Office",
+      "subject": "Enrollment proof for student accommodation",
+      "description": "Please issue one enrollment certificate for my university residence application. The housing office accepts a signed PDF. My programme is Networks and Telecommunications.",
+      "contactEmail": "sarah.cherif@etu.univ.tn",
+      "contactPhone": "+21622000002",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Completed",
+      "createdAt": "2026-07-08T09:00:00.000Z",
+      "updatedAt": "2026-07-09T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-07-08T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-07-08T21:00:00.000Z",
+          "note": "The Registrar's Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-07-09T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-07-09T21:00:00.000Z",
+          "note": "The signed document has been sent to sarah.cherif@etu.univ.tn."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Registrar's Office",
+          "date": "2026-07-08T21:00:00.000Z",
+          "message": "The Registrar's Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Registrar's Office",
+          "date": "2026-07-09T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Registrar's Office",
+          "date": "2026-07-09T21:00:00.000Z",
+          "message": "The signed document has been sent to sarah.cherif@etu.univ.tn."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "studentId": "s3",
+      "reference": "REQ-2026-0020",
+      "procedureId": 2,
+      "procedureTitle": "Transcript of records",
+      "serviceName": "Registrar's Office",
+      "subject": "Certified transcript for an exchange application",
+      "description": "I need a certified transcript covering my completed semesters for a partner university exchange application. My programme is Business Analytics.",
+      "contactEmail": "youssef.mansour@etu.univ.tn",
+      "contactPhone": "+21622000003",
+      "deliveryMethod": "Pick up at the office",
+      "status": "In review",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "updatedAt": "2026-11-30T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-30T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-30T21:00:00.000Z",
+          "note": "The Registrar's Office team is reviewing the file."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Registrar's Office",
+          "date": "2026-11-30T21:00:00.000Z",
+          "message": "The Registrar's Office team is reviewing the file."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "studentId": "s4",
+      "reference": "REQ-2026-0021",
+      "procedureId": 3,
+      "procedureTitle": "Library card",
+      "serviceName": "Main Library",
+      "subject": "Replace a damaged library card",
+      "description": "My borrowing card is damaged and no longer scans at the library entrance. Please issue a replacement. My programme is Computer Science.",
+      "contactEmail": "lina.bensalem@etu.univ.tn",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Submitted",
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-06T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 22,
+      "studentId": "s5",
+      "reference": "REQ-2026-0022",
+      "procedureId": 4,
+      "procedureTitle": "Scholarship application",
+      "serviceName": "Scholarships Office",
+      "subject": "Needs-based scholarship application",
+      "description": "I would like my application to be considered for the needs-based scholarship. My household income documents are attached. My programme is Cybersecurity.",
+      "contactEmail": "aziz.trabelsi@etu.univ.tn",
+      "contactPhone": "+21622000005",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Rejected",
+      "rejectionReason": "The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application.",
+      "createdAt": "2026-08-15T09:00:00.000Z",
+      "updatedAt": "2026-08-16T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-08-15T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-08-15T21:00:00.000Z",
+          "note": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "status": "Rejected",
+          "date": "2026-08-16T09:00:00.000Z",
+          "note": "The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Scholarships Office",
+          "date": "2026-08-15T21:00:00.000Z",
+          "message": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Scholarships Office",
+          "date": "2026-08-16T09:00:00.000Z",
+          "message": "The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "studentId": "s6",
+      "reference": "REQ-2026-0023",
+      "procedureId": 5,
+      "procedureTitle": "Internship agreement",
+      "serviceName": "Careers and Internships",
+      "subject": "Agreement for a software engineering placement",
+      "description": "Please review the agreement for my supervised placement at Atlas Digital. The host supervisor has signed the attached form. My programme is Civil Engineering.",
+      "contactEmail": "mariam.haddad@etu.univ.tn",
+      "contactPhone": "+21622000006",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Approved",
+      "createdAt": "2026-11-28T09:00:00.000Z",
+      "updatedAt": "2026-11-29T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-28T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-28T21:00:00.000Z",
+          "note": "The Careers and Internships team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-11-29T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Careers and Internships",
+          "date": "2026-11-28T21:00:00.000Z",
+          "message": "The Careers and Internships team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Careers and Internships",
+          "date": "2026-11-29T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "studentId": "s7",
+      "reference": "REQ-2026-0024",
+      "procedureId": 6,
+      "procedureTitle": "Student ID card",
+      "serviceName": "Student Life Office",
+      "subject": "Replacement student card after loss",
+      "description": "I lost my student card while travelling to campus. I have attached a recent photo and the loss declaration. My programme is Renewable Energy.",
+      "contactEmail": "omar.saidi@etu.univ.tn",
+      "contactPhone": "+21622000007",
+      "deliveryMethod": "Pick up at the office",
+      "status": "Completed",
+      "createdAt": "2026-09-04T09:00:00.000Z",
+      "updatedAt": "2026-09-05T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-09-04T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-09-04T21:00:00.000Z",
+          "note": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-09-05T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-09-05T21:00:00.000Z",
+          "note": "Your document is ready for collection at Student Centre, reception."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Life Office",
+          "date": "2026-09-04T21:00:00.000Z",
+          "message": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Student Life Office",
+          "date": "2026-09-05T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Student Life Office",
+          "date": "2026-09-05T21:00:00.000Z",
+          "message": "Your document is ready for collection at Student Centre, reception."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "studentId": "s8",
+      "reference": "REQ-2026-0025",
+      "procedureId": 7,
+      "procedureTitle": "Digital library access",
+      "serviceName": "Digital Library Helpdesk",
+      "subject": "Restore access to online journal articles",
+      "description": "My university account can sign in, but journal articles still show a payment screen. Please restore my institutional access. My programme is Graphic Design.",
+      "contactEmail": "nour.bouazizi@etu.univ.tn",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Submitted",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "updatedAt": "2026-12-05T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-05T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": 26,
+      "studentId": "s9",
+      "reference": "REQ-2026-0026",
+      "procedureId": 8,
+      "procedureTitle": "Emergency living-cost grant",
+      "serviceName": "Student Hardship Support",
+      "subject": "Emergency support for a housing deposit",
+      "description": "My accommodation changed unexpectedly and I need temporary assistance with the new housing deposit. Receipts are attached. My programme is Applied Mathematics.",
+      "contactEmail": "adam.khalil@etu.univ.tn",
+      "contactPhone": "+21622000009",
+      "deliveryMethod": "Email (PDF)",
+      "status": "In review",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "updatedAt": "2026-12-02T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-02T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-12-02T21:00:00.000Z",
+          "note": "The Student Hardship Support team is reviewing the file."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Hardship Support",
+          "date": "2026-12-02T21:00:00.000Z",
+          "message": "The Student Hardship Support team is reviewing the file."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "studentId": "s10",
+      "reference": "REQ-2026-0027",
+      "procedureId": 9,
+      "procedureTitle": "Club room reservation",
+      "serviceName": "Student Life Office",
+      "subject": "Room reservation for the open-source club",
+      "description": "Our club needs a teaching room for a supervised introductory coding session with fifteen students and a projector. My programme is Economics.",
+      "contactEmail": "salma.hamdi@etu.univ.tn",
+      "contactPhone": "+21622000010",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Completed",
+      "createdAt": "2026-10-04T09:00:00.000Z",
+      "updatedAt": "2026-10-05T21:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-10-04T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-10-04T21:00:00.000Z",
+          "note": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-10-05T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "status": "Completed",
+          "date": "2026-10-05T21:00:00.000Z",
+          "note": "The signed document has been sent to salma.hamdi@etu.univ.tn."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Student Life Office",
+          "date": "2026-10-04T21:00:00.000Z",
+          "message": "The Student Life Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Student Life Office",
+          "date": "2026-10-05T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        },
+        {
+          "id": 3,
+          "author": "Student Life Office",
+          "date": "2026-10-05T21:00:00.000Z",
+          "message": "The signed document has been sent to salma.hamdi@etu.univ.tn."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "studentId": "s11",
+      "reference": "REQ-2026-0028",
+      "procedureId": 10,
+      "procedureTitle": "Accessible learning resources",
+      "serviceName": "Main Library",
+      "subject": "Accessible edition of a course handbook",
+      "description": "Please provide an accessible digital edition of the handbook used in my engineering mathematics course. My programme is Mechanical Engineering.",
+      "contactEmail": "rayan.gharbi@etu.univ.tn",
+      "contactPhone": "+21622000011",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Rejected",
+      "rejectionReason": "The resource title and course reference were not specified clearly enough. Include both identifiers in a new request.",
+      "createdAt": "2026-09-16T09:00:00.000Z",
+      "updatedAt": "2026-09-17T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-09-16T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-09-16T21:00:00.000Z",
+          "note": "The Main Library team is reviewing the file."
+        },
+        {
+          "status": "Rejected",
+          "date": "2026-09-17T09:00:00.000Z",
+          "note": "The resource title and course reference were not specified clearly enough. Include both identifiers in a new request."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Main Library",
+          "date": "2026-09-16T21:00:00.000Z",
+          "message": "The Main Library team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Main Library",
+          "date": "2026-09-17T09:00:00.000Z",
+          "message": "The resource title and course reference were not specified clearly enough. Include both identifiers in a new request."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "studentId": "s12",
+      "reference": "REQ-2026-0029",
+      "procedureId": 11,
+      "procedureTitle": "Scholarship decision appeal",
+      "serviceName": "Scholarships Office",
+      "subject": "Review of scholarship income assessment",
+      "description": "New official income evidence became available after my original application. Please reconsider the household income assessment. My programme is Environmental Science.",
+      "contactEmail": "ines.jaziri@etu.univ.tn",
+      "deliveryMethod": "Email (PDF)",
+      "status": "Approved",
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-11-26T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        },
+        {
+          "status": "In review",
+          "date": "2026-11-26T21:00:00.000Z",
+          "note": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "status": "Approved",
+          "date": "2026-11-27T09:00:00.000Z",
+          "note": "The supporting documents have been validated and the request is approved."
+        }
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "author": "Scholarships Office",
+          "date": "2026-11-26T21:00:00.000Z",
+          "message": "The Scholarships Office team is reviewing the file."
+        },
+        {
+          "id": 2,
+          "author": "Scholarships Office",
+          "date": "2026-11-27T09:00:00.000Z",
+          "message": "The supporting documents have been validated and the request is approved."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "studentId": "s2",
+      "reference": "REQ-2026-0030",
+      "procedureId": 1,
+      "procedureTitle": "Enrollment certificate",
+      "serviceName": "Registrar's Office",
+      "subject": "Enrollment certificate for a study visa",
+      "description": "Please prepare a signed enrollment certificate for the visa appointment associated with my upcoming exchange semester. My programme is Networks and Telecommunications.",
+      "contactEmail": "sarah.cherif@etu.univ.tn",
+      "contactPhone": "+21622000002",
+      "deliveryMethod": "Postal mail",
+      "deliveryAddress": "41 University Avenue, Apartment 30, 1002 Tunis, Tunisia",
+      "status": "Submitted",
+      "createdAt": "2026-12-04T09:00:00.000Z",
+      "updatedAt": "2026-12-04T09:00:00.000Z",
+      "history": [
+        {
+          "status": "Submitted",
+          "date": "2026-12-04T09:00:00.000Z",
+          "note": "Request submitted by the student."
+        }
+      ],
+      "comments": []
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Campus Solutions Hackathon",
+      "category": "Technology",
+      "startDate": "2026-12-13T09:00:00.000Z",
+      "endDate": "2026-12-14T09:00:00.000Z",
+      "location": "Innovation Centre, collaborative lab",
+      "capacity": 12,
+      "registeredCount": 4,
+      "isFavorite": true,
+      "description": "Campus Solutions Hackathon brings students together for a supervised technology activity at Innovation Centre, collaborative lab. Work in small teams on a practical campus problem, with mentors available throughout the session.",
+      "organizer": "Computer Science Society",
+      "tags": [
+        "technology",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Practical Git and Code Review Workshop",
+      "category": "Workshop",
+      "startDate": "2026-12-09T09:00:00.000Z",
+      "endDate": "2026-12-09T12:00:00.000Z",
+      "location": "Learning Centre, training room 2",
+      "capacity": 10,
+      "registeredCount": 2,
+      "isFavorite": false,
+      "description": "Practical Git and Code Review Workshop brings students together for a supervised workshop activity at Learning Centre, training room 2. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Student Skills Programme",
+      "tags": [
+        "workshop",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Small-group Interview Coaching",
+      "category": "Workshop",
+      "startDate": "2026-12-11T09:00:00.000Z",
+      "endDate": "2026-12-11T12:00:00.000Z",
+      "location": "Learning Centre, training room 2",
+      "capacity": 4,
+      "registeredCount": 4,
+      "isFavorite": true,
+      "description": "Small-group Interview Coaching brings students together for a supervised workshop activity at Learning Centre, training room 2. Four places are available so that every participant can receive individual feedback.",
+      "organizer": "Student Skills Programme",
+      "tags": [
+        "workshop",
+        "small-group",
+        "student-led"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Student Arts and Photography Exhibition",
+      "category": "Culture",
+      "startDate": "2026-12-06T00:00:00.000Z",
+      "endDate": "2026-12-07T00:00:00.000Z",
+      "location": "Student Centre, exhibition hall",
+      "capacity": 8,
+      "registeredCount": 3,
+      "isFavorite": false,
+      "description": "Student Arts and Photography Exhibition brings students together for a supervised culture activity at Student Centre, exhibition hall. Drop in during the day to see student photography, illustration and design work.",
+      "organizer": "Culture and Design Society",
+      "tags": [
+        "culture",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Interfaculty Badminton Afternoon",
+      "category": "Sport",
+      "startDate": "2026-11-29T09:00:00.000Z",
+      "endDate": "2026-11-29T12:00:00.000Z",
+      "location": "Sports Centre, indoor courts",
+      "capacity": 12,
+      "registeredCount": 3,
+      "isFavorite": true,
+      "description": "Interfaculty Badminton Afternoon brings students together for a supervised sport activity at Sports Centre, indoor courts. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Campus Sports Association",
+      "tags": [
+        "sport",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Meet the Campus Clubs",
+      "category": "Club",
+      "startDate": "2026-12-18T09:00:00.000Z",
+      "endDate": "2026-12-18T12:00:00.000Z",
+      "location": "Student Centre, club lounge",
+      "capacity": 20,
+      "registeredCount": 0,
+      "isFavorite": false,
+      "description": "Meet the Campus Clubs brings students together for a supervised club activity at Student Centre, club lounge. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Student Associations Council",
+      "tags": [
+        "club",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Winter Essentials Collection",
+      "category": "Charity",
+      "startDate": "2026-12-15T09:00:00.000Z",
+      "endDate": "2026-12-15T12:00:00.000Z",
+      "location": "Student Centre, community room",
+      "capacity": 30,
+      "registeredCount": 3,
+      "isFavorite": true,
+      "description": "Winter Essentials Collection brings students together for a supervised charity activity at Student Centre, community room. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Campus Community Volunteers",
+      "tags": [
+        "charity",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Research Careers Roundtable",
+      "category": "Conference",
+      "startDate": "2026-12-08T09:00:00.000Z",
+      "endDate": "2026-12-08T12:00:00.000Z",
+      "location": "Building A, seminar room 101",
+      "capacity": 5,
+      "registeredCount": 4,
+      "isFavorite": false,
+      "description": "Research Careers Roundtable brings students together for a supervised conference activity at Building A, seminar room 101. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Research and Careers Office",
+      "tags": [
+        "conference",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Responsible AI Research Forum",
+      "category": "Conference",
+      "startDate": "2026-11-10T09:00:00.000Z",
+      "endDate": "2026-11-10T12:00:00.000Z",
+      "location": "Building A, seminar room 101",
+      "capacity": 15,
+      "registeredCount": 3,
+      "isFavorite": false,
+      "description": "Responsible AI Research Forum brings students together for a supervised conference activity at Building A, seminar room 101. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Research and Careers Office",
+      "tags": [
+        "conference",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Open-source Project Showcase",
+      "category": "Technology",
+      "startDate": "2026-10-18T09:00:00.000Z",
+      "endDate": "2026-10-18T12:00:00.000Z",
+      "location": "Innovation Centre, collaborative lab",
+      "capacity": 12,
+      "registeredCount": 3,
+      "isFavorite": true,
+      "description": "Open-source Project Showcase brings students together for a supervised technology activity at Innovation Centre, collaborative lab. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Computer Science Society",
+      "tags": [
+        "technology",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Designing Accessible Interfaces",
+      "category": "Workshop",
+      "startDate": "2026-09-12T09:00:00.000Z",
+      "endDate": "2026-09-12T12:00:00.000Z",
+      "location": "Learning Centre, training room 2",
+      "capacity": 8,
+      "registeredCount": 3,
+      "isFavorite": false,
+      "description": "Designing Accessible Interfaces brings students together for a supervised workshop activity at Learning Centre, training room 2. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Student Skills Programme",
+      "tags": [
+        "workshop",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Community Garden Volunteer Day",
+      "category": "Charity",
+      "startDate": "2026-08-16T09:00:00.000Z",
+      "endDate": "2026-08-16T12:00:00.000Z",
+      "location": "Student Centre, community room",
+      "capacity": 15,
+      "registeredCount": 3,
+      "isFavorite": false,
+      "description": "Community Garden Volunteer Day brings students together for a supervised charity activity at Student Centre, community room. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Campus Community Volunteers",
+      "tags": [
+        "charity",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Summer Student Film Discussion",
+      "category": "Culture",
+      "startDate": "2026-07-11T09:00:00.000Z",
+      "endDate": "2026-07-11T12:00:00.000Z",
+      "location": "Student Centre, exhibition hall",
+      "capacity": 12,
+      "registeredCount": 3,
+      "isFavorite": false,
+      "description": "Summer Student Film Discussion brings students together for a supervised culture activity at Student Centre, exhibition hall. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Culture and Design Society",
+      "tags": [
+        "culture",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Beginner Running Club Session",
+      "category": "Sport",
+      "startDate": "2026-12-20T09:00:00.000Z",
+      "endDate": "2026-12-20T12:00:00.000Z",
+      "location": "Sports Centre, indoor courts",
+      "capacity": 12,
+      "registeredCount": 2,
+      "isFavorite": true,
+      "description": "Beginner Running Club Session brings students together for a supervised sport activity at Sports Centre, indoor courts. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Campus Sports Association",
+      "tags": [
+        "sport",
+        "campus",
+        "practical"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Graduate Study Information Session",
+      "category": "Conference",
+      "startDate": "2026-12-07T09:00:00.000Z",
+      "endDate": "2026-12-07T12:00:00.000Z",
+      "location": "Building A, seminar room 101",
+      "capacity": 30,
+      "registeredCount": 1,
+      "isFavorite": false,
+      "description": "Graduate Study Information Session brings students together for a supervised conference activity at Building A, seminar room 101. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Research and Careers Office",
+      "tags": [
+        "conference",
+        "campus",
+        "student-led"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Introduction to Research Posters",
+      "category": "Workshop",
+      "startDate": "2026-12-12T09:00:00.000Z",
+      "endDate": "2026-12-12T12:00:00.000Z",
+      "location": "Learning Centre, training room 2",
+      "capacity": 6,
+      "registeredCount": 0,
+      "isFavorite": true,
+      "description": "Introduction to Research Posters brings students together for a supervised workshop activity at Learning Centre, training room 2. The session includes an introduction, a practical discussion and time for questions. Please arrive ten minutes before the start.",
+      "organizer": "Student Skills Programme",
+      "tags": [
+        "workshop",
+        "campus",
+        "practical"
+      ]
     }
   ],
   "registrations": [
@@ -887,97 +2308,1333 @@
       "userId": "s1",
       "fullName": "Amine Belhassen",
       "email": "amine.belhassen@etu.univ.tn",
-      "studentNumber": "ETU-2023-045",
-      "phone": "22123456",
-      "level": "L3",
-      "motivation": "I want to take part with my project team.",
-      "createdAt": "2026-11-25T10:12:00"
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join campus solutions hackathon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-06T10:00:00.000Z"
     },
     {
       "id": 2,
+      "eventId": 1,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join campus solutions hackathon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "eventId": 1,
+      "userId": "s3",
+      "fullName": "Youssef Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentNumber": "ETU-2024-047",
+      "phone": "22000003",
+      "level": "L3",
+      "motivation": "I would like to join campus solutions hackathon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "eventId": 1,
+      "userId": "s4",
+      "fullName": "Lina Ben Salem",
+      "email": "lina.bensalem@etu.univ.tn",
+      "studentNumber": "ETU-2026-048",
+      "phone": "22000004",
+      "level": "L1",
+      "motivation": "I would like to join campus solutions hackathon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "eventId": 2,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join practical git and code review workshop and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "eventId": 2,
+      "userId": "s3",
+      "fullName": "Youssef Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentNumber": "ETU-2024-047",
+      "phone": "22000003",
+      "level": "L3",
+      "motivation": "I would like to join practical git and code review workshop and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "eventId": 3,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join small-group interview coaching and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "eventId": 3,
+      "userId": "s3",
+      "fullName": "Youssef Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentNumber": "ETU-2024-047",
+      "phone": "22000003",
+      "level": "L3",
+      "motivation": "I would like to join small-group interview coaching and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "eventId": 3,
+      "userId": "s4",
+      "fullName": "Lina Ben Salem",
+      "email": "lina.bensalem@etu.univ.tn",
+      "studentNumber": "ETU-2026-048",
+      "phone": "22000004",
+      "level": "L1",
+      "motivation": "I would like to join small-group interview coaching and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "eventId": 3,
+      "userId": "s5",
+      "fullName": "Aziz Trabelsi",
+      "email": "aziz.trabelsi@etu.univ.tn",
+      "studentNumber": "ETU-2023-049",
+      "phone": "22000005",
+      "level": "M2",
+      "motivation": "I would like to join small-group interview coaching and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": 11,
       "eventId": 4,
       "userId": "s1",
       "fullName": "Amine Belhassen",
       "email": "amine.belhassen@etu.univ.tn",
-      "studentNumber": "ETU-2023-045",
-      "phone": "22123456",
-      "level": "L3",
-      "motivation": "",
-      "createdAt": "2026-11-10T08:30:00"
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join student arts and photography exhibition and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-29T00:00:00.000Z"
     },
     {
-      "fullName": "Amine Belhassen",
-      "email": "amine.belhassen@etu.univ.tn",
-      "studentNumber": "ETU-2023-045",
-      "phone": "50943849",
-      "level": "M2",
-      "motivation": "",
+      "id": 12,
+      "eventId": 4,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join student arts and photography exhibition and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "eventId": 4,
+      "userId": "s6",
+      "fullName": "Mariam Haddad",
+      "email": "mariam.haddad@etu.univ.tn",
+      "studentNumber": "ETU-2025-050",
+      "phone": "22000006",
+      "level": "L2",
+      "motivation": "I would like to join student arts and photography exhibition and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": 14,
       "eventId": 5,
       "userId": "s1",
-      "createdAt": "2026-11-29T13:04:23.380Z",
-      "id": 3
+      "fullName": "Amine Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join interfaculty badminton afternoon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-22T09:00:00.000Z"
+    },
+    {
+      "id": 15,
+      "eventId": 5,
+      "userId": "s3",
+      "fullName": "Youssef Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentNumber": "ETU-2024-047",
+      "phone": "22000003",
+      "level": "L3",
+      "motivation": "I would like to join interfaculty badminton afternoon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-22T09:00:00.000Z"
+    },
+    {
+      "id": 16,
+      "eventId": 5,
+      "userId": "s5",
+      "fullName": "Aziz Trabelsi",
+      "email": "aziz.trabelsi@etu.univ.tn",
+      "studentNumber": "ETU-2023-049",
+      "phone": "22000005",
+      "level": "M2",
+      "motivation": "I would like to join interfaculty badminton afternoon and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-22T09:00:00.000Z"
+    },
+    {
+      "id": 17,
+      "eventId": 7,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join winter essentials collection and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 18,
+      "eventId": 7,
+      "userId": "s5",
+      "fullName": "Aziz Trabelsi",
+      "email": "aziz.trabelsi@etu.univ.tn",
+      "studentNumber": "ETU-2023-049",
+      "phone": "22000005",
+      "level": "M2",
+      "motivation": "I would like to join winter essentials collection and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 19,
+      "eventId": 7,
+      "userId": "s8",
+      "fullName": "Nour Bouazizi",
+      "email": "nour.bouazizi@etu.univ.tn",
+      "studentNumber": "ETU-2024-052",
+      "phone": "22000008",
+      "level": "L3",
+      "motivation": "I would like to join winter essentials collection and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 20,
+      "eventId": 8,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join research careers roundtable and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": 21,
+      "eventId": 8,
+      "userId": "s3",
+      "fullName": "Youssef Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentNumber": "ETU-2024-047",
+      "phone": "22000003",
+      "level": "L3",
+      "motivation": "I would like to join research careers roundtable and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": 22,
+      "eventId": 8,
+      "userId": "s4",
+      "fullName": "Lina Ben Salem",
+      "email": "lina.bensalem@etu.univ.tn",
+      "studentNumber": "ETU-2026-048",
+      "phone": "22000004",
+      "level": "L1",
+      "motivation": "I would like to join research careers roundtable and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": 23,
+      "eventId": 8,
+      "userId": "s6",
+      "fullName": "Mariam Haddad",
+      "email": "mariam.haddad@etu.univ.tn",
+      "studentNumber": "ETU-2025-050",
+      "phone": "22000006",
+      "level": "L2",
+      "motivation": "I would like to join research careers roundtable and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": 24,
+      "eventId": 9,
+      "userId": "s1",
+      "fullName": "Amine Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join responsible ai research forum and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-03T09:00:00.000Z"
+    },
+    {
+      "id": 25,
+      "eventId": 9,
+      "userId": "s7",
+      "fullName": "Omar Saidi",
+      "email": "omar.saidi@etu.univ.tn",
+      "studentNumber": "ETU-2023-051",
+      "phone": "22000007",
+      "level": "PhD",
+      "motivation": "I would like to join responsible ai research forum and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-03T09:00:00.000Z"
+    },
+    {
+      "id": 26,
+      "eventId": 9,
+      "userId": "s8",
+      "fullName": "Nour Bouazizi",
+      "email": "nour.bouazizi@etu.univ.tn",
+      "studentNumber": "ETU-2024-052",
+      "phone": "22000008",
+      "level": "L3",
+      "motivation": "I would like to join responsible ai research forum and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-03T09:00:00.000Z"
+    },
+    {
+      "id": 27,
+      "eventId": 10,
+      "userId": "s1",
+      "fullName": "Amine Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join open-source project showcase and exchange ideas with students from other programmes.",
+      "createdAt": "2026-10-11T09:00:00.000Z"
+    },
+    {
+      "id": 28,
+      "eventId": 10,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join open-source project showcase and exchange ideas with students from other programmes.",
+      "createdAt": "2026-10-11T09:00:00.000Z"
+    },
+    {
+      "id": 29,
+      "eventId": 10,
+      "userId": "s8",
+      "fullName": "Nour Bouazizi",
+      "email": "nour.bouazizi@etu.univ.tn",
+      "studentNumber": "ETU-2024-052",
+      "phone": "22000008",
+      "level": "L3",
+      "motivation": "I would like to join open-source project showcase and exchange ideas with students from other programmes.",
+      "createdAt": "2026-10-11T09:00:00.000Z"
+    },
+    {
+      "id": 30,
+      "eventId": 11,
+      "userId": "s1",
+      "fullName": "Amine Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join designing accessible interfaces and exchange ideas with students from other programmes.",
+      "createdAt": "2026-09-05T09:00:00.000Z"
+    },
+    {
+      "id": 31,
+      "eventId": 11,
+      "userId": "s4",
+      "fullName": "Lina Ben Salem",
+      "email": "lina.bensalem@etu.univ.tn",
+      "studentNumber": "ETU-2026-048",
+      "phone": "22000004",
+      "level": "L1",
+      "motivation": "I would like to join designing accessible interfaces and exchange ideas with students from other programmes.",
+      "createdAt": "2026-09-05T09:00:00.000Z"
+    },
+    {
+      "id": 32,
+      "eventId": 11,
+      "userId": "s6",
+      "fullName": "Mariam Haddad",
+      "email": "mariam.haddad@etu.univ.tn",
+      "studentNumber": "ETU-2025-050",
+      "phone": "22000006",
+      "level": "L2",
+      "motivation": "I would like to join designing accessible interfaces and exchange ideas with students from other programmes.",
+      "createdAt": "2026-09-05T09:00:00.000Z"
+    },
+    {
+      "id": 33,
+      "eventId": 12,
+      "userId": "s1",
+      "fullName": "Amine Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join community garden volunteer day and exchange ideas with students from other programmes.",
+      "createdAt": "2026-08-09T09:00:00.000Z"
+    },
+    {
+      "id": 34,
+      "eventId": 12,
+      "userId": "s5",
+      "fullName": "Aziz Trabelsi",
+      "email": "aziz.trabelsi@etu.univ.tn",
+      "studentNumber": "ETU-2023-049",
+      "phone": "22000005",
+      "level": "M2",
+      "motivation": "I would like to join community garden volunteer day and exchange ideas with students from other programmes.",
+      "createdAt": "2026-08-09T09:00:00.000Z"
+    },
+    {
+      "id": 35,
+      "eventId": 12,
+      "userId": "s9",
+      "fullName": "Adam Khalil",
+      "email": "adam.khalil@etu.univ.tn",
+      "studentNumber": "ETU-2023-053",
+      "phone": "22000009",
+      "level": "M1",
+      "motivation": "I would like to join community garden volunteer day and exchange ideas with students from other programmes.",
+      "createdAt": "2026-08-09T09:00:00.000Z"
+    },
+    {
+      "id": 36,
+      "eventId": 13,
+      "userId": "s1",
+      "fullName": "Amine Belhassen",
+      "email": "amine.belhassen@etu.univ.tn",
+      "studentNumber": "ETU-2025-045",
+      "phone": "22000001",
+      "level": "L2",
+      "motivation": "I would like to join summer student film discussion and exchange ideas with students from other programmes.",
+      "createdAt": "2026-07-04T09:00:00.000Z"
+    },
+    {
+      "id": 37,
+      "eventId": 13,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join summer student film discussion and exchange ideas with students from other programmes.",
+      "createdAt": "2026-07-04T09:00:00.000Z"
+    },
+    {
+      "id": 38,
+      "eventId": 13,
+      "userId": "s3",
+      "fullName": "Youssef Mansour",
+      "email": "youssef.mansour@etu.univ.tn",
+      "studentNumber": "ETU-2024-047",
+      "phone": "22000003",
+      "level": "L3",
+      "motivation": "I would like to join summer student film discussion and exchange ideas with students from other programmes.",
+      "createdAt": "2026-07-04T09:00:00.000Z"
+    },
+    {
+      "id": 39,
+      "eventId": 14,
+      "userId": "s6",
+      "fullName": "Mariam Haddad",
+      "email": "mariam.haddad@etu.univ.tn",
+      "studentNumber": "ETU-2025-050",
+      "phone": "22000006",
+      "level": "L2",
+      "motivation": "I would like to join beginner running club session and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 40,
+      "eventId": 14,
+      "userId": "s7",
+      "fullName": "Omar Saidi",
+      "email": "omar.saidi@etu.univ.tn",
+      "studentNumber": "ETU-2023-051",
+      "phone": "22000007",
+      "level": "PhD",
+      "motivation": "I would like to join beginner running club session and exchange ideas with students from other programmes.",
+      "createdAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": 41,
+      "eventId": 15,
+      "userId": "s2",
+      "fullName": "Sarah Cherif",
+      "email": "sarah.cherif@etu.univ.tn",
+      "studentNumber": "ETU-2023-046",
+      "phone": "22000002",
+      "level": "M1",
+      "motivation": "I would like to join graduate study information session and exchange ideas with students from other programmes.",
+      "createdAt": "2026-11-30T09:00:00.000Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": 1,
+      "title": "Semester examination registration",
+      "category": "Academic",
+      "priority": "high",
+      "isPinned": true,
+      "isRead": false,
+      "summary": "Check your registered modules before the examination deadline.",
+      "content": "Review your examination registration in the student portal. Report a missing module to the Registrar before 20/12/2026. Bring your student card on examination days.",
+      "publishedAt": "2026-12-06T08:00:00.000Z",
+      "author": "Academic Affairs Office"
+    },
+    {
+      "id": 2,
+      "title": "Library evening study spaces",
+      "category": "Campus",
+      "priority": "medium",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "Additional quiet study spaces are available during revision weeks.",
+      "content": "The Learning Centre has opened additional quiet study areas. Use the designated silent floor for individual revision and book group rooms through the library reception.",
+      "publishedAt": "2026-12-05T08:00:00.000Z",
+      "author": "Campus Facilities Team"
+    },
+    {
+      "id": 3,
+      "title": "Student support contact directory",
+      "category": "Student Life",
+      "priority": "low",
+      "isPinned": true,
+      "isRead": true,
+      "summary": "Keep the main academic and student support contacts close at hand.",
+      "content": "Academic advisers, disability support, financial aid and student counselling contacts are available through Student Services. Ask reception if you are unsure which team can help.",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "author": "Student Life Office"
+    },
+    {
+      "id": 4,
+      "title": "Scholarship document submission deadline",
+      "category": "Financial Aid",
+      "priority": "high",
+      "isPinned": true,
+      "isRead": true,
+      "summary": "Incomplete financial aid files must be updated before the review meeting.",
+      "content": "Applicants with missing evidence should update their file by 20/12/2026. The Scholarships Office can explain which supporting documents are still required.",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
+      "author": "Scholarships Office"
+    },
+    {
+      "id": 5,
+      "title": "Careers advisers: appointment booking",
+      "category": "Careers",
+      "priority": "medium",
+      "isPinned": false,
+      "isRead": true,
+      "summary": "Book a short appointment to review your internship preparation.",
+      "content": "Careers advisers offer appointments for CV feedback, placement planning and interview preparation. Bring a draft CV and the description of any placement you are considering.",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "author": "Careers and Internships"
+    },
+    {
+      "id": 6,
+      "title": "Campus club welcome sessions",
+      "category": "Student Life",
+      "priority": "low",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "Meet student societies and discover activities that fit your interests.",
+      "content": "Visit the Campus Life page for club introductions, volunteering opportunities and beginner-friendly sports sessions. Each event page shows its remaining places and registration conditions.",
+      "publishedAt": "2026-12-03T08:00:00.000Z",
+      "author": "Student Life Office"
+    },
+    {
+      "id": 7,
+      "title": "Changes to accessible building entrances",
+      "category": "Campus",
+      "priority": "high",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "Use the signed accessible route while entrance maintenance is underway.",
+      "content": "Maintenance is taking place near the main entrance to Building A. The signed accessible entrance remains available on the library side. Contact reception if you need assistance.",
+      "publishedAt": "2026-12-05T08:00:00.000Z",
+      "author": "Campus Facilities Team"
+    },
+    {
+      "id": 8,
+      "title": "Preparing an internship agreement",
+      "category": "Careers",
+      "priority": "medium",
+      "isPinned": true,
+      "isRead": false,
+      "summary": "Start the university signature process before your placement begins.",
+      "content": "Check the host company details, placement dates, supervisor name and insurance coverage before submitting the agreement. Allow seven working days for the review process.",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "author": "Careers and Internships"
+    },
+    {
+      "id": 9,
+      "title": "Peer tutoring: volunteer introductions",
+      "category": "Academic",
+      "priority": "low",
+      "isPinned": false,
+      "isRead": true,
+      "summary": "Volunteer tutors are preparing small revision groups.",
+      "content": "The peer tutoring scheme connects experienced students with first-year study groups. Tutors can register their preferred subjects with the Student Life Office.",
+      "publishedAt": "2026-11-28T08:00:00.000Z",
+      "author": "Academic Affairs Office"
+    },
+    {
+      "id": 10,
+      "title": "Academic integrity reminder",
+      "category": "Academic",
+      "priority": "high",
+      "isPinned": false,
+      "isRead": true,
+      "summary": "Understand the rules for collaboration, citation and permitted tools.",
+      "content": "Use your own work in assessed submissions. Cite external material and follow your course instructions for group work, programming assistance and permitted reference tools. Ask your lecturer when a rule is unclear.",
+      "publishedAt": "2026-11-26T08:00:00.000Z",
+      "author": "Academic Affairs Office"
+    },
+    {
+      "id": 11,
+      "title": "New research database access guide",
+      "category": "Library",
+      "priority": "medium",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "A short guide explains how to access journals with your university account.",
+      "content": "Sign in with your university email before opening a licensed resource. If an article still requests payment, use the Digital Library Access procedure rather than purchasing a separate subscription.",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "author": "Library Team"
+    },
+    {
+      "id": 12,
+      "title": "Student photography submissions",
+      "category": "Culture",
+      "priority": "low",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "Share a campus photograph for the student exhibition.",
+      "content": "The Culture Society welcomes photographs that show daily university life. Submit your own work and obtain permission from anyone who is clearly identifiable in the photograph.",
+      "publishedAt": "2026-11-29T08:00:00.000Z",
+      "author": "Culture and Design Society"
+    },
+    {
+      "id": 13,
+      "title": "Grant application evidence checklist",
+      "category": "Financial Aid",
+      "priority": "high",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "Prepare readable evidence before sending an emergency grant request.",
+      "content": "Attach recent evidence of the essential expense and a clear explanation of your current circumstances. The hardship support team can help students who cannot obtain a standard document.",
+      "publishedAt": "2026-11-27T08:00:00.000Z",
+      "author": "Scholarships Office"
+    },
+    {
+      "id": 14,
+      "title": "Winter revision room arrangements",
+      "category": "Campus",
+      "priority": "medium",
+      "isPinned": true,
+      "isRead": true,
+      "summary": "Teaching rooms are being allocated for supervised revision sessions.",
+      "content": "Student groups can request a room through the Club Room Reservation procedure. Include an academic supervisor, expected attendance and any accessible seating or equipment needs.",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "author": "Campus Facilities Team"
+    },
+    {
+      "id": 15,
+      "title": "Beginner sports equipment loans",
+      "category": "Sport",
+      "priority": "low",
+      "isPinned": false,
+      "isRead": true,
+      "summary": "Ask the Sports Centre about equipment for introductory sessions.",
+      "content": "A limited set of rackets and training equipment can be borrowed during supervised beginner sessions. Bring your student card and return equipment before leaving the facility.",
+      "publishedAt": "2026-11-24T08:00:00.000Z",
+      "author": "Campus Sports Association"
+    },
+    {
+      "id": 16,
+      "title": "Transcript collection identification",
+      "category": "Academic",
+      "priority": "high",
+      "isPinned": false,
+      "isRead": true,
+      "summary": "Official documents are released only after an identity check.",
+      "content": "Bring your current student card or national ID when collecting a printed transcript. If another person will collect it for you, ask the Registrar about the authorisation requirements in advance.",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "author": "Academic Affairs Office"
+    },
+    {
+      "id": 17,
+      "title": "Campus volunteering orientation",
+      "category": "Student Life",
+      "priority": "medium",
+      "isPinned": false,
+      "isRead": false,
+      "summary": "New volunteers can join an introductory campus briefing.",
+      "content": "Volunteers will meet the coordinating team, discuss practical tasks and choose a suitable activity. No previous volunteering experience is required. Check Campus Life for the briefing venue.",
+      "publishedAt": "2026-11-22T08:00:00.000Z",
+      "author": "Student Life Office"
+    },
+    {
+      "id": 18,
+      "title": "Library borrowing etiquette",
+      "category": "Library",
+      "priority": "low",
+      "isPinned": false,
+      "isRead": true,
+      "summary": "Help keep shared reading materials available to everyone.",
+      "content": "Return books on time, report damaged items promptly and avoid leaving personal belongings on unused study desks. Ask a librarian if you need a longer loan for a required course text.",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "author": "Library Team"
     }
   ],
   "notifications": [
     {
       "id": 1,
+      "studentId": "s1",
       "type": "event",
       "title": "Registration confirmed",
-      "message": "Your registration for \"UniDesk Hackathon 2026\" is confirmed.",
-      "createdAt": "2026-11-25T10:12:00",
-      "isRead": true,
-      "link": "/campus-life/events/1",
-      "studentId": "s1"
+      "message": "Your registration for \"Campus Solutions Hackathon\" is confirmed.",
+      "createdAt": "2026-12-06T10:00:00.000Z",
+      "isRead": false,
+      "link": "/campus-life/events/1"
     },
     {
       "id": 2,
-      "type": "announcement",
-      "title": "Important new announcement",
-      "message": "The first semester exam schedule has been published.",
-      "createdAt": "2026-11-27T09:00:00",
+      "studentId": "s1",
+      "type": "event",
+      "title": "Registration confirmed",
+      "message": "Your registration for \"Student Arts and Photography Exhibition\" is confirmed.",
+      "createdAt": "2026-11-29T00:00:00.000Z",
       "isRead": false,
-      "link": "/announcements",
-      "studentId": "s1"
+      "link": "/campus-life/events/4"
     },
     {
       "id": 3,
-      "type": "request",
-      "title": "Administrative request updated",
-      "message": "Your enrollment certificate is ready for pickup.",
-      "createdAt": "2026-11-28T15:20:00",
-      "isRead": false,
-      "link": null,
-      "studentId": "s1"
+      "studentId": "s1",
+      "type": "event",
+      "title": "Registration confirmed",
+      "message": "Your registration for \"Interfaculty Badminton Afternoon\" is confirmed.",
+      "createdAt": "2026-11-22T09:00:00.000Z",
+      "isRead": true,
+      "link": "/campus-life/events/5"
     },
     {
       "id": 4,
+      "studentId": "s1",
       "type": "event",
-      "title": "Event reminder",
-      "message": "The Clubs Open Day starts Wednesday at 10 AM.",
-      "createdAt": "2026-11-29T08:00:00",
-      "isRead": false,
-      "link": "/campus-life/events/6",
-      "studentId": "s1"
+      "title": "Registration confirmed",
+      "message": "Your registration for \"Responsible AI Research Forum\" is confirmed.",
+      "createdAt": "2026-11-03T09:00:00.000Z",
+      "isRead": true,
+      "link": "/campus-life/events/9"
     },
     {
       "id": 5,
-      "type": "announcement",
-      "title": "Scheduled maintenance",
-      "message": "The e-learning platform will be unavailable on Saturday morning.",
-      "createdAt": "2026-11-28T16:45:00",
-      "isRead": true,
-      "link": "/announcements",
-      "studentId": "s1"
-    },
-    {
+      "studentId": "s1",
       "type": "event",
       "title": "Registration confirmed",
-      "message": "Your registration for \"CV and Job Interview Workshop\" is confirmed.",
-      "link": "/campus-life/events/5",
-      "isRead": false,
-      "createdAt": "2026-11-29T13:04:23.491Z",
+      "message": "Your registration for \"Open-source Project Showcase\" is confirmed.",
+      "createdAt": "2026-10-11T09:00:00.000Z",
+      "isRead": true,
+      "link": "/campus-life/events/10"
+    },
+    {
       "id": 6,
-      "studentId": "s1"
+      "studentId": "s1",
+      "type": "event",
+      "title": "Registration confirmed",
+      "message": "Your registration for \"Designing Accessible Interfaces\" is confirmed.",
+      "createdAt": "2026-09-05T09:00:00.000Z",
+      "isRead": true,
+      "link": "/campus-life/events/11"
+    },
+    {
+      "id": 7,
+      "studentId": "s1",
+      "type": "event",
+      "title": "Registration confirmed",
+      "message": "Your registration for \"Community Garden Volunteer Day\" is confirmed.",
+      "createdAt": "2026-08-09T09:00:00.000Z",
+      "isRead": true,
+      "link": "/campus-life/events/12"
+    },
+    {
+      "id": 8,
+      "studentId": "s1",
+      "type": "event",
+      "title": "Registration confirmed",
+      "message": "Your registration for \"Summer Student Film Discussion\" is confirmed.",
+      "createdAt": "2026-07-04T09:00:00.000Z",
+      "isRead": true,
+      "link": "/campus-life/events/13"
+    },
+    {
+      "id": 9,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Enrollment certificate: completed",
+      "message": "REQ-2026-0001: The signed document has been sent to amine.belhassen@etu.univ.tn.",
+      "createdAt": "2026-07-09T21:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/1"
+    },
+    {
+      "id": 10,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Transcript of records: in review",
+      "message": "REQ-2026-0002: The Registrar's Office team is reviewing the file.",
+      "createdAt": "2026-11-30T21:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/2"
+    },
+    {
+      "id": 11,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Library card: submitted",
+      "message": "REQ-2026-0003: Request submitted by the student.",
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/3"
+    },
+    {
+      "id": 12,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Scholarship application: rejected",
+      "message": "REQ-2026-0004: The household income certificate covers an outdated assessment period. Please submit a current certificate with a new application.",
+      "createdAt": "2026-08-16T09:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/4"
+    },
+    {
+      "id": 13,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Internship agreement: approved",
+      "message": "REQ-2026-0005: The supporting documents have been validated and the request is approved.",
+      "createdAt": "2026-11-29T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/5"
+    },
+    {
+      "id": 14,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Student ID card: completed",
+      "message": "REQ-2026-0006: Your document is ready for collection at Student Centre, reception.",
+      "createdAt": "2026-09-05T21:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/6"
+    },
+    {
+      "id": 15,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Digital library access: submitted",
+      "message": "REQ-2026-0007: Request submitted by the student.",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/7"
+    },
+    {
+      "id": 16,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Emergency living-cost grant: in review",
+      "message": "REQ-2026-0008: The Student Hardship Support team is reviewing the file.",
+      "createdAt": "2026-12-02T21:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/8"
+    },
+    {
+      "id": 17,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Club room reservation: completed",
+      "message": "REQ-2026-0009: The signed document has been sent to amine.belhassen@etu.univ.tn.",
+      "createdAt": "2026-10-05T21:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/9"
+    },
+    {
+      "id": 18,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Accessible learning resources: rejected",
+      "message": "REQ-2026-0010: The resource title and course reference were not specified clearly enough. Include both identifiers in a new request.",
+      "createdAt": "2026-09-17T09:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/10"
+    },
+    {
+      "id": 19,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Scholarship decision appeal: approved",
+      "message": "REQ-2026-0011: The supporting documents have been validated and the request is approved.",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/11"
+    },
+    {
+      "id": 20,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Enrollment certificate: submitted",
+      "message": "REQ-2026-0012: Request submitted by the student.",
+      "createdAt": "2026-12-04T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/12"
+    },
+    {
+      "id": 21,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Internship agreement: in review",
+      "message": "REQ-2026-0013: The Careers and Internships team is reviewing the file.",
+      "createdAt": "2026-11-29T21:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/13"
+    },
+    {
+      "id": 22,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Transcript of records: completed",
+      "message": "REQ-2026-0014: The document has been dispatched to the postal address provided.",
+      "createdAt": "2026-08-15T21:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/14"
+    },
+    {
+      "id": 23,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Student ID card: rejected",
+      "message": "REQ-2026-0015: The photograph is too low resolution to print a readable student card. Please provide a new passport-size photo.",
+      "createdAt": "2026-11-06T09:00:00.000Z",
+      "isRead": true,
+      "link": "/requests/15"
+    },
+    {
+      "id": 24,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Library card: approved",
+      "message": "REQ-2026-0016: The supporting documents have been validated and the request is approved.",
+      "createdAt": "2026-12-04T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/16"
+    },
+    {
+      "id": 25,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Club room reservation: submitted",
+      "message": "REQ-2026-0017: Request submitted by the student.",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/17"
+    },
+    {
+      "id": 26,
+      "studentId": "s1",
+      "type": "request",
+      "title": "Scholarship application: in review",
+      "message": "REQ-2026-0018: The Scholarships Office team is reviewing the file.",
+      "createdAt": "2026-12-01T21:00:00.000Z",
+      "isRead": false,
+      "link": "/requests/18"
+    },
+    {
+      "id": 27,
+      "studentId": "s1",
+      "type": "announcement",
+      "title": "Semester examination registration",
+      "message": "Check your registered modules before the examination deadline.",
+      "createdAt": "2026-12-06T08:00:00.000Z",
+      "isRead": false,
+      "link": "/announcements"
+    },
+    {
+      "id": 28,
+      "studentId": "s1",
+      "type": "announcement",
+      "title": "Library evening study spaces",
+      "message": "Additional quiet study spaces are available during revision weeks.",
+      "createdAt": "2026-12-05T08:00:00.000Z",
+      "isRead": false,
+      "link": "/announcements"
+    },
+    {
+      "id": 29,
+      "studentId": "s1",
+      "type": "announcement",
+      "title": "Student support contact directory",
+      "message": "Keep the main academic and student support contacts close at hand.",
+      "createdAt": "2026-11-16T08:00:00.000Z",
+      "isRead": true,
+      "link": "/announcements"
+    },
+    {
+      "id": 30,
+      "studentId": "s1",
+      "type": "announcement",
+      "title": "Your student support contacts",
+      "message": "For general enquiries, visit the Student Services reception during office hours.",
+      "createdAt": "2026-12-04T11:00:00.000Z",
+      "isRead": false,
+      "link": null
+    },
+    {
+      "id": 31,
+      "studentId": "s2",
+      "type": "announcement",
+      "title": "Library membership reminder",
+      "message": "Bring your current student card when borrowing course materials.",
+      "createdAt": "2026-12-05T10:00:00.000Z",
+      "isRead": true,
+      "link": "/services/2"
+    },
+    {
+      "id": 32,
+      "studentId": "s3",
+      "type": "announcement",
+      "title": "Library membership reminder",
+      "message": "Bring your current student card when borrowing course materials.",
+      "createdAt": "2026-12-05T10:00:00.000Z",
+      "isRead": true,
+      "link": "/services/2"
+    },
+    {
+      "id": 33,
+      "studentId": "s4",
+      "type": "announcement",
+      "title": "Library membership reminder",
+      "message": "Bring your current student card when borrowing course materials.",
+      "createdAt": "2026-12-05T10:00:00.000Z",
+      "isRead": true,
+      "link": "/services/2"
+    }
+  ],
+  "lostFoundItems": [
+    {
+      "id": "lf1",
+      "studentId": "s1",
+      "type": "lost",
+      "category": "electronics",
+      "status": "active",
+      "title": "Scientific calculator in a grey case",
+      "description": "A Casio scientific calculator was left near the cafeteria window seats after a revision session. The grey case has a small blue sticker.",
+      "location": "Cafeteria",
+      "date": "2026-12-06T08:00:00.000Z",
+      "createdAt": "2026-12-06T08:30:00.000Z",
+      "updatedAt": "2026-12-06T08:30:00.000Z",
+      "imageUrl": "/images/lost-found/calculator.svg",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf2",
+      "studentId": "s1",
+      "type": "found",
+      "category": "electronics",
+      "status": "active",
+      "title": "Two USB flash drives on a key ring",
+      "description": "Two USB drives were found together in Lecture Hall B. Please describe their colours and storage sizes before arranging collection.",
+      "location": "Lecture Hall B",
+      "date": "2026-12-05T10:00:00.000Z",
+      "createdAt": "2026-12-05T10:30:00.000Z",
+      "updatedAt": "2026-12-05T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/usb-drives.svg"
+    },
+    {
+      "id": "lf3",
+      "studentId": "s1",
+      "type": "lost",
+      "category": "books",
+      "status": "recovered",
+      "title": "Blue spiral mathematics notebook",
+      "description": "My spiral notebook was returned by a student who found it in the library. Thank you for helping me recover my course notes.",
+      "location": "Main Library",
+      "date": "2026-11-12T09:00:00.000Z",
+      "createdAt": "2026-11-12T09:30:00.000Z",
+      "updatedAt": "2026-11-14T09:30:00.000Z",
+      "imageUrl": "/images/lost-found/notebook.svg",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf4",
+      "studentId": "s1",
+      "type": "found",
+      "category": "accessories",
+      "status": "recovered",
+      "title": "Reading glasses in a dark case",
+      "description": "These reading glasses were handed back to their owner after they correctly described the case and the frame.",
+      "location": "Student Centre",
+      "date": "2026-10-14T09:00:00.000Z",
+      "createdAt": "2026-10-14T09:30:00.000Z",
+      "updatedAt": "2026-10-16T09:30:00.000Z",
+      "imageUrl": "/images/lost-found/glasses.svg",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf5",
+      "studentId": "s1",
+      "type": "lost",
+      "category": "clothing",
+      "status": "closed",
+      "title": "Grey knitted scarf",
+      "description": "The search for this grey scarf has been closed. It was last seen near the engineering building during the first weeks of term.",
+      "location": "Building A",
+      "date": "2026-09-10T09:00:00.000Z",
+      "createdAt": "2026-09-10T09:30:00.000Z",
+      "updatedAt": "2026-09-12T09:30:00.000Z",
+      "imageUrl": "/images/lost-found/scarf.svg",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf6",
+      "studentId": "s1",
+      "type": "found",
+      "category": "accessories",
+      "status": "closed",
+      "title": "Wristwatch from the sports changing rooms",
+      "description": "The watch was transferred to the Sports Centre lost-property desk after the collection period. Please contact reception for further enquiries.",
+      "location": "Sports Centre",
+      "date": "2026-08-12T09:00:00.000Z",
+      "createdAt": "2026-08-12T09:30:00.000Z",
+      "updatedAt": "2026-08-14T09:30:00.000Z",
+      "imageUrl": "/images/lost-found/watch.svg"
+    },
+    {
+      "id": "lf7",
+      "studentId": "s1",
+      "type": "lost",
+      "category": "documents",
+      "status": "active",
+      "title": "Student card in a transparent holder",
+      "description": "My student card is missing. The holder also contains a library borrowing slip. I have avoided publishing a photo to protect personal information.",
+      "location": "Campus bus stop",
+      "date": "2026-12-03T10:00:00.000Z",
+      "createdAt": "2026-12-03T10:30:00.000Z",
+      "updatedAt": "2026-12-03T10:30:00.000Z",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf8",
+      "studentId": "s1",
+      "type": "found",
+      "category": "other",
+      "status": "active",
+      "title": "Compact black umbrella",
+      "description": "A folded black umbrella was left beside the Student Centre noticeboard. Please describe the handle to help confirm ownership.",
+      "location": "Student Centre",
+      "date": "2026-12-04T10:00:00.000Z",
+      "createdAt": "2026-12-04T10:30:00.000Z",
+      "updatedAt": "2026-12-04T10:30:00.000Z",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf9",
+      "studentId": "s1",
+      "type": "lost",
+      "category": "books",
+      "status": "active",
+      "title": "Notebook with database design notes",
+      "description": "A lined notebook containing database diagrams was left in Computer Lab 2. My initials are written inside the front cover.",
+      "location": "Computer Lab 2",
+      "date": "2026-11-29T10:00:00.000Z",
+      "createdAt": "2026-11-29T10:30:00.000Z",
+      "updatedAt": "2026-11-29T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/notebook.svg",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf10",
+      "studentId": "s2",
+      "type": "found",
+      "category": "clothing",
+      "status": "active",
+      "title": "Grey scarf outside the main library",
+      "description": "A clean grey scarf was found on the bench outside the Learning Centre this morning. It is being kept at the library information desk.",
+      "location": "Main Library",
+      "date": "2026-12-06T08:00:00.000Z",
+      "createdAt": "2026-12-06T08:30:00.000Z",
+      "updatedAt": "2026-12-06T08:30:00.000Z",
+      "imageUrl": "/images/lost-found/scarf.svg"
+    },
+    {
+      "id": "lf11",
+      "studentId": "s3",
+      "type": "lost",
+      "category": "electronics",
+      "status": "recovered",
+      "title": "Scientific calculator from Lecture Hall C",
+      "description": "A classmate returned my calculator after recognising the initials on its protective case. This publication is resolved.",
+      "location": "Lecture Hall C",
+      "date": "2026-11-06T10:00:00.000Z",
+      "createdAt": "2026-11-06T10:30:00.000Z",
+      "updatedAt": "2026-11-08T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/calculator.svg",
+      "contactInfo": "youssef.mansour@etu.univ.tn"
+    },
+    {
+      "id": "lf12",
+      "studentId": "s4",
+      "type": "found",
+      "category": "documents",
+      "status": "active",
+      "title": "Printed internship documents in a folder",
+      "description": "A folder containing internship paperwork was found at the Careers Office. Please identify the host organisation privately; no personal details are shown here.",
+      "location": "Careers Office",
+      "date": "2026-12-05T10:00:00.000Z",
+      "createdAt": "2026-12-05T10:30:00.000Z",
+      "updatedAt": "2026-12-05T10:30:00.000Z",
+      "contactInfo": "lina.bensalem@etu.univ.tn"
+    },
+    {
+      "id": "lf13",
+      "studentId": "s5",
+      "type": "lost",
+      "category": "accessories",
+      "status": "active",
+      "title": "Round reading glasses",
+      "description": "My reading glasses may have been left on a desk in Study Room 3. They have a thin frame and were not inside a case.",
+      "location": "Study Room 3",
+      "date": "2026-12-01T10:00:00.000Z",
+      "createdAt": "2026-12-01T10:30:00.000Z",
+      "updatedAt": "2026-12-01T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/glasses.svg",
+      "contactInfo": "aziz.trabelsi@etu.univ.tn"
+    },
+    {
+      "id": "lf14",
+      "studentId": "s6",
+      "type": "found",
+      "category": "books",
+      "status": "closed",
+      "title": "Course notebook from the engineering lounge",
+      "description": "This notebook was transferred to the departmental reception after remaining unclaimed. The reception team now handles collection.",
+      "location": "Engineering lounge",
+      "date": "2026-10-27T10:00:00.000Z",
+      "createdAt": "2026-10-27T10:30:00.000Z",
+      "updatedAt": "2026-10-29T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/notebook.svg"
+    },
+    {
+      "id": "lf15",
+      "studentId": "s7",
+      "type": "lost",
+      "category": "other",
+      "status": "closed",
+      "title": "Blue insulated water bottle",
+      "description": "The search for my blue water bottle is closed. It was last seen after a seminar at the Innovation Centre.",
+      "location": "Innovation Centre",
+      "date": "2026-10-17T10:00:00.000Z",
+      "createdAt": "2026-10-17T10:30:00.000Z",
+      "updatedAt": "2026-10-19T10:30:00.000Z",
+      "contactInfo": "omar.saidi@etu.univ.tn"
+    },
+    {
+      "id": "lf16",
+      "studentId": "s8",
+      "type": "found",
+      "category": "accessories",
+      "status": "recovered",
+      "title": "Wristwatch left in the design studio",
+      "description": "The owner collected the watch after identifying the engraving on the back. Thank you to everyone who shared the publication.",
+      "location": "Design studio",
+      "date": "2026-10-07T10:00:00.000Z",
+      "createdAt": "2026-10-07T10:30:00.000Z",
+      "updatedAt": "2026-10-09T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/watch.svg",
+      "contactInfo": "nour.bouazizi@etu.univ.tn"
+    },
+    {
+      "id": "lf17",
+      "studentId": "s9",
+      "type": "lost",
+      "category": "clothing",
+      "status": "active",
+      "title": "Knitted scarf near the bus stop",
+      "description": "A grey knitted scarf was lost between the campus bus stop and the Mathematics Department. Please contact me if you have seen it.",
+      "location": "Campus bus stop",
+      "date": "2026-11-26T10:00:00.000Z",
+      "createdAt": "2026-11-26T10:30:00.000Z",
+      "updatedAt": "2026-11-26T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/scarf.svg",
+      "contactInfo": "adam.khalil@etu.univ.tn"
+    },
+    {
+      "id": "lf18",
+      "studentId": "s10",
+      "type": "found",
+      "category": "electronics",
+      "status": "closed",
+      "title": "USB drives from a computer laboratory",
+      "description": "The unclaimed USB drives were handed to the Computer Science Department. Their contents were not opened or inspected.",
+      "location": "Computer Lab 1",
+      "date": "2026-09-07T10:00:00.000Z",
+      "createdAt": "2026-09-07T10:30:00.000Z",
+      "updatedAt": "2026-09-09T10:30:00.000Z",
+      "imageUrl": "/images/lost-found/usb-drives.svg"
+    },
+    {
+      "id": "lf19",
+      "studentId": "s1",
+      "type": "lost",
+      "category": "other",
+      "status": "closed",
+      "title": "Insulated bottle from a summer seminar",
+      "description": "The search for this insulated bottle was closed after the summer seminar period. It was last seen near the Innovation Centre.",
+      "location": "Innovation Centre",
+      "date": "2026-07-10T09:00:00.000Z",
+      "createdAt": "2026-07-10T09:30:00.000Z",
+      "updatedAt": "2026-07-12T09:30:00.000Z",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
+    },
+    {
+      "id": "lf20",
+      "studentId": "s1",
+      "type": "found",
+      "category": "books",
+      "status": "recovered",
+      "title": "Notebook returned to its owner",
+      "description": "The owner collected their course notebook from the library information desk after describing the notes inside.",
+      "location": "Main Library",
+      "date": "2026-11-20T09:00:00.000Z",
+      "createdAt": "2026-11-20T09:30:00.000Z",
+      "updatedAt": "2026-11-22T09:30:00.000Z",
+      "imageUrl": "/images/lost-found/notebook.svg",
+      "contactInfo": "amine.belhassen@etu.univ.tn"
     }
   ]
 }

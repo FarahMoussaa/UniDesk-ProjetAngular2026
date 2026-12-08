@@ -1,21 +1,21 @@
-import { DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { forkJoin, finalize } from 'rxjs';
+import { ToastService } from '../../../core/services/toast.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FilterChipComponent } from '../../../shared/components/filter-chip/filter-chip.component';
+import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
+import { StatusTonePipe } from '../../../shared/pipes/status-tone.pipe';
+import { CardComponent } from '../../../shared/components/card/card.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { IconComponent } from '../../../shared/components/icon.component';
+import { AppDatePipe } from '../../../shared/pipes/app-date.pipe';
+import { DestroyRef, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  CalendarDays,
-  CalendarX2,
-  Heart,
-  LucideAngularModule,
-  MapPin,
-  Ticket,
-} from 'lucide-angular';
 import { CampusEvent, getEventStatus } from '../../../core/models/event.model';
 import { EventService, RegistrationWithEvent } from '../../../core/services/event.service';
-import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
-import { EmptyState } from '../../../shared/components/empty-state/empty-state';
-import { LoadingSpinner } from '../../../shared/components/loading-spinner/loading-spinner';
-import { PageHeader } from '../../../shared/components/page-header/page-header';
-import { EventStatusDirective } from '../../../shared/directives/event-status.directive';
+import { ConfirmDialogComponent } from '../../../shared/components/ui/confirm-dialog/confirm-dialog.component';
+import { EmptyStateComponent } from '../../../shared/components/ui/empty-state/empty-state.component';
+import { LoadingSpinnerComponent } from '../../../shared/components/ui/loading-spinner/loading-spinner.component';
+import { PageHeaderComponent } from '../../../shared/components/page-header.component';
 import { EventStatusPipe } from '../../../shared/pipes/event-status.pipe';
 import { EventCard } from '../event-card/event-card';
 
@@ -25,22 +25,27 @@ type Tab = 'registrations' | 'favorites';
 @Component({
   selector: 'app-my-events',
   imports: [
+    AppDatePipe,
     RouterLink,
-    DatePipe,
-    LucideAngularModule,
-    PageHeader,
-    EmptyState,
-    LoadingSpinner,
-    ConfirmDialog,
+    PageHeaderComponent,
+    EmptyStateComponent,
+    LoadingSpinnerComponent,
+    ConfirmDialogComponent,
     EventCard,
     EventStatusPipe,
-    EventStatusDirective,
+    IconComponent,
+    ButtonComponent,
+    CardComponent,
+    StatusTonePipe,
+    StatusBadgeComponent,
+    FilterChipComponent,
   ],
   templateUrl: './my-events.html',
 })
 export class MyEvents implements OnInit {
+  private readonly toast = inject(ToastService);
+  private readonly destroyRef = inject(DestroyRef);
   readonly eventService = inject(EventService);
-  readonly icons = { CalendarDays, CalendarX2, Heart, MapPin, Ticket };
 
   readonly tab = signal<Tab>('registrations');
   readonly registrations = signal<RegistrationWithEvent[]>([]);
@@ -48,7 +53,7 @@ export class MyEvents implements OnInit {
   readonly loading = signal(true);
   readonly error = signal(false);
 
-  /** Inscription sélectionnée pour l'annulation (ouvre la ConfirmDialog). */
+  /** Inscription sélectionnée pour l'annulation (ouvre la ConfirmDialogComponent). */
   readonly toCancel = signal<RegistrationWithEvent | null>(null);
 
   readonly upcoming = computed(() =>
@@ -67,33 +72,47 @@ export class MyEvents implements OnInit {
   load(): void {
     this.loading.set(true);
     this.error.set(false);
-    this.eventService.getMyRegistrations().subscribe({
-      next: (list) => {
-        this.registrations.set(list);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set(true);
-        this.loading.set(false);
-      },
-    });
-    this.eventService.getEvents().subscribe({
-      next: (events) => this.favorites.set(events.filter((e) => e.isFavorite)),
-    });
+    forkJoin({
+      registrations: this.eventService.getMyRegistrations(),
+      events: this.eventService.getEvents(),
+    })
+      .pipe(
+        finalize(() => this.loading.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: ({ registrations, events }) => {
+          this.registrations.set(registrations);
+          this.favorites.set(events.filter((event) => event.isFavorite));
+        },
+        error: () => this.error.set(true),
+      });
   }
 
   confirmCancel(): void {
     const registration = this.toCancel();
     if (!registration) return;
-    this.eventService.cancelRegistration(registration).subscribe(() => {
-      this.registrations.update((list) => list.filter((r) => r.id !== registration.id));
-      this.toCancel.set(null);
-    });
+    this.eventService
+      .cancelRegistration(registration)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.registrations.update((list) => list.filter((r) => r.id !== registration.id));
+          this.toCancel.set(null);
+        },
+        error: () => this.toast.error(),
+      });
   }
 
   removeFavorite(event: CampusEvent): void {
-    this.eventService.toggleFavorite(event).subscribe(() => {
-      this.favorites.update((list) => list.filter((e) => e.id !== event.id));
-    });
+    this.eventService
+      .toggleFavorite(event)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.favorites.update((list) => list.filter((e) => e.id !== event.id));
+        },
+        error: () => this.toast.error(),
+      });
   }
 }

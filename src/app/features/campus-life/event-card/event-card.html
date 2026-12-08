@@ -1,35 +1,21 @@
-<article class="card card-interactive group flex h-full flex-col overflow-hidden">
-  <!-- Bandeau coloré selon la catégorie : directive prédéfinie [ngClass] -->
-  <div class="relative h-24 bg-gradient-to-br p-4" [ngClass]="categoryStyles[event.category]">
-    <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-navy">
-      {{ event.category }}
-    </span>
-    <button
-      type="button"
-      (click)="onFavorite($event)"
-      class="absolute right-3 top-3 rounded-full bg-white/90 p-1.5 transition hover:scale-110 cursor-pointer"
-      [attr.aria-label]="event.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
-      [attr.aria-pressed]="event.isFavorite"
-    >
-      <lucide-icon
-        [img]="icons.Heart"
-        [size]="18"
-        [class]="event.isFavorite ? 'fill-red-500 text-red-500' : 'text-slate-blue'"
-      />
-    </button>
-    <p class="absolute bottom-3 left-4 text-3xl font-bold leading-none text-white">
-      {{ event.startDate | date: 'dd' }}
-      <span class="text-sm font-medium uppercase">{{ event.startDate | date: 'MMM' }}</span>
-    </p>
+<article appCard variant="compact" [interactive]="true" class="group" layout="column" [fill]="true">
+  <div appCardHeader variant="brand" [date]="event.startDate">
+    <app-status-badge [label]="event.category" />
+    <app-favorite-button
+      class="absolute right-3 top-3"
+      icon="Heart"
+      [active]="!!event.isFavorite"
+      (toggled)="onFavorite($event)"
+    />
   </div>
 
-  <div class="flex flex-1 flex-col p-4">
+  <div appCardBody>
     <div class="mb-2 flex flex-wrap items-center gap-2">
       <!-- Directive personnalisée + pipe personnalisé -->
-      <span [appEventStatus]="event">{{ event | eventStatus }}</span>
+      <app-status-badge [label]="event | eventStatus" [tone]="event | eventStatus | statusTone" />
       @if (registered) {
         <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#5d7320]">
-          <lucide-icon [img]="icons.CircleCheck" [size]="14" /> Registered
+          <app-icon name="CircleCheck" [size]="14" /> Registered
         </span>
       }
     </div>
@@ -41,34 +27,30 @@
     </h3>
 
     <ul class="mt-3 space-y-1.5 text-sm text-slate-blue">
-      <li class="flex items-center gap-2">
-        <lucide-icon [img]="icons.CalendarDays" [size]="15" />
-        {{ event.startDate | date: 'EEEE, MMMM d, h:mm a' }}
-      </li>
-      <li class="flex items-center gap-2">
-        <lucide-icon [img]="icons.MapPin" [size]="15" /> {{ event.location }}
-      </li>
+      <li><app-metadata-item icon="CalendarDays" [value]="event.startDate | appDate" /></li>
+      <li><app-metadata-item icon="MapPin" [value]="event.location" /></li>
     </ul>
 
     <div class="mt-auto pt-4">
       <div class="mb-1 flex items-center justify-between text-xs text-slate-blue">
         <span class="flex items-center gap-1">
-          <lucide-icon [img]="icons.Users" [size]="14" />
+          <app-icon name="Users" [size]="14" />
           {{ event.registeredCount }} / {{ event.capacity }}
         </span>
         <span>{{ seatsLeft === 0 ? 'No seats left' : seatsLeft + ' seats left' }}</span>
       </div>
       <!-- Directive prédéfinie [ngStyle] pour la largeur dynamique -->
-      <div class="h-1.5 overflow-hidden rounded-full bg-line">
-        <div
-          class="h-full rounded-full"
-          [ngStyle]="{ width: fillRate + '%' }"
-          [class]="fillRate >= 100 ? 'bg-amber-500' : 'bg-fresh'"
-        ></div>
-      </div>
-      <a [routerLink]="['/campus-life/events', event.id]" class="btn-secondary mt-4 w-full"
-        >View details</a
-      >
+      <app-progress-bar
+        [value]="fillRate"
+        label="Registration capacity"
+        [showLabel]="false"
+        tone="accent"
+      />
     </div>
   </div>
+  <footer appCardActions>
+    <a appButton variant="secondary" [routerLink]="['/campus-life/events', event.id]" class="w-full"
+      >View details</a
+    >
+  </footer>
 </article>

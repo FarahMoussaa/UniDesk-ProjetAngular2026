@@ -1,63 +1,62 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { LucideAngularModule, Search, X } from 'lucide-angular';
-import { Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
-
-/**
- * Barre de recherche réutilisable (composant "enfant").
- * Communication enfant -> parent : @Output() search émet le texte saisi.
- * debounceTime(300) attend 300 ms sans frappe avant d'émettre.
- */
+import { ButtonComponent } from '../button/button.component';
+import { IconComponent } from '../icon.component';
+import { InputDirective } from '../../directives/input.directive';
 @Component({
   selector: 'app-search-bar',
-  imports: [ReactiveFormsModule, LucideAngularModule],
+  imports: [ReactiveFormsModule, ButtonComponent, IconComponent, InputDirective],
   host: { class: 'block w-full' },
-  template: `
-    <div class="relative w-full">
-      <lucide-icon
-        [img]="icons.Search"
-        [size]="18"
-        class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-blue"
-      />
-      <input
-        type="search"
-        [formControl]="control"
-        [placeholder]="placeholder"
-        [attr.aria-label]="placeholder"
-        class="form-input !pl-11 pr-9"
-      />
-      @if (control.value) {
-        <button
-          type="button"
-          (click)="control.setValue('')"
-          aria-label="Clear search"
-          class="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-blue hover:bg-page cursor-pointer"
-        >
-          <lucide-icon [img]="icons.X" [size]="16" />
-        </button>
-      }
-    </div>
-  `,
+  template: `<div class="relative w-full">
+    <app-icon
+      name="Search"
+      [size]="18"
+      class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-secondary"
+    /><input
+      appInput
+      type="search"
+      [id]="inputId || null"
+      [formControl]="control"
+      [placeholder]="placeholder"
+      [attr.aria-label]="placeholder"
+      class="!pl-11 !pr-12"
+      (input)="changed()"
+    />
+    @if (control.value) {
+      <button
+        appButton
+        variant="ghost"
+        size="icon"
+        class="absolute right-1 top-1/2 -translate-y-1/2"
+        aria-label="Clear search"
+        (click)="clear()"
+      >
+        <app-icon name="X" [size]="16" />
+      </button>
+    }
+  </div>`,
 })
-export class SearchBar implements OnInit, OnDestroy {
+export class SearchBarComponent implements OnDestroy {
   @Input() placeholder = 'Search...';
-  @Output() searchChange = new EventEmitter<string>();
-  @Output() search = new EventEmitter<string>();
-
-  readonly icons = { Search, X };
-  readonly control = new FormControl('', { nonNullable: true });
-  private sub?: Subscription;
-
-  ngOnInit(): void {
-    this.sub = this.control.valueChanges
-      .pipe(debounceTime(300), distinctUntilChanged())
-      .subscribe((value) => {
-        this.search.emit(value);
-        this.searchChange.emit(value);
-      });
+  @Input() inputId = '';
+  @Input() debounce = 300;
+  @Input() set value(value: string) {
+    if (value !== this.control.value) this.control.setValue(value, { emitEvent: false });
   }
-
+  @Output() readonly searchChange = new EventEmitter<string>();
+  readonly control = new FormControl('', { nonNullable: true });
+  private timer?: ReturnType<typeof setTimeout>;
+  changed(): void {
+    clearTimeout(this.timer);
+    const value = this.control.value;
+    if (this.debounce <= 0) this.searchChange.emit(value);
+    else this.timer = setTimeout(() => this.searchChange.emit(value), this.debounce);
+  }
+  clear(): void {
+    this.control.setValue('');
+    this.changed();
+  }
   ngOnDestroy(): void {
-    this.sub?.unsubscribe(); // évite les fuites mémoire
+    clearTimeout(this.timer);
   }
 }

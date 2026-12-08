@@ -1,0 +1,59 @@
+<article
+  appCard
+  [interactive]="true"
+  class="card card-interactive p-5"
+  [ngClass]="{ 'border-l-4 border-l-navy': !announcement.isRead }"
+  layout="column"
+  [fill]="true"
+>
+  <div class="flex flex-wrap items-center gap-2 text-xs">
+    @if (announcement.isPinned) {
+      <span class="inline-flex items-center gap-1 font-semibold text-navy">
+        <app-icon name="Pin" [size]="13" /> Pinned
+      </span>
+    }
+    <app-status-badge
+      [label]="priorityLabels[announcement.priority] | uppercase"
+      [tone]="priorityLabels[announcement.priority] | statusTone"
+    />
+    <app-status-badge [label]="announcement.category" />
+    @if (!announcement.isRead) {
+      <span class="h-2 w-2 rounded-full bg-fresh" aria-label="Unread"></span>
+    }
+    <span class="ml-auto text-slate-blue" [title]="announcement.publishedAt | appDate">
+      {{ announcement.publishedAt | appDate }}
+    </span>
+  </div>
+
+  <h3
+    class="mt-3 text-base text-ink"
+    [class.font-bold]="!announcement.isRead"
+    [class.font-semibold]="announcement.isRead"
+  >
+    {{ announcement.title }}
+  </h3>
+  <p class="mt-1 text-sm text-slate-blue">{{ announcement.summary }}</p>
+
+  @if (expanded) {
+    <p class="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-ink">
+      {{ announcement.content }}
+    </p>
+  }
+
+  <div class="mt-4 flex items-center justify-between">
+    <span class="flex items-center gap-1 text-xs text-slate-blue">
+      <app-icon name="UserRound" [size]="13" /> {{ announcement.author }}
+    </span>
+    <button
+      appButton
+      variant="secondary"
+      type="button"
+      (click)="toggle.emit(announcement)"
+      [attr.aria-expanded]="expanded"
+      class="inline-flex items-center gap-1 hover:underline"
+    >
+      {{ expanded ? 'Show less' : 'Read more' }}
+      <app-icon name="ChevronDown" [size]="16" class="transition" [class.rotate-180]="expanded" />
+    </button>
+  </div>
+</article>

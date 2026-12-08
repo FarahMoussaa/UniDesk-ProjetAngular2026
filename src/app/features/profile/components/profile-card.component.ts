@@ -1,10 +1,10 @@
-import { RouterLink } from '@angular/router';
+import { CardComponent } from '../../../shared/components/card/card.component';
 import { Component, Input } from '@angular/core';
 import { Student } from '../../../core/models/student.model';
 @Component({
+  imports: [CardComponent],
   selector: 'app-profile-card',
-  imports: [RouterLink],
-  template: `<section class="ud-panel">
+  template: `<section appCard class="ud-panel" padding="md">
     @if (student.avatarUrl && !imageFailed) {
       <img
         class="w-20 h-20 rounded-full object-cover"
@@ -24,7 +24,6 @@ import { Student } from '../../../core/models/student.model';
     <p>{{ student.email }}</p>
     <p>Student ID: {{ student.studentId }}</p>
     <p>{{ student.academicLevel }} · {{ student.specialization }}</p>
-    <a routerLink="/lost-found/mine" class="ud-button inline-block mt-6">View my publications</a>
   </section>`,
 })
 export class ProfileCardComponent {

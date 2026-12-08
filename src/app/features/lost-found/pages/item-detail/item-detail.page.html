@@ -1,5 +1,5 @@
 <app-page-header title="Item details" description="Full information about this publication.">
-  <a appPageHeaderAction routerLink="/lost-found" class="action-btn">Back to list</a>
+  <a appButton variant="secondary" appPageHeaderAction routerLink="/lost-found">Back to list</a>
 </app-page-header>
 
 @if (loading()) {
@@ -8,48 +8,34 @@
   </div>
 } @else if (error()) {
   <div class="detail-container error">
-    <p class="error-message">{{ error() }}</p>
-    <button class="btn-retry" (click)="goBack()">Back to list</button>
+    <app-feedback [message]="error() || ''" />
+    <button appButton variant="secondary" (click)="goBack()">Back to list</button>
   </div>
 } @else if (item()) {
   <div class="detail-container">
-    <article class="card detail-card">
-      <div class="detail-image">
-        @if (item()!.imageUrl && !imageFailed) {
-          <img (error)="imageFailed = true" [src]="item()!.imageUrl" [alt]="item()!.title" />
-        } @else {
-          <div class="image-fallback">
-            <svg lucideImage [size]="48"></svg>
-          </div>
-        }
-      </div>
-      <div class="detail-body">
+    <article appCard class="card detail-card" layout="column" [fill]="true">
+      <app-card-media [src]="item()!.imageUrl" [alt]="item()!.title" ratio="16 / 7" />
+      <div appCardBody>
         <div class="detail-header">
           <div class="detail-badges">
-            <span class="type-badge">{{ item()!.type === 'lost' ? 'Lost' : 'Found' }}</span>
-            <app-status-badge [status]="item()!.status"></app-status-badge>
+            <app-status-badge
+              [label]="item()!.type === 'lost' ? 'Lost' : 'Found'"
+              [tone]="item()!.type | statusTone"
+            />
+            <app-status-badge
+              [label]="item()!.status"
+              [tone]="item()!.status | statusTone"
+            ></app-status-badge>
           </div>
           <h1 class="detail-title">{{ item()!.title }}</h1>
         </div>
         <p class="detail-description">{{ item()!.description }}</p>
         <div class="detail-meta">
-          <div class="meta-item">
-            <svg lucideTag [size]="18"></svg>
-            <span>{{ item()!.category }}</span>
-          </div>
-          <div class="meta-item">
-            <svg lucideMapPin [size]="18"></svg>
-            <span>{{ item()!.location }}</span>
-          </div>
-          <div class="meta-item">
-            <svg lucideClock [size]="18"></svg>
-            <span>{{ item()!.date | date: 'medium' }}</span>
-          </div>
+          <app-metadata-item icon="Tag" [value]="item()!.category" />
+          <app-metadata-item icon="MapPin" [value]="item()!.location" />
+          <app-metadata-item icon="Clock" [value]="item()!.date | appDate" />
           @if (item()!.contactInfo) {
-            <div class="meta-item">
-              <svg lucideUserRound [size]="18"></svg>
-              <span>{{ item()!.contactInfo }}</span>
-            </div>
+            <app-metadata-item icon="UserRound" [value]="item()!.contactInfo" />
           }
         </div>
       </div>

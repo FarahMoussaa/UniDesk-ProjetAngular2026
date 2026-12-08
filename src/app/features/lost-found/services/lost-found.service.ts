@@ -1,8 +1,8 @@
 import { API_URL } from '../../../core/config/api.config';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import {
   LostFoundItem,
   LostFoundFilters,
@@ -16,58 +16,34 @@ export class LostFoundService {
 
   /** Returns items matching the structured filters (server-side) plus the client-side title/description search. */
   getItems(filters: LostFoundFilters = {}): Observable<LostFoundItem[]> {
-    return this.http.get<LostFoundItem[]>(this.base, { params: this.buildParams(filters) }).pipe(
-      map((items) => this.applySearch(items, filters.search)),
-      catchError((err) => {
-        console.error('LostFoundService.getItems error', err);
-        throw err;
-      }),
-    );
+    return this.http
+      .get<LostFoundItem[]>(this.base, { params: this.buildParams(filters) })
+      .pipe(map((items) => this.applySearch(items, filters.search)));
   }
 
   getItem(id: string): Observable<LostFoundItem> {
-    return this.http.get<LostFoundItem>(`${this.base}/${id}`).pipe(
-      catchError((err) => {
-        console.error(`LostFoundService.getItem(${id}) error`, err);
-        throw err;
-      }),
-    );
+    return this.http.get<LostFoundItem>(`${this.base}/${id}`);
   }
 
   create(item: LostFoundItemInput): Observable<LostFoundItem> {
-    return this.http
-      .post<LostFoundItem>(this.base, {
-        ...item,
-        status: item.status ?? 'active',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      })
-      .pipe(
-        catchError((err) => {
-          console.error('LostFoundService.create error', err);
-          throw err;
-        }),
-      );
+    const timestamp = new Date().toISOString();
+    return this.http.post<LostFoundItem>(this.base, {
+      ...item,
+      status: item.status ?? 'active',
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    });
   }
 
   update(id: string, item: Partial<LostFoundItem>): Observable<LostFoundItem> {
-    return this.http
-      .patch<LostFoundItem>(`${this.base}/${id}`, { ...item, updatedAt: new Date().toISOString() })
-      .pipe(
-        catchError((err) => {
-          console.error(`LostFoundService.update(${id}) error`, err);
-          throw err;
-        }),
-      );
+    return this.http.patch<LostFoundItem>(`${this.base}/${id}`, {
+      ...item,
+      updatedAt: new Date().toISOString(),
+    });
   }
 
   delete(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.base}/${id}`).pipe(
-      catchError((err) => {
-        console.error(`LostFoundService.delete(${id}) error`, err);
-        throw err;
-      }),
-    );
+    return this.http.delete<void>(`${this.base}/${id}`);
   }
 
   markAsRecovered(id: string): Observable<LostFoundItem> {

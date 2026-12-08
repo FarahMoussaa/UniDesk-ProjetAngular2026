@@ -1,0 +1,46 @@
+@let status = service().openingHours | openStatus;
+<article appCard variant="compact" [interactive]="true" class="group" layout="column" [fill]="true">
+  <div appCardHeader variant="brand">
+    <app-status-badge [label]="service().category" />
+    <app-favorite-button
+      class="absolute right-3 top-3"
+      [active]="favorites.isFavorite(service().id)"
+      (toggled)="favorites.toggle(service().id)"
+    />
+    <div class="absolute bottom-3 left-4 text-white">
+      <app-icon [name]="service().icon" [size]="32" />
+    </div>
+  </div>
+
+  <div appCardBody>
+    <div class="mb-2">
+      <app-status-badge [label]="status" [tone]="status | statusTone" [dot]="true" />
+    </div>
+
+    <h2 class="text-base font-semibold text-ink group-hover:text-navy">
+      <a
+        [routerLink]="['/services', service().id]"
+        [appHighlight]="service().name"
+        [highlightTerm]="term()"
+      ></a>
+    </h2>
+    <p
+      class="mt-2 text-sm text-slate-blue"
+      [appHighlight]="service().shortDescription"
+      [highlightTerm]="term()"
+    ></p>
+
+    <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-blue">
+      <li><app-metadata-item icon="MapPin" [value]="service().location" /></li>
+      @if (service().openingHours[0]; as hours) {
+        <li><app-metadata-item icon="Clock" [value]="hours.day + ', ' + hours.hours" /></li>
+      }
+    </ul>
+  </div>
+  <footer appCardActions>
+    <a appButton variant="secondary" [routerLink]="['/services', service().id]" class="w-full">
+      View details
+      <app-icon name="ArrowRight" [size]="16" />
+    </a>
+  </footer>
+</article>

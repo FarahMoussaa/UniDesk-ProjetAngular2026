@@ -1,13 +1,13 @@
-import { DatePipe } from '@angular/common';
+import { StatusTonePipe } from '../../shared/pipes/status-tone.pipe';
 import { Component, input } from '@angular/core';
 
 import { RequestHistoryEntry } from '../../core/models/request.model';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
-import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
+import { AppDatePipe } from '../../shared/pipes/app-date.pipe';
 import { TONE_DOT_CLASSES, statusTone } from '../../shared/utils/status-tone';
 @Component({
   selector: 'app-request-timeline',
-  imports: [DatePipe, StatusBadgeComponent, TimeAgoPipe],
+  imports: [StatusBadgeComponent, AppDatePipe, StatusTonePipe],
   template: `
     <ol class="ml-3 border-l border-border">
       @for (entry of history(); track $index) {
@@ -18,9 +18,9 @@ import { TONE_DOT_CLASSES, statusTone } from '../../shared/utils/status-tone';
             aria-hidden="true"
           ></span>
           <div class="flex flex-wrap items-center gap-2">
-            <app-status-badge [status]="entry.status" />
+            <app-status-badge [label]="entry.status" [tone]="entry.status | statusTone" />
             <span class="text-xs text-muted">
-              {{ entry.date | date: 'medium' }} &middot; {{ entry.date | timeAgo }}
+              {{ entry.date | appDate }}
             </span>
           </div>
           <p class="mt-1 text-sm">{{ entry.note }}</p>

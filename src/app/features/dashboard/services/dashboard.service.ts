@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { forkJoin, map, switchMap, Observable } from 'rxjs';
 import { CurrentUserService } from '../../../core/services/current-user.service';
@@ -14,15 +15,15 @@ import { REQUEST_STATUSES } from '../../../core/models/request.model';
 import { computeProgress } from '../../../core/utils/checklist.utils';
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
-  private users = inject(CurrentUserService);
-  private requests = inject(RequestTrackingApi);
-  private events = inject(EventService);
-  private announcements = inject(AnnouncementService);
-  private notifications = inject(NotificationService);
-  private services = inject(UniversityServiceApi);
-  private checklists = inject(DocumentChecklistApi);
-  private items = inject(LostFoundService);
-  private activity = inject(ActivityService);
+  private readonly users = inject(CurrentUserService);
+  private readonly requests = inject(RequestTrackingApi);
+  private readonly events = inject(EventService);
+  private readonly announcements = inject(AnnouncementService);
+  private readonly notifications = inject(NotificationService);
+  private readonly services = inject(UniversityServiceApi);
+  private readonly checklists = inject(DocumentChecklistApi);
+  private readonly items = inject(LostFoundService);
+  private readonly activity = inject(ActivityService);
   load(): Observable<DashboardSnapshot> {
     return this.users.getCurrentStudent().pipe(
       switchMap((student) =>
@@ -47,7 +48,7 @@ export class DashboardService {
               start.setDate(1);
               start.setMonth(start.getMonth() - 5 + i);
               return {
-                label: start.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
+                label: formatDate(start, 'dd/MM/yyyy', 'en-US'),
                 requests: data.requests.filter((r) => this.sameMonth(r.createdAt, start)).length,
                 registrations: data.registrations.filter((r) => this.sameMonth(r.createdAt, start))
                   .length,

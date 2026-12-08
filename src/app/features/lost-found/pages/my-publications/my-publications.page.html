@@ -1,26 +1,23 @@
 <div class="mx-auto max-w-7xl space-y-8">
-  <header class="card flex flex-wrap items-center justify-between gap-5 p-6 md:p-8">
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-widest text-secondary mb-2">
-        Your community contributions
-      </p>
-      <h1 class="text-3xl font-bold text-primary">My publications</h1>
-      <p class="text-secondary mt-2">A little help can bring someone's belongings back home.</p>
-    </div>
+  <app-page-header
+    variant="hero"
+    eyebrow="Your community contributions"
+    title="My publications"
+    description="A little help can bring someone's belongings back home."
+  >
     <div class="flex flex-wrap gap-3">
-      <a
-        routerLink="/lost-found"
-        class="rounded-button border border-border px-4 py-2.5 text-primary text-sm font-medium"
-        >Browse all items</a
-      ><a routerLink="/lost-found/new" class="ud-button inline-block">+ New publication</a>
+      <a appButton variant="secondary" routerLink="/lost-found">Browse all items</a
+      ><a appButton variant="secondary" appFormLink="/lost-found/new" class="inline-block"
+        >+ New publication</a
+      >
     </div>
-  </header>
+  </app-page-header>
   @if (error()) {
-    <p role="alert" class="text-error">{{ error() }}</p>
-    <button class="ud-button" (click)="load()">Retry</button>
+    <app-feedback [message]="error()" />
+    <button appButton variant="secondary" (click)="load()">Retry</button>
   }
   @if (loading()) {
-    <p role="status">Loading…</p>
+    <app-loading-spinner label="Loading…" />
   } @else {
     <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       @for (item of items(); track item.id) {
@@ -29,7 +26,7 @@
           [manageable]="true"
           [busy]="busy()"
           (view)="router.navigate(['/lost-found', $event])"
-          (edit)="router.navigate(['/lost-found', $event, 'edit'])"
+          (edit)="modals.open('/lost-found/' + $event + '/edit')"
           (recover)="recover($event)"
           (remove)="pending.set($event)"
         />
@@ -39,7 +36,7 @@
     </div>
   }
   <app-confirm-dialog
-    [visible]="!!pending()"
+    [open]="!!pending()"
     title="Delete publication?"
     message="This permanently removes the selected publication."
     confirmLabel="Delete"

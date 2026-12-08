@@ -9,7 +9,12 @@
     "test": "ng test",
     "db": "json-server --watch db.json --port 3000",
     "api": "npm run db",
-    "check:integration": "node scripts/check-integration.cjs"
+    "check:integration": "node scripts/check-integration.cjs",
+    "check:ui": "node scripts/check-ui-reuse.cjs",
+    "check:clean": "node scripts/check-clean-code.cjs",
+    "seed:refresh": "node scripts/seed-data.cjs",
+    "check:data": "node scripts/validate-data.cjs",
+    "test:data": "node --test scripts/demo-data.test.cjs"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -25,8 +30,7 @@
     "@lucide/angular": "^1.83.0",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "lucide-angular": "1.0.0"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "20.3.0",

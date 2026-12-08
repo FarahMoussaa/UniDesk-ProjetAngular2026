@@ -1,252 +1,133 @@
-<a
-  [routerLink]="['/campus-life/events', id]"
-  class="mb-4 inline-flex items-center gap-1 text-sm font-medium text-slate-blue hover:text-navy"
->
-  <lucide-icon [img]="icons.ArrowLeft" [size]="16" /> Back to event
-</a>
-
-@if (loading()) {
-  <app-loading-spinner />
-} @else if (!event()) {
-  <app-empty-state variant="error" title="Event not found">
-    <a routerLink="/campus-life/events" class="btn-primary">View events</a>
-  </app-empty-state>
-} @else if (event(); as e) {
-  @if (submitted()) {
-    <!-- ======== Écran de confirmation ======== -->
-    <div class="card mx-auto max-w-lg p-8 text-center">
-      <div
-        class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-fresh/20 text-fresh"
-      >
-        <lucide-icon [img]="icons.CircleCheck" [size]="34" />
-      </div>
-      <h1 class="text-xl font-bold text-navy">Registration confirmed!</h1>
-      <p class="mt-2 text-sm text-slate-blue">
-        You are registered for <strong class="text-ink">{{ e.title }}</strong> on
-        {{ e.startDate | date: "MMMM d, y 'at' h:mm a" }}. A notification has been sent to you.
-      </p>
-      <div class="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
-        <button type="button" class="btn-primary" (click)="goToMyEvents()">View my events</button>
-        <a routerLink="/campus-life/events" class="btn-secondary">Other events</a>
-      </div>
-    </div>
-  } @else if (eventService.isRegistered(e.id)) {
-    <app-empty-state
-      title="You are already registered"
-      message="You can find this registration in My Events."
+<app-modal-dialog title="Event registration" [busy]="submitting()" (closed)="modals.close()">
+  @if (loading()) {
+    <app-loading-spinner />
+  } @else if (!event()) {
+    <app-empty-state variant="error" title="Event not found"
+      ><button appButton (click)="modals.complete('/campus-life/events')">
+        View events
+      </button></app-empty-state
     >
-      <a routerLink="/campus-life/my-events" class="btn-primary">My Events</a>
-    </app-empty-state>
-  } @else if (!isOpen(e)) {
-    <app-empty-state
-      title="Registrations closed"
-      message="This event is full, ongoing or has ended: registration is no longer possible."
-    />
-  } @else {
-    <!-- ======== Formulaire ======== -->
-    <div class="grid gap-6 lg:grid-cols-3">
-      <section class="card p-6 lg:col-span-2">
-        <h1 class="text-xl font-bold text-navy">Event registration</h1>
-        <p class="mb-6 mt-1 text-sm text-slate-blue">Fields marked with * are required.</p>
-
-        <!-- novalidate : on désactive la validation HTML du navigateur, Angular s'en charge -->
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="space-y-5">
-          <div class="grid gap-5 sm:grid-cols-2">
-            <!-- Nom complet -->
-            <div>
-              <label for="fullName" class="form-label">Full name *</label>
-              <input
-                id="fullName"
-                type="text"
-                formControlName="fullName"
-                class="form-input"
-                [class.form-input-error]="isInvalid('fullName')"
-              />
-              @if (isInvalid('fullName')) {
-                @if (f.fullName.hasError('required') || f.fullName.hasError('whitespace')) {
-                  <p class="form-error">Name is required.</p>
-                } @else if (f.fullName.hasError('minlength')) {
-                  <p class="form-error">
-                    At least {{ f.fullName.getError('minlength').requiredLength }} characters.
-                  </p>
-                }
-              }
+  } @else if (event(); as e) {
+    @if (submitted()) {
+      <app-feedback tone="success" title="Registration confirmed!"
+        >You are registered for {{ e.title }} on {{ e.startDate | appDate }}.</app-feedback
+      >
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button appButton (click)="goToMyEvents()">View my events</button
+        ><button appButton variant="secondary" (click)="modals.complete('/campus-life/events')">
+          Other events
+        </button>
+      </div>
+    } @else if (eventService.isRegistered(e.id)) {
+      <app-empty-state
+        title="You are already registered"
+        message="You can find this registration in My Events."
+        ><button appButton (click)="goToMyEvents()">My Events</button></app-empty-state
+      >
+    } @else if (!isOpen(e)) {
+      <app-empty-state
+        title="Registrations closed"
+        message="This event is full, ongoing or has ended."
+      />
+    } @else {
+      <div class="grid gap-6 lg:grid-cols-3">
+        <section class="lg:col-span-2">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <app-form-field label="Full name" fieldId="registration-name" [control]="f.fullName"
+                ><input appInput formControlName="fullName"
+              /></app-form-field>
+              <app-form-field
+                label="Student number"
+                fieldId="registration-student"
+                [control]="f.studentNumber"
+                hint="Use 6–24 letters, digits or hyphens."
+                ><input appInput formControlName="studentNumber"
+              /></app-form-field>
             </div>
-
-            <!-- Matricule -->
-            <div>
-              <label for="studentNumber" class="form-label">Student number *</label>
-              <input
-                id="studentNumber"
-                type="text"
-                formControlName="studentNumber"
-                class="form-input"
-                placeholder="6–24 letters, digits or hyphens"
-                [class.form-input-error]="isInvalid('studentNumber')"
-              />
-              @if (isInvalid('studentNumber')) {
-                <p class="form-error">
-                  {{
-                    f.studentNumber.hasError('required')
-                      ? 'Student number is required.'
-                      : 'Student number must contain 6–24 letters, digits or hyphens.'
-                  }}
-                </p>
-              }
-            </div>
-          </div>
-
-          <!-- Email (validateur personnalisé + asynchrone) -->
-          <div>
-            <label for="email" class="form-label">University email *</label>
-            <div class="relative">
-              <input
-                id="email"
+            <app-form-field
+              label="University email"
+              fieldId="registration-email"
+              [control]="f.email"
+              [hint]="'Use your address ending with @' + domain"
+              ><input
+                appInput
                 type="email"
                 formControlName="email"
-                class="form-input"
                 [placeholder]="'firstname.lastname@' + domain"
-                [class.form-input-error]="isInvalid('email')"
-              />
-              @if (f.email.pending) {
-                <lucide-icon
-                  [img]="icons.LoaderCircle"
-                  [size]="16"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-slate-blue"
-                />
-              }
-            </div>
-            @if (f.email.pending) {
-              <p class="mt-1 text-xs text-slate-blue">Checking...</p>
-            }
-            <!-- L'erreur "déjà inscrit" vient du serveur : on l'affiche même si le champ n'a pas été touché -->
-            @if (isInvalid('email') || f.email.hasError('alreadyRegistered')) {
-              @if (f.email.hasError('required')) {
-                <p class="form-error">Email is required.</p>
-              } @else if (f.email.hasError('email')) {
-                <p class="form-error">Invalid email format.</p>
-              } @else if (f.email.hasError('universityEmail')) {
-                <p class="form-error">Use your address ending with &#64;{{ domain }}.</p>
-              } @else if (f.email.hasError('alreadyRegistered')) {
-                <p class="form-error">This email is already registered for this event.</p>
-              }
-            }
-          </div>
-
-          <div class="grid gap-5 sm:grid-cols-2">
-            <!-- Téléphone -->
-            <div>
-              <label for="phone" class="form-label">Phone *</label>
-              <input
-                id="phone"
-                type="tel"
-                formControlName="phone"
-                class="form-input"
-                placeholder="e.g. 22123456"
-                [class.form-input-error]="isInvalid('phone')"
-              />
-              @if (isInvalid('phone')) {
-                <p class="form-error">
-                  {{
-                    f.phone.hasError('required')
-                      ? 'Phone is required.'
-                      : 'Invalid number (8 digits, no country code).'
-                  }}
-                </p>
-              }
-            </div>
-
-            <!-- Niveau -->
-            <div>
-              <label for="level" class="form-label">Study level *</label>
-              <select
-                id="level"
-                formControlName="level"
-                class="form-input"
-                [class.form-input-error]="isInvalid('level')"
+            /></app-form-field>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <app-form-field
+                label="Phone"
+                fieldId="registration-phone"
+                [control]="f.phone"
+                hint="Use 8 digits without a country code."
+                ><input appInput type="tel" formControlName="phone" placeholder="e.g. 22123456"
+              /></app-form-field>
+              <app-form-field label="Study level" fieldId="registration-level" [control]="f.level"
+                ><select appInput formControlName="level">
+                  @for (level of levels; track level) {
+                    <option [value]="level">{{ level }}</option>
+                  }
+                </select></app-form-field
               >
-                @for (level of levels; track level) {
-                  <option [value]="level">{{ level }}</option>
-                }
-              </select>
             </div>
-          </div>
-
-          <!-- Motivation (facultatif, longueur max) -->
-          <div>
-            <label for="motivation" class="form-label"
-              >Motivation <span class="font-normal text-slate-blue">(optional)</span></label
+            <app-form-field
+              label="Motivation"
+              fieldId="registration-motivation"
+              [control]="f.motivation"
+              [hint]="f.motivation.value.length + '/' + motivationMax + ' characters'"
             >
-            <textarea
-              id="motivation"
-              rows="4"
-              formControlName="motivation"
-              class="form-input resize-none"
-              placeholder="Why do you want to take part?"
-              [class.form-input-error]="isInvalid('motivation')"
-            ></textarea>
-            <p
-              class="mt-1 text-right text-xs"
-              [class]="
-                f.motivation.value.length > motivationMax ? 'text-red-600' : 'text-slate-blue'
-              "
+              <textarea
+                appInput
+                formControlName="motivation"
+                rows="4"
+                placeholder="Why do you want to take part?"
+              ></textarea>
+            </app-form-field>
+            <app-form-field
+              label="Event rules"
+              fieldId="registration-rules"
+              [control]="f.acceptRules"
+              [errorMessages]="{ required: 'You must accept the event rules.' }"
+              ><div class="flex items-start gap-3">
+                <input appInput type="checkbox" formControlName="acceptRules" /><span
+                  class="text-sm text-secondary"
+                  >I accept the event rules and agree to give notice if I cannot attend.</span
+                >
+              </div></app-form-field
             >
-              {{ f.motivation.value.length }} / {{ motivationMax }}
-            </p>
-          </div>
-
-          <!-- Règlement (Validators.requiredTrue) -->
-          <div>
-            <label class="flex cursor-pointer items-start gap-2 text-sm">
-              <input
-                type="checkbox"
-                formControlName="acceptRules"
-                class="mt-0.5 h-4 w-4 accent-navy"
-              />
-              <span>I accept the event rules and agree to give notice if I cannot attend. *</span>
-            </label>
-            @if (isInvalid('acceptRules')) {
-              <p class="form-error">You must accept the rules.</p>
+            @if (serverError()) {
+              <app-feedback [message]="serverError() || ''" />
             }
-          </div>
-
-          @if (serverError()) {
-            <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ serverError() }}</p>
-          }
-
-          <div
-            class="flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:justify-end"
-          >
-            <button type="button" class="btn-secondary" (click)="form.reset()">Reset</button>
-            <button type="submit" class="btn-primary" [disabled]="submitting() || f.email.pending">
-              @if (submitting()) {
-                <lucide-icon [img]="icons.LoaderCircle" [size]="16" class="animate-spin" />
-                Sending...
-              } @else {
+            <div class="flex flex-wrap justify-end gap-3 border-t border-border pt-5">
+              <button
+                appButton
+                variant="secondary"
+                [disabled]="submitting()"
+                (click)="form.reset()"
+              >
+                Reset</button
+              ><button appButton type="submit" [loading]="submitting()" [disabled]="form.pending">
                 Confirm registration
-              }
-            </button>
+              </button>
+            </div>
+          </form>
+        </section>
+        <aside appCard padding="md" class="h-fit">
+          <p class="text-xs uppercase tracking-wide text-secondary">Event</p>
+          <h3 class="mt-2 mb-4 text-lg font-semibold text-primary">{{ e.title }}</h3>
+          <div class="space-y-3">
+            <app-metadata-item
+              icon="CalendarDays"
+              [value]="e.startDate | appDate"
+            /><app-metadata-item icon="MapPin" [value]="e.location" /><app-metadata-item
+              icon="Users"
+              [value]="e.capacity - e.registeredCount + ' seats left'"
+            />
           </div>
-        </form>
-      </section>
-
-      <!-- Résumé de l'événement -->
-      <aside class="card h-fit p-6">
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-blue">Event</p>
-        <h2 class="mt-1 text-lg font-semibold text-navy">{{ e.title }}</h2>
-        <ul class="mt-4 space-y-2 text-sm text-slate-blue">
-          <li class="flex items-center gap-2">
-            <lucide-icon [img]="icons.CalendarDays" [size]="16" />
-            {{ e.startDate | date: 'MMM d, y, h:mm a' }}
-          </li>
-          <li class="flex items-center gap-2">
-            <lucide-icon [img]="icons.MapPin" [size]="16" /> {{ e.location }}
-          </li>
-        </ul>
-        <p class="mt-4 rounded-lg bg-page p-3 text-sm">
-          <strong class="text-navy">{{ e.capacity - e.registeredCount }}</strong> seat(s) left
-        </p>
-      </aside>
-    </div>
+        </aside>
+      </div>
+    }
   }
-}
+</app-modal-dialog>

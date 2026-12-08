@@ -37,7 +37,7 @@ export const EVENT_CATEGORIES: EventCategory[] = [
 /**
  * Calcule le statut d'un événement à partir de ses dates et de ses places.
  * Fonction "pure" (mêmes entrées => même sortie) : utilisée par le pipe
- * eventStatus ET la directive appEventStatus, pour ne pas dupliquer la logique.
+ * eventStatus et les composants, pour ne pas dupliquer la logique.
  */
 export function getEventStatus(event: CampusEvent, now: Date = new Date()): EventStatus {
   const start = new Date(event.startDate);

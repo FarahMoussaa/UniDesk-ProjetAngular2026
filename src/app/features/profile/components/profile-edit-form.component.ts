@@ -1,41 +1,26 @@
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { InputDirective } from '../../../shared/directives/input.directive';
+import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Student, StudentUpdate } from '../../../core/models/student.model';
 @Component({
   selector: 'app-profile-edit-form',
-  imports: [ReactiveFormsModule],
-  template: `<form class="ud-panel space-y-4" [formGroup]="form" (ngSubmit)="submit()">
-    <h2 class="ud-heading">Edit profile</h2>
-    @for (field of fields; track field) {
-      <label class="block"
-        >{{ field
-        }}<input
-          class="ud-input"
-          [formControlName]="field"
-          [type]="field === 'email' ? 'email' : 'text'"
-        />
-        @if (form.get(field)?.touched && form.get(field)?.invalid) {
-          <span class="text-error" role="alert">Please enter a valid {{ field }}.</span>
-        }
-      </label>
-    }
-    <button class="ud-button" [disabled]="form.invalid || saving">
-      {{ saving ? 'Saving…' : 'Save profile' }}
-    </button>
-  </form>`,
+  imports: [FormFieldComponent, InputDirective, ButtonComponent, ReactiveFormsModule],
+  templateUrl: './profile-edit-form.component.html',
 })
 export class ProfileEditFormComponent {
-  private fb = inject(FormBuilder);
+  private readonly fb = inject(FormBuilder);
   @Input() saving = false;
   @Output() saved = new EventEmitter<StudentUpdate>();
   readonly fields = [
-    'firstName',
-    'lastName',
-    'email',
-    'academicLevel',
-    'specialization',
-    'avatarUrl',
-  ];
+    { key: 'firstName', label: 'First name', type: 'text' },
+    { key: 'lastName', label: 'Last name', type: 'text' },
+    { key: 'email', label: 'Email address', type: 'email' },
+    { key: 'academicLevel', label: 'Academic level', type: 'text' },
+    { key: 'specialization', label: 'Specialization', type: 'text' },
+    { key: 'avatarUrl', label: 'Profile image URL', type: 'url' },
+  ] as const;
   readonly form = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.maxLength(50), Validators.pattern(/\S/)]],
     lastName: ['', [Validators.required, Validators.maxLength(50), Validators.pattern(/\S/)]],

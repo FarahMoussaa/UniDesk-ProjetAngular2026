@@ -1,0 +1,16 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5" novalidate>
+  @for (field of fields; track field.key) {
+    <app-form-field
+      [label]="field.label"
+      [fieldId]="'profile-' + field.key"
+      [control]="form.controls[field.key]"
+    >
+      <input appInput [type]="field.type" [formControlName]="field.key" />
+    </app-form-field>
+  }
+  <div class="flex justify-end">
+    <button appButton type="submit" [loading]="saving" [disabled]="form.invalid">
+      Save profile
+    </button>
+  </div>
+</form>

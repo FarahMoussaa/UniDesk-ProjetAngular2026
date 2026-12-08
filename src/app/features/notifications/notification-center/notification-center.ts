@@ -1,12 +1,17 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ToastService } from '../../../core/services/toast.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FilterChipComponent } from '../../../shared/components/filter-chip/filter-chip.component';
+import { CardComponent } from '../../../shared/components/card/card.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { IconComponent } from '../../../shared/components/icon.component';
+import { DestroyRef, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { BellOff, CheckCheck, LucideAngularModule } from 'lucide-angular';
 import { AppNotification, NotificationType } from '../../../core/models/notification.model';
 import { NotificationService } from '../../../core/services/notification.service';
-import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
-import { EmptyState } from '../../../shared/components/empty-state/empty-state';
-import { LoadingSpinner } from '../../../shared/components/loading-spinner/loading-spinner';
-import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { ConfirmDialogComponent } from '../../../shared/components/ui/confirm-dialog/confirm-dialog.component';
+import { EmptyStateComponent } from '../../../shared/components/ui/empty-state/empty-state.component';
+import { LoadingSpinnerComponent } from '../../../shared/components/ui/loading-spinner/loading-spinner.component';
+import { PageHeaderComponent } from '../../../shared/components/page-header.component';
 import { NotificationItem } from '../notification-item/notification-item';
 
 type Filter = 'all' | 'unread' | NotificationType;
@@ -18,20 +23,23 @@ type Filter = 'all' | 'unread' | NotificationType;
 @Component({
   selector: 'app-notification-center',
   imports: [
-    LucideAngularModule,
-    PageHeader,
+    PageHeaderComponent,
     NotificationItem,
-    EmptyState,
-    LoadingSpinner,
-    ConfirmDialog,
+    EmptyStateComponent,
+    LoadingSpinnerComponent,
+    ConfirmDialogComponent,
+    IconComponent,
+    ButtonComponent,
+    CardComponent,
+    FilterChipComponent,
   ],
   templateUrl: './notification-center.html',
 })
 export class NotificationCenter implements OnInit {
+  private readonly toast = inject(ToastService);
+  private readonly destroyRef = inject(DestroyRef);
   readonly service = inject(NotificationService);
   private readonly router = inject(Router);
-
-  readonly icons = { BellOff, CheckCheck };
   readonly filters: { value: Filter; label: string }[] = [
     { value: 'all', label: 'All' },
     { value: 'unread', label: 'Unread' },
@@ -61,33 +69,51 @@ export class NotificationCenter implements OnInit {
   reload(): void {
     this.loading.set(true);
     this.error.set(false);
-    this.service.load().subscribe({
-      next: () => this.loading.set(false),
-      error: () => {
-        this.error.set(true);
-        this.loading.set(false);
-      },
-    });
+    this.service
+      .load()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => this.loading.set(false),
+        error: () => {
+          this.error.set(true);
+          this.loading.set(false);
+        },
+      });
   }
 
   /** Clic sur une notification : on la marque lue puis on navigue vers son lien. */
   onOpen(notification: AppNotification): void {
-    this.service.markAsRead(notification).subscribe(() => {
-      if (notification.link) this.router.navigateByUrl(notification.link);
-    });
+    this.service
+      .markAsRead(notification)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          if (notification.link) this.router.navigateByUrl(notification.link);
+        },
+        error: () => this.toast.error(),
+      });
   }
 
   onMarkRead(notification: AppNotification): void {
-    this.service.markAsRead(notification).subscribe();
+    this.service
+      .markAsRead(notification)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ error: () => this.toast.error() });
   }
 
   markAll(): void {
-    this.service.markAllAsRead().subscribe();
+    this.service
+      .markAllAsRead()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ error: () => this.toast.error() });
   }
 
   confirmDelete(): void {
     const n = this.toDelete();
     if (!n) return;
-    this.service.delete(n).subscribe(() => this.toDelete.set(null));
+    this.service
+      .delete(n)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ next: () => this.toDelete.set(null), error: () => this.toast.error() });
   }
 }

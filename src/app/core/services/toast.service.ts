@@ -18,7 +18,7 @@ export class ToastService {
     this.show('success', message);
   }
 
-  error(message: string): void {
+  error(message = 'Unable to complete the action. Please try again.'): void {
     this.show('error', message);
   }
 

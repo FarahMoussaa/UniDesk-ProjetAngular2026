@@ -1,3 +1,8 @@
+import { CardComponent } from '../../../../shared/components/card/card.component';
+import { FormFieldComponent } from '../../../../shared/components/form-field/form-field.component';
+import { InputDirective } from '../../../../shared/directives/input.directive';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { DateInputComponent } from '../../../../shared/components/date-input/date-input.component';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +16,15 @@ import {
 @Component({
   selector: 'app-item-filters',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CardComponent,
+    DateInputComponent,
+    CommonModule,
+    FormsModule,
+    ButtonComponent,
+    InputDirective,
+    FormFieldComponent,
+  ],
   styleUrl: './item-filters.component.css',
   templateUrl: './item-filters.component.html',
 })
